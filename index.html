@@ -83,7 +83,7 @@
       color: var(--muted);
     }
     select {
-      min-width: 240px;
+      min-width: 250px;
       padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid #cbd5e1;
@@ -107,18 +107,21 @@
       justify-content: space-between;
       gap: 14px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      cursor: pointer;
+      transition: 0.15s ease;
     }
+    .card:hover { border-color: var(--primary); transform: translateY(-2px); }
     .badge {
       display: inline-block;
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
     .card p { font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
 
     .btn {
@@ -130,9 +133,56 @@
       font-weight: 600;
       font-size: 0.92rem;
       border: none;
+      cursor: pointer;
     }
+    .btn-open { background: var(--primary); color: #fff; }
+    .btn-open:hover { filter: brightness(0.95); }
+
+    /* चुने गए स्तर के अंदर के विषय/क्विज़ पैनल */
+    .drawer {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 22px;
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.08);
+    }
+    .drawer.active { display: block; }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .close-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .topic-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .topic-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topic-item h4 { font-size: 1rem; }
     .btn-ready { background: var(--ready); color: #fff; }
-    .btn-ready:hover { filter: brightness(0.95); }
     .btn-soon { background: var(--soon); color: #fff; opacity: 0.85; pointer-events: none; }
   </style>
 </head>
@@ -140,213 +190,164 @@
   <div class="container">
     <div class="header">
       <h1>🎓 Sona Quiz Hub</h1>
-      <p>अपना स्तर, विषय या भाषा चुनें और सीधे प्रैक्टिस शुरू करें</p>
+      <p>अपना स्तर चुनें—अंदर मौजूद सभी विषय और क्विज़ वहीं खुल जाएंगे</p>
     </div>
 
     <div class="controls">
       <div class="levels" id="levelButtons"></div>
       <div class="dropdown-row">
-        <label for="subjectDropdown">विषय / भाषा चुनें:</label>
-        <select id="subjectDropdown"></select>
+        <label for="levelDropdown">स्तर / श्रेणी चुनें:</label>
+        <select id="levelDropdown"></select>
       </div>
     </div>
 
-    <div class="grid" id="quizGrid"></div>
+    <div class="grid" id="levelGrid"></div>
+
+    <div class="drawer" id="levelDrawer">
+      <div class="drawer-header">
+        <div>
+          <span class="badge" id="drawerBadge"></span>
+          <h2 id="drawerTitle"></h2>
+        </div>
+        <button type="button" class="close-btn" id="closeDrawer">बंद करें ✕</button>
+      </div>
+      <div class="topic-list" id="topicList"></div>
+    </div>
   </div>
 
   <script>
     // =========================================================================
-    // यहाँ आप बिना HTML संरचना बदले नए स्तर (Level) या विषय/भाषा जोड़ सकते हैं:
-    // - LEVELS में नया स्तर जोड़ें (जैसे "B.Ed" या "CA")
-    // - QUIZZES में { level, subject, title, desc, url, ready } जोड़ें
+    // यहाँ हर स्तर (LKG, UKG, 1..12, Graduation, Post Graduation, LLB, PhD,
+    // Regional Language, International Language) का एक ही ब्लॉक है।
+    // किसी स्तर में नए विषय जोड़ने हों तो बस उसके "topics" में नई एंट्री जोड़ें।
     // =========================================================================
-    const LEVELS = [
-      "All",
-      "LKG",
-      "UKG",
-      "1", "2", "3", "4", "5", "6",
-      "7", "8", "9", "10", "11", "12",
-      "Graduation",
-      "Post Graduation",
-      "LLB",
-      "PhD",
-      "Regional Language",
-      "International Language"
-    ];
-
-    const QUIZZES = [
-      {
-        level: "UKG",
-        subject: "English",
-        title: "UKG English Quiz (100 Questions)",
-        desc: "ऑडियो और विकल्पों के साथ UKG इंग्लिश प्रैक्टिस सेट",
-        url: "https://sona-quiz-hub.github.io/UKG-ENGLISH/",
-        ready: true
-      },
+    const LEVEL_HUB_DATA = [
       {
         level: "LKG",
-        subject: "English & Phonics",
-        title: "LKG English & Phonics",
-        desc: "अक्षर, ध्वनि और शुरुआती शब्द अभ्यास",
-        url: "#",
-        ready: false
+        desc: "LKG के सभी विषय और शुरुआती क्विज़",
+        topics: [
+          { name: "English & Phonics", desc: "अक्षर, ध्वनि और शुरुआती अभ्यास", url: "#", ready: false },
+          { name: "Maths", desc: "गिनती और आकार", url: "#", ready: false },
+          { name: "EVS & Drawing", desc: "आसपास की पहचान और चित्रकला", url: "#", ready: false }
+        ]
+      },
+      {
+        level: "UKG",
+        desc: "UKG के सभी विषय (English, Maths, EVS, Drawing आदि)",
+        topics: [
+          { name: "English Quiz (100 Questions)", desc: "ऑडियो और विकल्पों के साथ UKG इंग्लिश प्रैक्टिस सेट", url: "https://sona-quiz-hub.github.io/UKG-ENGLISH/", ready: true },
+          { name: "Maths Quiz", desc: "गिनती, जोड़-घटाव और अभ्यास", url: "#", ready: false },
+          { name: "EVS Quiz", desc: "पर्यावरण और सामान्य जानकारी", url: "#", ready: false },
+          { name: "Drawing Quiz", desc: "रंग, आकृति और रचनात्मक प्रश्न", url: "#", ready: false }
+        ]
       },
       {
         level: "1",
-        subject: "Maths",
-        title: "Class 1 Maths Quiz",
-        desc: "गिनती, जोड़-घटाव और बुनियादी गणित",
-        url: "#",
-        ready: false
+        desc: "Class 1 के सभी विषय और क्विज़",
+        topics: [
+          { name: "English", desc: "पठन और शब्द अभ्यास", url: "#", ready: false },
+          { name: "Maths", desc: "बुनियादी गणित", url: "#", ready: false },
+          { name: "EVS", desc: "परिवार और आसपास", url: "#", ready: false }
+        ]
       },
+      { level: "2", desc: "Class 2 के सभी विषय और क्विज़", topics: [] },
+      { level: "3", desc: "Class 3 के सभी विषय और क्विज़", topics: [] },
+      { level: "4", desc: "Class 4 के सभी विषय और क्विज़", topics: [] },
+      { level: "5", desc: "Class 5 के सभी विषय और क्विज़", topics: [] },
+      { level: "6", desc: "Class 6 के सभी विषय और क्विज़", topics: [] },
+      { level: "7", desc: "Class 7 के सभी विषय और क्विज़", topics: [] },
+      { level: "8", desc: "Class 8 के सभी विषय और क्विज़", topics: [] },
+      { level: "9", desc: "Class 9 के सभी विषय और क्विज़", topics: [] },
       {
         level: "10",
-        subject: "Science & Maths",
-        title: "Class 10 Board Practice",
-        desc: "विज्ञान और गणित के महत्वपूर्ण प्रश्न",
-        url: "#",
-        ready: false
+        desc: "Class 10 के सभी विषय और क्विज़",
+        topics: [
+          { name: "Science", desc: "भौतिक, रसायन और जीव विज्ञान", url: "#", ready: false },
+          { name: "Maths", desc: "बीजगणित, ज्यामिति और त्रिकोणमिति", url: "#", ready: false }
+        ]
       },
+      { level: "11", desc: "Class 11 के सभी विषय और क्विज़", topics: [] },
+      { level: "12", desc: "Class 12 के सभी विषय और क्विज़", topics: [] },
       {
         level: "Graduation",
-        subject: "General Studies",
-        title: "Graduation General Quiz",
-        desc: "स्नातक स्तर के सामान्य और विषय आधारित प्रश्न",
-        url: "#",
-        ready: false
+        desc: "Graduation के सभी विषय और क्विज़",
+        topics: [
+          { name: "General Studies", desc: "स्नातक स्तर के सामान्य प्रश्न", url: "#", ready: false }
+        ]
       },
       {
         level: "Post Graduation",
-        subject: "Subject Practice",
-        title: "Post Graduation Quiz",
-        desc: "स्नातकोत्तर स्तर के अभ्यास प्रश्न",
-        url: "#",
-        ready: false
+        desc: "Post Graduation के सभी विषय और क्विज़",
+        topics: [
+          { name: "Subject Practice", desc: "स्नातकोत्तर स्तर के अभ्यास प्रश्न", url: "#", ready: false }
+        ]
       },
       {
         level: "LLB",
-        subject: "Constitutional & Basic Law",
-        title: "LLB Foundation Quiz",
-        desc: "कानून और संविधान से जुड़े अभ्यास प्रश्न",
-        url: "#",
-        ready: false
+        desc: "LLB के सभी विषय और कानून क्विज़",
+        topics: [
+          { name: "Constitutional & Basic Law", desc: "संविधान और विधि से जुड़े प्रश्न", url: "#", ready: false }
+        ]
       },
       {
         level: "PhD",
-        subject: "Research Methodology",
-        title: "PhD Research & Aptitude Quiz",
-        desc: "शोध पद्धति और विश्लेषण आधारित प्रश्न",
-        url: "#",
-        ready: false
+        desc: "PhD शोध पद्धति और विषय क्विज़",
+        topics: [
+          { name: "Research Methodology", desc: "शोध पद्धति और विश्लेषण प्रश्न", url: "#", ready: false }
+        ]
       },
       {
         level: "Regional Language",
-        subject: "Hindi",
-        title: "Hindi Language Quiz",
-        desc: "हिंदी व्याकरण, शब्दावली और अभ्यास",
-        url: "#",
-        ready: false
+        desc: "क्षेत्रीय भाषाओं के क्विज़ (Hindi आदि)",
+        topics: [
+          { name: "Hindi", desc: "हिंदी व्याकरण और शब्दावली", url: "#", ready: false }
+        ]
       },
       {
         level: "International Language",
-        subject: "English",
-        title: "International English Quiz",
-        desc: "अंतरराष्ट्रीय स्तर की अंग्रेजी शब्दावली और प्रयोग",
-        url: "#",
-        ready: false
+        desc: "अंतरराष्ट्रीय भाषाओं के क्विज़",
+        topics: [
+          { name: "English", desc: "अंतरराष्ट्रीय अंग्रेजी अभ्यास", url: "#", ready: false }
+        ]
       }
     ];
 
     let selectedLevel = "All";
-    let selectedSubject = "ALL_SUBJECTS";
 
     const levelButtonsEl = document.getElementById("levelButtons");
-    const subjectDropdownEl = document.getElementById("subjectDropdown");
-    const quizGridEl = document.getElementById("quizGrid");
+    const levelDropdownEl = document.getElementById("levelDropdown");
+    const levelGridEl = document.getElementById("levelGrid");
+    const drawerEl = document.getElementById("levelDrawer");
+    const drawerBadgeEl = document.getElementById("drawerBadge");
+    const drawerTitleEl = document.getElementById("drawerTitle");
+    const topicListEl = document.getElementById("topicList");
+    const closeDrawerEl = document.getElementById("closeDrawer");
 
-    function renderLevelButtons() {
+    function setSelectedLevel(lvl, openDrawer = false) {
+      selectedLevel = lvl;
+      renderButtons();
+      renderDropdown();
+      renderCards();
+      if (openDrawer && lvl !== "All") {
+        const item = LEVEL_HUB_DATA.find((x) => x.level === lvl);
+        if (item) openLevelDrawer(item);
+      } else {
+        drawerEl.classList.remove("active");
+      }
+    }
+
+    function renderButtons() {
+      const levels = ["All", ...LEVEL_HUB_DATA.map((x) => x.level)];
       levelButtonsEl.innerHTML = "";
-      LEVELS.forEach((lvl) => {
+      levels.forEach((lvl) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "level-btn" + (lvl === selectedLevel ? " active" : "");
         btn.textContent = lvl === "All" ? "सभी स्तर" : lvl;
-        btn.addEventListener("click", () => {
-          selectedLevel = lvl;
-          selectedSubject = "ALL_SUBJECTS";
-          renderLevelButtons();
-          populateDropdown();
-          renderCards();
-        });
+        btn.addEventListener("click", () => setSelectedLevel(lvl, false));
         levelButtonsEl.appendChild(btn);
       });
     }
 
-    function populateDropdown() {
-      const pool = selectedLevel === "All"
-        ? QUIZZES
-        : QUIZZES.filter((q) => q.level === selectedLevel);
-
-      const subjects = [...new Set(pool.map((q) => q.subject))];
-      subjectDropdownEl.innerHTML = `<option value="ALL_SUBJECTS">सभी विषय / भाषाएं (${subjects.length})</option>`;
-
-      subjects.forEach((subj) => {
-        const opt = document.createElement("option");
-        opt.value = subj;
-        opt.textContent = subj;
-        if (subj === selectedSubject) opt.selected = true;
-        subjectDropdownEl.appendChild(opt);
-      });
-    }
-
-    function renderCards() {
-      const filtered = QUIZZES.filter((q) => {
-        const levelMatch = selectedLevel === "All" || q.level === selectedLevel;
-        const subjectMatch = selectedSubject === "ALL_SUBJECTS" || q.subject === selectedSubject;
-        return levelMatch && subjectMatch;
-      });
-
-      quizGridEl.innerHTML = "";
-
-      if (filtered.length === 0) {
-        quizGridEl.innerHTML = `
-          <div class="card">
-            <span class="badge">${selectedLevel}</span>
-            <h3>${selectedLevel} के लिए क्विज़ जोड़ा जा सकता है</h3>
-            <p>इस स्तर के लिए अभी कोई क्विज़ सूची में नहीं है। आप QUIZ_DATA में नई एंट्री जोड़ सकते हैं।</p>
-            <span class="btn btn-soon">जल्द आ रहा है</span>
-          </div>
-        `;
-        return;
-      }
-
-      filtered.forEach((q) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <span class="badge">${q.level} • ${q.subject}</span>
-            <h3>${q.title}</h3>
-            <p>${q.desc}</p>
-          </div>
-          ${
-            q.ready
-              ? `<a class="btn btn-ready" href="${q.url}" target="_blank" rel="noopener">क्विज़ शुरू करें →</a>`
-              : `<span class="btn btn-soon">जल्द आ रहा है</span>`
-          }
-        `;
-        quizGridEl.appendChild(card);
-      });
-    }
-
-    subjectDropdownEl.addEventListener("change", (e) => {
-      selectedSubject = e.target.value;
-      renderCards();
-    });
-
-    renderLevelButtons();
-    populateDropdown();
-    renderCards();
-  </script>
-</body>
-</html>
+    function renderDropdown() {
+      levelDropdownEl.innerHTML = `<option value="All">
