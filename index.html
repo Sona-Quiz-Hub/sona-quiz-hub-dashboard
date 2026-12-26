@@ -202,26 +202,11 @@
   </div>
 
   <script>
+    // नया क्लास या स्तर जोड़ने के लिए बस इस सूची में एक नई लाइन/ऑब्जेक्ट जोड़ें:
+    // { level: "नया स्तर", desc: "संक्षिप्त विवरण", topics: [] }
     const LEVEL_HUB_DATA = [
-      {
-        level: "LKG",
-        desc: "LKG के सभी विषय और शुरुआती क्विज़",
-        topics: [
-          { name: "English & Phonics", desc: "अक्षर, ध्वनि और शुरुआती अभ्यास", url: "#", ready: false },
-          { name: "Maths", desc: "गिनती और आकार", url: "#", ready: false },
-          { name: "EVS & Drawing", desc: "आसपास की पहचान और चित्रकला", url: "#", ready: false }
-        ]
-      },
-      {
-        level: "UKG",
-        desc: "UKG के सभी विषय (English, Maths, EVS, Drawing आदि)",
-        topics: [
-          { name: "English Quiz (100 Questions)", desc: "ऑडियो और विकल्पों के साथ UKG इंग्लिश प्रैक्टिस सेट", url: "https://sona-quiz-hub.github.io/UKG-ENGLISH/", ready: true },
-          { name: "Maths Quiz", desc: "गिनती, जोड़-घटाव और अभ्यास", url: "#", ready: false },
-          { name: "EVS Quiz", desc: "पर्यावरण और सामान्य जानकारी", url: "#", ready: false },
-          { name: "Drawing Quiz", desc: "रंग, आकृति और रचनात्मक प्रश्न", url: "#", ready: false }
-        ]
-      },
+      { level: "LKG", desc: "LKG के सभी विषय और क्विज़", topics: [] },
+      { level: "UKG", desc: "UKG के सभी विषय और क्विज़", topics: [] },
       { level: "1", desc: "Class 1 के सभी विषय और क्विज़", topics: [] },
       { level: "2", desc: "Class 2 के सभी विषय और क्विज़", topics: [] },
       { level: "3", desc: "Class 3 के सभी विषय और क्विज़", topics: [] },
