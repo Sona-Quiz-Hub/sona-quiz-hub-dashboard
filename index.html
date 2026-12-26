@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sona Quiz Hub — Classes & Languages</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #1e293b;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #475569;
+      font-size: 0.98rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .class-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .class-btn:hover,
+    .class-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .class-btn.lang-btn {
+      border-color: #a855f7;
+      color: #6b21a8;
+      background: #faf5ff;
+    }
+
+    .class-btn.lang-btn:hover,
+    .class-btn.lang-btn.active {
+      background: #7e22ce;
+      color: #ffffff;
+      border-color: #7e22ce;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .badge.lang-badge {
+      color: #7e22ce;
+      background: #f3e8ff;
+    }
+
+    .card h2 {
+      font-size: 1.18rem;
+      color: #0f172a;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #64748b;
+      line-height: 1.45;
+    }
+
+    .start-btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .start-btn:hover {
+      background: #15803d;
+    }
+
+    .start-btn.disabled {
+      background: #94a3b8;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎓 Sona Quiz Hub</h1>
+      <p>Kindergarten से Graduation तक और International व Regional Languages के क्विज़</p>
+    </header>
+
+    <div class="filter-bar" id="classFilters">
+      <button class="class-btn active" data-class="ALL">सभी स्तर</button>
+      <button class="class-btn" data-class="Kindergarten">Kindergarten</button>
+      <button class="class-btn" data-class="Class 1">Class 1</button>
+      <button class="class-btn" data-class="Class 2">Class 2</button>
+      <button class="class-btn" data-class="Class 3">Class 3</button>
+      <button class="class-btn" data-class="Class 4">Class 4</button>
+      <button class="class-btn" data-class="Class 5">Class 5</button>
+      <button class="class-btn" data-class="Class 6">Class 6</button>
+      <button class="class-btn" data-class="Class 7">Class 7</button>
+      <button class="class-btn" data-class="Class 8">Class 8</button>
+      <button class="class-btn" data-class="Class 9">Class 9</button>
+      <button class="class-btn" data-class="Class 10">Class 10</button>
+      <button class="class-btn" data-class="Class 11">Class 11</button>
+      <button class="class-btn" data-class="Class 12">Class 12</button>
+      <button class="class-btn" data-class="Graduation">Graduation</button>
+      <button class="class-btn lang-btn" data-class="Regional Languages">🇮🇳 Regional Languages</button>
+      <button class="class-btn lang-btn" data-class="International Languages">🌍 International Languages</button>
+    </div>
+
+    <div class="grid" id="quizGrid"></div>
+  </div>
+
+  <script>
+    // हर क्लास/लेवल और भाषा का क्विज़ लिंक यहाँ जोड़ें
+    // नया पेज तैयार होने पर url डालें और ready: true करें
+    const quizzes = [
+      {
+        className: "Kindergarten",
+        subject: "UKG English Quiz (100 Questions)",
+        description: "ऑडियो और विकल्पों के साथ UKG इंग्लिश प्रैक्टिस सेट",
+        url: "https://sona-quiz-hub.github.io/UKG-ENGLISH/",
+        ready: true
+      },
+      {
+        className: "Kindergarten",
+        subject: "Kindergarten Maths & Phonics",
+        description: "गिनती, अक्षर और शुरुआती अभ्यास",
+        url: "./kg-maths.html",
+        ready: false
+      },
+      {
+        className: "Class 1",
+        subject: "Class 1 English & Maths",
+        description: "Class 1 के लिए इंग्लिश और मैथ्स क्विज़",
+        url: "./class1-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 2",
+        subject: "Class 2 EVS & English",
+        description: "आसपास के विषय और भाषा अभ्यास",
+        url: "./class2-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 3",
+        subject: "Class 3 Core Subjects",
+        description: "गणित, विज्ञान/EVS और भाषा प्रश्न",
+        url: "./class3-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 4",
+        subject: "Class 4 Core Subjects",
+        description: "Class 4 के लिए अभ्यास प्रश्न सेट",
+        url: "./class4-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 5",
+        subject: "Class 5 Core Subjects",
+        description: "Class 5 के लिए अध्यायवार क्विज़",
+        url: "./class5-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 6",
+        subject: "Class 6 Science & Maths",
+        description: "मिडिल स्कूल विज्ञान और गणित प्रैक्टिस",
+        url: "./class6-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 7",
+        subject: "Class 7 Science & SST",
+        description: "विज्ञान, सामाजिक अध्ययन और अन्य विषय",
+        url: "./class7-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 8",
+        subject: "Class 8 Maths & Science",
+        description: "Class 8 के लिए अभ्यास क्विज़",
+        url: "./class8-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 9",
+        subject: "Class 9 Foundation Quiz",
+        description: "हाई स्कूल फाउंडेशन विषय प्रैक्टिस",
+        url: "./class9-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 10",
+        subject: "Class 10 Board Practice",
+        description: "महत्वपूर्ण बहुविकल्पीय प्रश्न अभ्यास",
+        url: "./class10-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 11",
+        subject: "Class 11 Stream Quiz",
+        description: "Arts, Commerce व Science के लिए क्विज़",
+        url: "./class11-quiz.html",
+        ready: false
+      },
+      {
+        className: "Class 12",
+        subject: "Class 12 Board & Entrance Quiz",
+        description: "विषयवार प्रैक्टिस सेट और रिवीज़न",
+        url: "./class12-quiz.html",
+        ready: false
+      },
+      {
+        className: "Graduation",
+        subject: "Graduation General & Core Quiz",
+        description: "स्नातक स्तर के विषय और सामान्य अभ्यास",
+        url: "./graduation-quiz.html",
+        ready: false
+      },
+      // Regional Languages
+      {
+        className: "Regional Languages",
+        subject: "Hindi (हिन्दी) Quiz",
+        description: "व्याकरण, शब्दावली और साहित्य अभ्यास",
+        url: "./lang-hindi.html",
+        ready: false
+      },
+      {
+        className: "Regional Languages",
+        subject: "Sanskrit (संस्कृत) Quiz",
+        description: "संस्कृत व्याकरण और श्लोक अभ्यास",
+        url: "./lang-sanskrit.html",
+        ready: false
+      },
+      {
+        className: "Regional Languages",
+        subject: "Bengali / Tamil / Telugu",
+        description: "भारत की प्रमुख क्षेत्रीय भाषाओं की शुरुआती शब्दावली",
+        url: "./lang-regional-south-east.html",
+        ready: false
+      },
+      {
+        className: "Regional Languages",
+        subject: "Marathi / Gujarati / Punjabi",
+        description: "मराठी, गुजराती और पंजाबी भाषा अभ्यास",
+        url: "./lang-regional-west-north.html",
+        ready: false
+      },
+      // International Languages
+      {
+        className: "International Languages",
+        subject: "French (Français) Quiz",
+        description: "बेसिक फ्रेंच शब्द, अभिवादन और वाक्य",
+        url: "./lang-french.html",
+        ready: false
+      },
+      {
+        className: "International Languages",
+        subject: "Spanish (Español) Quiz",
+        description: "बेसिक स्पैनिश शब्दावली और बोलचाल अभ्यास",
+        url: "./lang-spanish.html",
+        ready: false
+      },
+      {
+        className: "International Languages",
+        subject: "German (Deutsch) Quiz",
+        description: "बेसिक जर्मन शब्द और व्याकरण क्विज़",
+        url: "./lang-german.html",
+        ready: false
+      },
+      {
+        className: "International Languages",
+        subject: "Japanese (日本語) Quiz",
+        description: "जापानी अभिवादन, Hiragana और सामान्य शब्द",
+        url: "./lang-japanese.html",
+        ready: false
+      }
+    ];
+
+    const quizGrid = document.getElementById("quizGrid");
+    const filterButtons = document.querySelectorAll(".class-btn");
+    let selectedClass = "ALL";
+
+    function renderQuizzes() {
+      const filtered = selectedClass === "ALL"
+        ? quizzes
+        : quizzes.filter((item) => item.className === selectedClass);
+
+      quizGrid.innerHTML = filtered.map((item) => {
+        const isLang = item.className === "Regional Languages" || item.className === "International Languages";
+        return `
+          <div class="card">
+            <div>
+              <span class="badge ${isLang ? "lang-badge" : ""}">${item.className}</span>
+              <h2 style="margin-top: 10px;">${item.subject}</h2>
+              <p style="margin-top: 6px;">${item.description}</p>
+            </div>
+            <a
+              class="start-btn ${item.ready ? "" : "disabled"}"
+              href="${item.ready ? item.url : "#"}"
+            >
+              ${item.ready ? "क्विज़ शुरू करें →" : "जल्द आ रहा है"}
+            </a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedClass = btn.dataset.class;
+        renderQuizzes();
+      });
+    });
+
+    renderQuizzes();
+  </script>
+</body>
+</html>
