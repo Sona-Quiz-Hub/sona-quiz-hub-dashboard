@@ -3,69 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sona Quiz Hub</title>
+  <title>Sona Quiz Hub — Classes, Subjects & Quiz Requests</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #182230;
-      --muted: #5a687a;
-      --primary: #1d4ed8;
-      --primary-soft: #e8effe;
-      --ready: #15803d;
-      --soon: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --brand: #1d4ed8;
+      --brand-dark: #1e40af;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --text: #1e293b;
+      --muted: #64748b;
       --border: #e2e8f0;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Top Storefront Header */
+    .topbar {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 6px 11px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      max-width: 460px;
+      display: flex;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .top-cta {
+      background: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: 9px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .top-cta:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
       padding: 20px;
     }
-    .container { max-width: 1080px; margin: 0 auto; }
-    .header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      text-align: center;
+
+    /* Hero Strip */
+    .hero-strip {
+      background: linear-gradient(120deg, #ffffff 0%, #eff6ff 60%, #fef9c3 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      padding: 22px 24px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
-    .header h1 { font-size: 1.7rem; margin-bottom: 6px; }
-    .header p { color: var(--muted); font-size: 0.98rem; }
+
+    .hero-strip h1 {
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .hero-strip p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* Filter Bar */
     .controls {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
+
     .levels {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
     }
+
     .level-btn {
       border: 1px solid var(--border);
-      background: #fff;
+      background: #f8fafc;
       color: var(--text);
-      padding: 8px 13px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
+
+    .level-btn:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
     .level-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
       font-weight: 600;
     }
+
     .dropdown-row {
       display: flex;
       flex-wrap: wrap;
@@ -73,48 +204,93 @@
       align-items: center;
       justify-content: center;
     }
+
     .dropdown-row label {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--muted);
     }
+
     select {
       min-width: 250px;
       padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid #cbd5e1;
-      background: #fff;
+      background: #ffffff;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
+
+    /* Storefront Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 16px;
     }
+
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
       cursor: pointer;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #93c5fd;
+      box-shadow: 0 12px 24px rgba(29, 78, 216, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .badge {
       display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.82rem;
+      background: #eff6ff;
+      color: var(--brand);
+      font-size: 0.8rem;
       font-weight: 700;
       padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 8px;
     }
-    .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
-    .card p { font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .status-pill.ready {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
     .btn {
       display: inline-block;
       text-align: center;
@@ -125,17 +301,32 @@
       font-size: 0.92rem;
       border: none;
       cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-    .btn-open { background: var(--primary); color: #fff; }
+
+    .btn-open {
+      background: var(--brand);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-open:hover {
+      background: var(--brand-dark);
+    }
+
+    /* Drawer */
     .drawer {
       display: none;
-      background: var(--card);
-      border: 2px solid var(--primary);
-      border-radius: 14px;
+      background: var(--surface);
+      border: 2px solid var(--brand);
+      border-radius: 16px;
       padding: 20px;
       margin-top: 22px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
+
     .drawer.active { display: block; }
+
     .drawer-header {
       display: flex;
       justify-content: space-between;
@@ -144,20 +335,23 @@
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
+
     .close-btn {
       background: #f1f5f9;
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 8px;
+      padding: 7px 13px;
+      border-radius: 9px;
       cursor: pointer;
       font-weight: 600;
     }
+
     .topic-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 12px;
     }
+
     .topic-item {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -168,49 +362,113 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .btn-ready { background: var(--ready); color: #fff; }
-    .btn-soon { background: var(--soon); color: #fff; opacity: 0.85; pointer-events: none; }
 
-    .feedback-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      margin-top: 26px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    .btn-ready {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22);
     }
-    .feedback-box h2 { font-size: 1.25rem; margin-bottom: 6px; }
-    .feedback-box .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+
+    .btn-ready:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-soon {
+      background: #64748b;
+      color: #ffffff;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Attractive Feedback & Request Box */
+    .feedback-box {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #fffbeb 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 26px;
+      margin-top: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .feedback-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .feedback-box h2 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .feedback-box .sub {
+      color: #475569;
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
     .form-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
     }
+
     .note-text {
       font-size: 0.88rem;
-      color: var(--muted);
+      color: #475569;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>Sona Quiz Hub</h1>
-      <p>Apna level/class chunein — andar maujood subjects aur quizzes wahin dikhenge</p>
-    </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-box">
+        <div class="brand-logo">SQH</div>
+        <div>
+          <div class="brand-title">Sona Quiz Hub</div>
+          <div class="brand-sub">Class-First Quiz &amp; Subject Hub</div>
+        </div>
+      </div>
 
-    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="levelSearch" placeholder="Apni class ya level search karein (jaise: 10, Graduation, LLB)..." />
+      </div>
+
+      <a href="#feedbackSection" class="top-cta">+ Request Quiz / Feedback</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero-strip">
+      <div>
+        <span class="pill-tag">100% Free Learning Hub</span>
+        <h1>Apna Level / Class Chunein</h1>
+        <p>Kisi bhi level ya class par click karein — andar maujood subjects aur quizzes wahin khulenge.</p>
+      </div>
+      <a id="heroFormBtn" class="btn btn-ready" href="https://docs.google.com/forms/" target="_blank" rel="noopener">
+        New Quiz Request Karein →
+      </a>
+    </section>
+
+    <section class="controls">
       <div class="levels" id="levelButtons"></div>
       <div class="dropdown-row">
-        <label for="levelDropdown">Level / Class chunein:</label>
+        <label for="levelDropdown">Ya dropdown se chunein:</label>
         <select id="levelDropdown"></select>
       </div>
-    </div>
+    </section>
 
-    <div class="grid" id="levelGrid"></div>
+    <section class="grid" id="levelGrid"></section>
 
-    <div class="drawer" id="levelDrawer">
+    <section class="drawer" id="levelDrawer">
       <div class="drawer-header">
         <div>
           <span class="badge" id="drawerBadge"></span>
@@ -219,18 +477,19 @@
         <button type="button" class="close-btn" id="closeDrawer">Band Karein</button>
       </div>
       <div class="topic-list" id="topicList"></div>
-    </div>
+    </section>
 
-    <div class="feedback-box" id="feedbackSection">
-      <h2>Suggestion ya New Quiz Request Bhejein</h2>
-      <p class="sub">Kisi class, subject ya language par quiz chahiye ya koi suggestion dena hai, to Google Form ke through bhejein.</p>
+    <section class="feedback-box" id="feedbackSection">
+      <span class="feedback-tag">SONA QUIZ HUB • SUGGESTION &amp; REQUEST</span>
+      <h2>Naya Subject, Language ya Suggestion Bhejein</h2>
+      <p class="sub">Apni details (Name, Gender, Email, Location, Class/Level aur Requested Subject) bhar kar humein batayein ki aapko kis topic par quiz chahiye.</p>
       <div class="form-actions">
         <a id="googleFormLink" class="btn btn-ready" href="https://docs.google.com/forms/" target="_blank" rel="noopener">
           Google Form Open Karein →
         </a>
         <span class="note-text" id="formStatusNote">Apna Google Form link add karke commit karein.</span>
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
@@ -238,8 +497,8 @@
     const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScxg-lyvtBG4BirejPD3PvIF4S1Q207kDzuwwVDTdI1AcIbxg/viewform?usp=header";
 
     const LEVEL_HUB_DATA = [
-      { level: "LKG", desc: "LKG Quiz", topics: [] },
-      { level: "UKG", desc: "UKG Quiz", topics: [] },
+      { level: "LKG", desc: "LKG Foundation Quiz", topics: [] },
+      { level: "UKG", desc: "UKG Foundation Quiz", topics: [] },
       { level: "1", desc: "Class 1 Quiz", topics: [] },
       { level: "2", desc: "Class 2 Quiz", topics: [] },
       { level: "3", desc: "Class 3 Quiz", topics: [] },
@@ -261,22 +520,27 @@
     ];
 
     let selectedLevel = "All";
+    let searchQuery = "";
 
     const levelButtonsEl = document.getElementById("levelButtons");
     const levelDropdownEl = document.getElementById("levelDropdown");
     const levelGridEl = document.getElementById("levelGrid");
+    const levelSearchEl = document.getElementById("levelSearch");
     const drawerEl = document.getElementById("levelDrawer");
     const drawerBadgeEl = document.getElementById("drawerBadge");
     const drawerTitleEl = document.getElementById("drawerTitle");
     const topicListEl = document.getElementById("topicList");
     const closeDrawerEl = document.getElementById("closeDrawer");
     const googleFormLinkEl = document.getElementById("googleFormLink");
+    const heroFormBtnEl = document.getElementById("heroFormBtn");
     const formStatusNoteEl = document.getElementById("formStatusNote");
 
     function setupGoogleForm() {
-      if (GOOGLE_FORM_URL && GOOGLE_FORM_URL.trim() !== "" && GOOGLE_FORM_URL.trim() !== "YOUR_GOOGLE_FORM_LINK_HERE") {
-        googleFormLinkEl.href = GOOGLE_FORM_URL.trim();
-        formStatusNoteEl.textContent = "Aapka suggestion aur request seedha Google Form mein save hoga.";
+      const cleanUrl = (GOOGLE_FORM_URL || "").trim();
+      if (cleanUrl !== "" && cleanUrl !== "YOUR_GOOGLE_FORM_LINK_HERE") {
+        googleFormLinkEl.href = cleanUrl;
+        heroFormBtnEl.href = cleanUrl;
+        formStatusNoteEl.textContent = "Aapka suggestion aur request seedha Google Form ke zariye save hoga.";
       }
     }
 
@@ -327,7 +591,7 @@
           '<div class="topic-item">' +
             '<div><h4>Abhi koi subject add nahi hua hai</h4>' +
             '<p style="color: var(--muted); font-size: 0.88rem; margin-top: 4px;">' +
-            item.level + ' ke liye quiz link taiyar hone par LEVEL_HUB_DATA mein add karein.</p></div>' +
+            item.level + ' ke liye quiz chahiye to neeche form se request bhejein.</p></div>' +
             '<span class="btn btn-soon">Jald Aa Raha Hai</span>' +
           '</div>';
       } else {
@@ -349,17 +613,37 @@
     }
 
     function renderCards() {
-      const list = selectedLevel === "All"
-        ? LEVEL_HUB_DATA
-        : LEVEL_HUB_DATA.filter(function (x) { return x.level === selectedLevel; });
+      const q = searchQuery.trim().toLowerCase();
+      const list = LEVEL_HUB_DATA.filter(function (x) {
+        const matchesLevel = selectedLevel === "All" || x.level === selectedLevel;
+        const matchesSearch = q === "" ||
+          x.level.toLowerCase().indexOf(q) !== -1 ||
+          x.desc.toLowerCase().indexOf(q) !== -1;
+        return matchesLevel && matchesSearch;
+      });
 
       levelGridEl.innerHTML = "";
+      if (list.length === 0) {
+        levelGridEl.innerHTML =
+          '<div class="card" style="grid-column: 1 / -1; text-align: center;">' +
+            '<div><h3>Koi matching level nahi mila</h3>' +
+            '<p>Search clear karein ya neeche form ke zariye naya subject/level request karein.</p></div>' +
+          '</div>';
+        return;
+      }
+
       list.forEach(function (item) {
+        const hasReady = item.topics && item.topics.length > 0;
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML =
           '<div>' +
-            '<span class="badge">' + item.level + '</span>' +
+            '<div class="card-top">' +
+              '<span class="badge">' + item.level + '</span>' +
+              '<span class="status-pill ' + (hasReady ? 'ready' : '') + '">' +
+                (hasReady ? item.topics.length + ' Ready' : 'Upcoming') +
+              '</span>' +
+            '</div>' +
             '<h3>' + item.level + '</h3>' +
             '<p>' + item.desc + '</p>' +
           '</div>' +
@@ -368,6 +652,11 @@
         levelGridEl.appendChild(card);
       });
     }
+
+    levelSearchEl.addEventListener("input", function (e) {
+      searchQuery = e.target.value;
+      renderCards();
+    });
 
     levelDropdownEl.addEventListener("change", function (e) {
       setSelectedLevel(e.target.value, e.target.value !== "All");
