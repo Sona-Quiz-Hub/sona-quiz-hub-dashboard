@@ -1,0 +1,2952 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>quiz-class-ukg-Math</title>
+<style>
+  :root {
+    --gold: #ffd84d;
+    --gold-bright: #ffe875;
+    --crimson: #b81d38;
+    --crimson-dark: #7a0f22;
+    --bg-glass: rgba(14, 18, 36, 0.78);
+    --panel-border: rgba(255, 216, 77, 0.75);
+    --text-main: #fff9f0;
+    --text-soft: #e8d8c8;
+    --ok: #19a95b;
+    --bad: #dc3545;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: system-ui, 'Noto Sans Devanagari', 'Microsoft YaHei', sans-serif;
+    color: var(--text-main);
+    background: #120816;
+  }
+
+  .bg-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b0b2e 0%, #4b1535 38%, #8f2d42 65%, #d96b43 85%, #f5b067 100%);
+  }
+  .bg-scene svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .bg-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 45%, rgba(20, 8, 28, 0.18) 0%, rgba(10, 4, 18, 0.62) 100%);
+    pointer-events: none;
+  }
+
+  .app {
+    position: relative;
+    z-index: 2;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(8px, 1.4vh, 18px) clamp(12px, 2vw, 32px);
+    gap: clamp(8px, 1.2vh, 14px);
+    overflow: hidden;
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(320px, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    background: rgba(18, 10, 30, 0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 216, 77, 0.6);
+    border-radius: 16px;
+    padding: clamp(8px, 1.1vh, 14px) clamp(14px, 1.8vw, 24px);
+    flex-shrink: 0;
+  }
+
+  .header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  select.set-select {
+    width: 100%;
+    max-width: 760px;
+    background: rgba(255, 248, 225, 0.98);
+    color: #2b1320;
+    border: 3px solid var(--gold);
+    border-radius: 14px;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: clamp(16px, 1.65vw, 24px);
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    text-align-last: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    border-radius: 12px;
+    padding: clamp(7px, 1vh, 11px) clamp(12px, 1.4vw, 18px);
+    font-weight: 700;
+    font-size: clamp(13px, 1.2vw, 16px);
+    transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .btn-plus {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    line-height: 1;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #e03656, #9c162e);
+    color: #fff;
+    border: 2.5px solid var(--gold);
+    box-shadow: 0 3px 0 #4f0916;
+  }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #ffe97a, #f4be1f);
+    color: #2b1200;
+    border: 2px solid #592f00;
+    box-shadow: 0 3px 0 #592f00;
+  }
+  .btn-crimson {
+    background: linear-gradient(180deg, #d9304f, #9c162e);
+    color: #fff;
+    border: 2px solid #ffd84d;
+    box-shadow: 0 3px 0 #4f0916;
+  }
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1.5px solid rgba(255, 216, 77, 0.6);
+  }
+  .btn-white {
+    background: #fff9f0;
+    color: #2b1320;
+    border: 2px solid #2b1320;
+  }
+
+  .panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 3px solid var(--panel-border);
+    border-radius: 24px;
+    padding: clamp(10px, 1.8vh, 22px) clamp(14px, 2.4vw, 34px);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+
+  .top-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: clamp(14px, 1.3vw, 18px);
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .progress {
+    height: 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-bottom: clamp(8px, 1.4vh, 16px);
+  }
+  .fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffde00, #ff6b6b);
+    transition: width 0.25s ease;
+  }
+
+  #quiz {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(12px, 2.4vw, 32px);
+    align-items: center;
+  }
+
+  .question-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: clamp(8px, 1.4vh, 16px);
+    height: 100%;
+  }
+
+  .zh {
+    font-size: clamp(22px, 2.8vw, 40px);
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.75), 0 0 24px rgba(255, 216, 77, 0.35);
+    line-height: 1.2;
+    word-break: normal;
+  }
+
+  .pron {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 248, 214, 0.96);
+    color: #1f1629;
+    border: 3px solid var(--gold);
+    border-radius: 18px;
+    padding: clamp(8px, 1.2vh, 14px) clamp(12px, 1.6vw, 22px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  }
+  .pron .label {
+    display: block;
+    font-size: clamp(10px, 0.9vw, 12px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #7d5200;
+    text-transform: uppercase;
+  }
+  .pron .pinyin {
+    display: block;
+    font-size: clamp(20px, 2.4vw, 34px);
+    font-weight: 850;
+    color: #ad1447;
+    margin: 2px 0;
+  }
+  .pron .hindi {
+    display: block;
+    font-size: clamp(15px, 1.6vw, 23px);
+    font-weight: 700;
+    color: #21243d;
+  }
+
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .speed-select {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1.5px solid rgba(255, 216, 77, 0.65);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: clamp(12px, 1.1vw, 14px);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .speed-select option { background: #1e1229; color: #fff; }
+  #notice {
+    width: 100%;
+    font-size: clamp(12px, 1.05vw, 14px);
+    color: #ffe8a3;
+    min-height: 1.2em;
+  }
+
+  .options-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(6px, 1.2vh, 12px);
+    height: 100%;
+    min-height: 0;
+  }
+  .options-side h3 {
+    margin: 0 0 2px;
+    color: var(--gold-bright);
+    font-size: clamp(16px, 1.6vw, 24px);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+  #options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(7px, 1.2vh, 12px);
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.96);
+    color: #161822;
+    border: 3px solid #2b1a2e;
+    border-radius: 16px;
+    box-shadow: 0 4px 0 #1b0f1e;
+    padding: clamp(7px, 1.1vh, 12px) clamp(10px, 1.2vw, 16px);
+    font-size: clamp(15px, 1.55vw, 22px);
+    font-weight: 800;
+    min-height: clamp(48px, 7.6vh, 72px);
+  }
+  .opt .letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 clamp(36px, 3vw, 48px);
+    height: clamp(36px, 3vw, 48px);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffe97a, #f5be1f);
+    color: #1d1000;
+    font-size: clamp(18px, 1.9vw, 26px);
+    font-weight: 900;
+    border: 2px solid #221300;
+  }
+  .opt:disabled { opacity: 1; cursor: default; }
+  .opt.correct { background: #c2ffd7 !important; border-color: #117a3f !important; color: #053d1e !important; }
+  .opt.wrong { background: #ffd1d6 !important; border-color: #a81c30 !important; color: #690b19 !important; }
+
+  #feedback {
+    padding: clamp(8px, 1.1vh, 12px) 14px;
+    border-radius: 12px;
+    background: rgba(255, 248, 214, 0.96);
+    color: #1d182b;
+    font-size: clamp(13px, 1.2vw, 17px);
+    font-weight: 700;
+    border: 2px solid var(--gold);
+  }
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 2px;
+  }
+
+  #done {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+  }
+  #done h2 {
+    font-size: clamp(28px, 3.6vw, 48px);
+    color: var(--gold-bright);
+    margin: 0;
+  }
+  #summary {
+    font-size: clamp(18px, 2vw, 26px);
+    color: #fff;
+    margin: 0;
+  }
+
+  .hide { display: none !important; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 3, 12, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    width: min(820px, 96vw);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #1b1026;
+    color: #fff;
+    border: 3px solid var(--gold);
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+  }
+  .modal h2 { margin: 0 0 6px; color: var(--gold-bright); font-size: 24px; }
+  .modal p.sub { margin: 0 0 14px; color: var(--text-soft); font-size: 14px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1.5px solid rgba(255,216,77,0.45);
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .tab-btn.active { background: var(--gold); color: #241200; border-color: var(--gold); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 13px; font-weight: 700; color: var(--gold-bright); }
+  .field input, .field textarea, .field select {
+    background: #fff9f0;
+    color: #1c1424;
+    border: 2px solid #c9a236;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font: inherit;
+    font-size: 14px;
+  }
+  .field textarea { min-height: 150px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .set-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .set-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,216,77,0.35);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .set-item strong { color: var(--gold-bright); }
+  .modal-msg { margin-top: 10px; font-size: 14px; font-weight: 700; color: #9effc4; }
+
+  @media (max-width: 900px) {
+    html, body { overflow: auto; }
+    .app { height: auto; min-height: 100vh; }
+    header { grid-template-columns: 1fr; }
+    select.set-select { max-width: none; font-size: 17px; }
+    #quiz { grid-template-columns: 1fr; }
+    .panel { overflow: visible; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true">
+  <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e3c72"/>
+        <stop offset="45%" stop-color="#2a5298"/>
+        <stop offset="78%" stop-color="#4facfe"/>
+        <stop offset="100%" stop-color="#a8edea"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff9c4" stop-opacity="1"/>
+        <stop offset="50%" stop-color="#ffd54f" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#ff9800" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+    <circle cx="1620" cy="180" r="190" fill="url(#sunGlow)"/>
+    <circle cx="1620" cy="180" r="85" fill="#fff59d"/>
+    <g fill="none" stroke-width="18" opacity="0.28">
+      <path d="M220,820 A740,740 0 0,1 1700,820" stroke="#ff5252"/>
+      <path d="M240,820 A720,720 0 0,1 1680,820" stroke="#ffb74d"/>
+      <path d="M260,820 A700,700 0 0,1 1660,820" stroke="#fff176"/>
+      <path d="M280,820 A680,680 0 0,1 1640,820" stroke="#69f0ae"/>
+      <path d="M300,820 A660,660 0 0,1 1620,820" stroke="#40c4ff"/>
+    </g>
+    <g fill="#ffffff" opacity="0.55">
+      <circle cx="240" cy="180" r="55"/><circle cx="300" cy="165" r="70"/><circle cx="370" cy="185" r="50"/>
+      <circle cx="880" cy="130" r="45"/><circle cx="935" cy="118" r="58"/><circle cx="995" cy="135" r="42"/>
+      <circle cx="1320" cy="240" r="40"/><circle cx="1370" cy="228" r="52"/><circle cx="1420" cy="244" r="38"/>
+    </g>
+    <path d="M0,780 Q320,660 680,750 T1420,720 T1920,770 L1920,1080 L0,1080 Z" fill="#2e7d32" opacity="0.85"/>
+    <path d="M0,840 Q420,740 880,830 T1920,810 L1920,1080 L0,1080 Z" fill="#1b5e20"/>
+    <g fill="#ffe082" opacity="0.7">
+      <circle cx="180" cy="90" r="5"/><circle cx="540" cy="70" r="6"/>
+      <circle cx="1180" cy="95" r="5"/><circle cx="1460" cy="110" r="4"/>
+      <circle cx="680" cy="210" r="4"/><circle cx="1790" cy="310" r="5"/>
+    </g>
+  </svg>
+</div>
+<div class="bg-vignette" aria-hidden="true"></div>
+
+<div class="app">
+  <header>
+    <div class="header-left">
+      <button type="button" class="btn-plus" id="openManager" title="नए सेट / सवाल जोड़ें" aria-label="नए सेट / सवाल जोड़ें">+</button>
+    </div>
+    <div class="header-center">
+      <select id="setSelect" class="set-select" title="क्वेश्चन सेट चुनें" aria-label="क्वेश्चन सेट चुनें"></select>
+    </div>
+    <div class="header-right">
+      <button type="button" class="btn-glass" id="fsBtn" title="फुल स्क्रीन (TV Mode)">⛶ Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="panel">
+    <div class="top-stats">
+      <span id="number"></span>
+      <span id="setBadge"></span>
+      <span id="score"></span>
+    </div>
+    <div class="progress" aria-label="प्रगति"><div class="fill" id="bar"></div></div>
+
+    <section id="quiz">
+      <div class="question-side">
+        <div class="zh" id="zh"></div>
+        <div class="pron">
+          <span class="label">📘 Chapter & Topic</span>
+          <span class="pinyin" id="promptPinyin"></span>
+          <span class="hindi" id="promptHindi"></span>
+        </div>
+        <div class="audio-bar">
+          <button class="btn-gold" type="button" id="listen">🔊 साफ़ आवाज़ में सुनें</button>
+          <button class="btn-glass" type="button" id="listenSlow">🐢 धीरे सुनें</button>
+          <select id="voiceRate" class="speed-select" title="आवाज़ की गति">
+            <option value="0.7">स्पीड: 0.7x</option>
+            <option value="0.85" selected>स्पीड: 0.85x (Clear)</option>
+            <option value="1">स्पीड: 1.0x</option>
+          </select>
+        </div>
+        <span id="notice" aria-live="polite"></span>
+      </div>
+
+      <div class="options-side">
+        <h3>सही उत्तर चुनें (Choose the correct answer):</h3>
+        <div id="options"></div>
+        <div id="feedback" class="hide" aria-live="polite"></div>
+        <div class="action-row">
+          <button class="btn-glass" type="button" id="prev">← पिछला</button>
+          <button class="btn-gold hide" type="button" id="next">अगला सवाल →</button>
+          <button class="btn-white" type="button" id="reset">नए सिरे से शुरू करें</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="done" class="hide">
+      <h2>🎉 क्विज़ पूरा हुआ!</h2>
+      <p id="summary" aria-live="polite"></p>
+      <div class="action-row">
+        <button class="btn-glass" type="button" id="donePrev">← पिछला सवाल देखें</button>
+        <button class="btn-gold" type="button" id="retryWrong">गलत सवाल दोहराएँ</button>
+        <button class="btn-white" type="button" id="restart">सभी फिर खेलें</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="managerModal" class="modal-backdrop hide" role="dialog" aria-modal="true" aria-labelledby="mgrTitle">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 id="mgrTitle">➕ नए सवाल / नया सेट जोड़ें</h2>
+      <button type="button" class="btn-glass" id="closeManager">✕ बंद करें</button>
+    </div>
+    <p class="sub">यहाँ आप एक-एक सवाल या पूरा नया सेट एक साथ जोड़ सकते हैं। सभी सेट आपके ब्राउज़र में सेव रहते हैं।</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="single">1 सवाल जोड़ें</button>
+      <button type="button" class="tab-btn" data-tab="bulk">पूरा सेट जोड़ें</button>
+      <button type="button" class="tab-btn" data-tab="sets">सभी सेट मैनेज करें</button>
+    </div>
+
+    <div id="tab-single">
+      <div class="form-grid">
+        <div class="field">
+          <label>किस सेट में जोड़ना है?</label>
+          <select id="singleTargetSet"></select>
+        </div>
+        <div class="field">
+          <label>सवाल (Question)*</label>
+          <input id="sZh" type="text" placeholder="उदा: 'अ' के बाद क्या आता है?">
+        </div>
+        <div class="field">
+          <label>पाठ का नाम (Chapter)</label>
+          <input id="sPy" type="text" placeholder="उदा: पाठ 1: अक्षर">
+        </div>
+        <div class="field">
+          <label>पुस्तक / विषय</label>
+          <input id="sHi" type="text" placeholder="उदा: स्वर धारा">
+        </div>
+        <div class="field full">
+          <label>सही उत्तर (Correct Answer)*</label>
+          <input id="sMeaning" type="text" placeholder="उदा: आ">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 1</label>
+          <input id="sW1" type="text" placeholder="उदा: इ">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 2</label>
+          <input id="sW2" type="text" placeholder="उदा: ई">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 3</label>
+          <input id="sW3" type="text" placeholder="उदा: उ">
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button type="button" class="btn-gold" id="addSingleBtn">✅ यह सवाल जोड़ें</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-bulk" class="hide">
+      <div class="form-grid">
+        <div class="field">
+          <label>नए सेट का नाम लिखें (या नीचे से चुनें)</label>
+          <input id="bulkSetName" type="text" placeholder="उदा: Practice Set 2">
+        </div>
+        <div class="field">
+          <label>या मौजूदा सेट में जोड़ें</label>
+          <select id="bulkTargetSet"></select>
+        </div>
+        <div class="field full">
+          <label>फ़ॉर्मेट: हर लाइन में 1 सवाल (| से अलग करके) या JSON पेस्ट करें</label>
+          <textarea id="bulkText" placeholder="र + थ क्या होता है? | पाठ 1 | स्वर धारा | रथ | फल | नल | जग"></textarea>
+        </div>
+        <div class="field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button type="button" class="btn-gold" id="importBulkBtn">📥 नया सेट / सवाल इम्पोर्ट करें</button>
+          <label class="btn-glass" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+            📂 .json / .txt फ़ाइल चुनें
+            <input type="file" id="importFile" accept=".json,.txt,.csv" style="display:none">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-sets" class="hide">
+      <div id="setListContainer" class="set-list"></div>
+    </div>
+
+    <div id="modalMsg" class="modal-msg"></div>
+  </div>
+</div>
+
+<audio id="player" preload="none"></audio>
+
+<script>
+const DEFAULT_SET_ID = 'default_ukg_math';
+const STORAGE_KEY = 'ukg_math_quiz_custom_sets_v1';
+
+const DATA = [
+  {
+    "zh": "इस किताब (Math Primer) के लेखक कौन हैं?",
+    "py": "पुस्तक परिचय",
+    "hi": "Starlit Series • पेज 2",
+    "meaning": "Prasang Goel",
+    "options": [
+      "Prasang Goel",
+      "Rahul Sharma",
+      "Amit Verma",
+      "Sunita Devi"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "इस किताब के प्रकाशक (Publication) कौन हैं?",
+    "py": "पुस्तक परिचय",
+    "hi": "Starlit Series • पेज 2",
+    "meaning": "Master Choice Publication",
+    "options": [
+      "Master Choice Publication",
+      "NCERT",
+      "Oxford Press",
+      "Rajkamal"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "इस किताब में कुल कितने अध्याय (Chapters) दिए गए हैं?",
+    "py": "विषय-सूची",
+    "hi": "Content • पेज 3",
+    "meaning": "21",
+    "options": [
+      "21",
+      "15",
+      "18",
+      "25"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "अध्याय 1 का नाम क्या है?",
+    "py": "अध्याय 1",
+    "hi": "Inside and Outside • पेज 3",
+    "meaning": "Inside and Outside",
+    "options": [
+      "Inside and Outside",
+      "Comparisons",
+      "Shapes",
+      "Money"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "जो काम हम घर के अंदर करते हैं, वे किस श्रेणी में आते हैं?",
+    "py": "अध्याय 1",
+    "hi": "Inside and Outside • पेज 3",
+    "meaning": "Inside",
+    "options": [
+      "Inside",
+      "Outside",
+      "Top",
+      "Bottom"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "जो खेल हम खुले मैदान में खेलते हैं, वे कहाँ होते हैं?",
+    "py": "अध्याय 1",
+    "hi": "Inside and Outside • पेज 3",
+    "meaning": "Outside",
+    "options": [
+      "Outside",
+      "Inside",
+      "Equal",
+      "Zero"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "अध्याय 2 का नाम क्या है?",
+    "py": "अध्याय 2",
+    "hi": "Comparisons • पेज 4",
+    "meaning": "Comparisons",
+    "options": [
+      "Comparisons",
+      "Addition",
+      "Subtraction",
+      "Time"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "फुटबॉल और कंचे में से आमतौर पर कौन-सा 'Big' होता है?",
+    "py": "अध्याय 2",
+    "hi": "Big and Small • पेज 4",
+    "meaning": "फुटबॉल",
+    "options": [
+      "फुटबॉल",
+      "कंचा",
+      "दोनों बराबर",
+      "कोई नहीं"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "एक लंबी पेंसिल और एक छोटे रबर में 'Short' कौन है?",
+    "py": "अध्याय 2",
+    "hi": "Long and Short • पेज 6",
+    "meaning": "छोटा रबर",
+    "options": [
+      "छोटा रबर",
+      "लंबी पेंसिल",
+      "दोनों लंबे",
+      "कुछ नहीं"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "ईंट और पंख में से कौन-सा 'Heavy' होता है?",
+    "py": "अध्याय 2",
+    "hi": "Heavy and Light • पेज 7",
+    "meaning": "ईंट",
+    "options": [
+      "ईंट",
+      "पंख",
+      "दोनों हल्के",
+      "कुछ नहीं"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "सीढ़ी पर सबसे ऊपर के स्थान को क्या कहते हैं?",
+    "py": "अध्याय 2",
+    "hi": "Top and Bottom • पेज 8",
+    "meaning": "Top",
+    "options": [
+      "Top",
+      "Bottom",
+      "Near",
+      "Left"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "सीढ़ी पर सबसे नीचे के स्थान को क्या कहते हैं?",
+    "py": "अध्याय 2",
+    "hi": "Top and Bottom • पेज 8",
+    "meaning": "Bottom",
+    "options": [
+      "Bottom",
+      "Top",
+      "Right",
+      "Far"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "पेड़ के बाईं ओर (Left) के लिए कौन-सा अक्षर लिखा जाता है?",
+    "py": "अध्याय 2",
+    "hi": "Right and Left • पेज 10",
+    "meaning": "L",
+    "options": [
+      "L",
+      "R",
+      "T",
+      "B"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "पेड़ के दाईं ओर (Right) के लिए कौन-सा अक्षर लिखा जाता है?",
+    "py": "अध्याय 2",
+    "hi": "Right and Left • पेज 10",
+    "meaning": "R",
+    "options": [
+      "R",
+      "L",
+      "N",
+      "F"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "1 से 10 तक की गिनती में 5 के बाद कौन-सी संख्या आती है?",
+    "py": "अध्याय 3",
+    "hi": "Numbers 1 to 10 • पेज 11",
+    "meaning": "6",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "संख्या 3 का Number Name क्या है?",
+    "py": "अध्याय 3",
+    "hi": "Numbers 1 to 10 • पेज 12",
+    "meaning": "Three",
+    "options": [
+      "Three",
+      "Two",
+      "Four",
+      "Six"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "संख्या 7 का Number Name क्या है?",
+    "py": "अध्याय 3",
+    "hi": "Numbers 1 to 10 • पेज 12",
+    "meaning": "Seven",
+    "options": [
+      "Seven",
+      "Five",
+      "Eight",
+      "Nine"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "संख्या 9 का Number Name क्या है?",
+    "py": "अध्याय 3",
+    "hi": "Numbers 1 to 10 • पेज 12",
+    "meaning": "Nine",
+    "options": [
+      "Nine",
+      "Six",
+      "Seven",
+      "Ten"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "1 से 10 की गिनती में 8 के पहले कौन-सी संख्या आती है?",
+    "py": "अध्याय 3",
+    "hi": "Numbers 1 to 10 • पेज 11",
+    "meaning": "7",
+    "options": [
+      "7",
+      "9",
+      "6",
+      "10"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "10 और 1 मिलकर क्या बनता है?",
+    "py": "अध्याय 4",
+    "hi": "Numbers 11 to 20 • पेज 13",
+    "meaning": "11",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "21"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "15 का Number Name क्या है?",
+    "py": "अध्याय 4",
+    "hi": "Numbers 11 to 20 • पेज 13",
+    "meaning": "Fifteen",
+    "options": [
+      "Fifteen",
+      "Fifty",
+      "Five",
+      "Fourteen"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "19 का Number Name क्या है?",
+    "py": "अध्याय 4",
+    "hi": "Numbers 11 to 20 • पेज 13",
+    "meaning": "Nineteen",
+    "options": [
+      "Nineteen",
+      "Ninety",
+      "Eighteen",
+      "Twenty"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "2 से शुरू होकर 2-2 छोड़कर गिनने पर 6 के बाद क्या आएगा?",
+    "py": "अध्याय 4",
+    "hi": "Skip counting by 2 • पेज 14",
+    "meaning": "8",
+    "options": [
+      "8",
+      "7",
+      "9",
+      "12"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "13 + 2 कितना होता है?",
+    "py": "अध्याय 4",
+    "hi": "Numbers 11 to 20 • पेज 15",
+    "meaning": "15",
+    "options": [
+      "15",
+      "14",
+      "16",
+      "13"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "15 + 4 कितना होता है?",
+    "py": "अध्याय 4",
+    "hi": "Numbers 11 to 20 • पेज 15",
+    "meaning": "19",
+    "options": [
+      "19",
+      "18",
+      "17",
+      "20"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "16 + 2 कितना होता है?",
+    "py": "अध्याय 4",
+    "hi": "Numbers 11 to 20 • पेज 15",
+    "meaning": "18",
+    "options": [
+      "18",
+      "17",
+      "19",
+      "16"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "Ordinal number '1st' को शब्दों में क्या लिखते हैं?",
+    "py": "अध्याय 5",
+    "hi": "Ordinal Numbers • पेज 16",
+    "meaning": "First",
+    "options": [
+      "First",
+      "One",
+      "Second",
+      "Third"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "Ordinal number '3rd' को शब्दों में क्या लिखते हैं?",
+    "py": "अध्याय 5",
+    "hi": "Ordinal Numbers • पेज 16",
+    "meaning": "Third",
+    "options": [
+      "Third",
+      "Three",
+      "Fourth",
+      "Fifth"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "Ordinal number '5th' को शब्दों में क्या लिखते हैं?",
+    "py": "अध्याय 5",
+    "hi": "Ordinal Numbers • पेज 16",
+    "meaning": "Fifth",
+    "options": [
+      "Fifth",
+      "Five",
+      "Sixth",
+      "Seventh"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "सप्ताह के दिनों के क्रम में Monday कौन-सा दिन है?",
+    "py": "अध्याय 5",
+    "hi": "Ordinal Numbers • पेज 16",
+    "meaning": "First",
+    "options": [
+      "First",
+      "Second",
+      "Third",
+      "Seventh"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "साल के महीनों के क्रम में December कौन-सा महीना है?",
+    "py": "अध्याय 5",
+    "hi": "Ordinal Numbers • पेज 16",
+    "meaning": "Twelfth",
+    "options": [
+      "Twelfth",
+      "Tenth",
+      "Eleventh",
+      "First"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "9 और 8 में से बड़ा (Bigger) नंबर कौन-सा है?",
+    "py": "अध्याय 6",
+    "hi": "Greater and Smaller • पेज 18",
+    "meaning": "9",
+    "options": [
+      "9",
+      "8",
+      "0",
+      "दोनों बराबर"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "3 और 9 में से छोटा (Smaller) नंबर कौन-सा है?",
+    "py": "अध्याय 6",
+    "hi": "Greater and Smaller • पेज 18",
+    "meaning": "3",
+    "options": [
+      "3",
+      "9",
+      "6",
+      "दोनों बराबर"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "5 और 4 में से बड़ा नंबर कौन-सा है?",
+    "py": "अध्याय 6",
+    "hi": "Greater and Smaller • पेज 18",
+    "meaning": "5",
+    "options": [
+      "5",
+      "4",
+      "0",
+      "1"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "2 और 0 में से छोटा नंबर कौन-सा है?",
+    "py": "अध्याय 6",
+    "hi": "Greater and Smaller • पेज 18",
+    "meaning": "0",
+    "options": [
+      "0",
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "बराबर संख्या दिखाने के लिए कौन-सा चिह्न (sign) प्रयोग होता है?",
+    "py": "अध्याय 7",
+    "hi": "Equal to (=) • पेज 19",
+    "meaning": "=",
+    "options": [
+      "=",
+      ">",
+      "<",
+      "+"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "14 और 14 कैसे अंक हैं?",
+    "py": "अध्याय 7",
+    "hi": "Equal to (=) • पेज 19",
+    "meaning": "Equal",
+    "options": [
+      "Equal",
+      "Unequal",
+      "Greater",
+      "Smaller"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "10 और 8 कैसे अंक हैं?",
+    "py": "अध्याय 7",
+    "hi": "Equal to (=) • पेज 19",
+    "meaning": "Unequal",
+    "options": [
+      "Unequal",
+      "Equal",
+      "Zero",
+      "Same"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "'3 > 1' का क्या अर्थ है?",
+    "py": "अध्याय 7",
+    "hi": "Symbols • पेज 22",
+    "meaning": "Three is greater than one",
+    "options": [
+      "Three is greater than one",
+      "Three is less than one",
+      "Three is equal to one",
+      "One is greater than three"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "'2 < 5' का क्या अर्थ है?",
+    "py": "अध्याय 7",
+    "hi": "Symbols • पेज 22",
+    "meaning": "Two is less than five",
+    "options": [
+      "Two is less than five",
+      "Two is greater than five",
+      "Two is equal to five",
+      "Five is less than two"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "'Eight is less than seven' सही है या गलत?",
+    "py": "अध्याय 7",
+    "hi": "True or False • पेज 22",
+    "meaning": "False",
+    "options": [
+      "False",
+      "True",
+      "Equal",
+      "None"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "'Nine is less than ten' सही है या गलत?",
+    "py": "अध्याय 7",
+    "hi": "True or False • पेज 22",
+    "meaning": "True",
+    "options": [
+      "True",
+      "False",
+      "Unequal",
+      "None"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "अध्याय 8 का नाम क्या है?",
+    "py": "अध्याय 8",
+    "hi": "More or Less • पेज 23",
+    "meaning": "More or Less",
+    "options": [
+      "More or Less",
+      "Addition",
+      "Shapes",
+      "Division"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "यदि एक टोकरी में 4 कप हैं और दूसरी में 5 बैग, तो किसमें ज़्यादा (More) हैं?",
+    "py": "अध्याय 8",
+    "hi": "More or Less • पेज 25",
+    "meaning": "5 बैग वाले समूह में",
+    "options": [
+      "5 बैग वाले समूह में",
+      "4 कप वाले समूह में",
+      "दोनों बराबर हैं",
+      "किसी में नहीं"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "21 का Number Name क्या है?",
+    "py": "अध्याय 9",
+    "hi": "Numbers up to 50 • पेज 26",
+    "meaning": "Twenty-one",
+    "options": [
+      "Twenty-one",
+      "Twelve",
+      "Thirty-one",
+      "Forty-one"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "30 का Number Name क्या है?",
+    "py": "अध्याय 9",
+    "hi": "Numbers up to 50 • पेज 26",
+    "meaning": "Thirty",
+    "options": [
+      "Thirty",
+      "Thirteen",
+      "Forty",
+      "Fifty"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "45 का Number Name क्या है?",
+    "py": "अध्याय 9",
+    "hi": "Numbers up to 50 • पेज 26",
+    "meaning": "Forty-five",
+    "options": [
+      "Forty-five",
+      "Fifty-four",
+      "Thirty-five",
+      "Forty-four"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "50 का Number Name क्या है?",
+    "py": "अध्याय 9",
+    "hi": "Numbers up to 50 • पेज 26",
+    "meaning": "Fifty",
+    "options": [
+      "Fifty",
+      "Fifteen",
+      "Forty",
+      "Sixty"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "38 के ठीक बाद (After) कौन-सी संख्या आती है?",
+    "py": "अध्याय 10",
+    "hi": "Before-After-Between • पेज 28",
+    "meaning": "39",
+    "options": [
+      "39",
+      "37",
+      "40",
+      "28"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "22 के ठीक पहले (Before) कौन-सी संख्या आती है?",
+    "py": "अध्याय 10",
+    "hi": "Before-After-Between • पेज 28",
+    "meaning": "21",
+    "options": [
+      "21",
+      "23",
+      "20",
+      "24"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "32 और 34 के बीच (Between) कौन-सी संख्या आती है?",
+    "py": "अध्याय 10",
+    "hi": "Before-After-Between • पेज 28",
+    "meaning": "33",
+    "options": [
+      "33",
+      "31",
+      "35",
+      "30"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "47 के ठीक बाद कौन-सी संख्या आती है?",
+    "py": "अध्याय 10",
+    "hi": "Before-After-Between • पेज 29",
+    "meaning": "48",
+    "options": [
+      "48",
+      "46",
+      "49",
+      "50"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "25 के ठीक पहले कौन-सी संख्या आती है?",
+    "py": "अध्याय 10",
+    "hi": "Before-After-Between • पेज 29",
+    "meaning": "24",
+    "options": [
+      "24",
+      "26",
+      "23",
+      "27"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "जोड़ने (Add) के लिए किस चिह्न का उपयोग होता है?",
+    "py": "अध्याय 11",
+    "hi": "Addition • पेज 30",
+    "meaning": "+",
+    "options": [
+      "+",
+      "-",
+      "x",
+      "÷"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "3 और 2 को जोड़ने पर मिलने वाली संख्या को क्या कहते हैं?",
+    "py": "अध्याय 11",
+    "hi": "Addition • पेज 30",
+    "meaning": "Sum",
+    "options": [
+      "Sum",
+      "Difference",
+      "Product",
+      "Quotient"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "8 + 4 कितना होता है?",
+    "py": "अध्याय 11",
+    "hi": "Vertical Addition • पेज 33",
+    "meaning": "12",
+    "options": [
+      "12",
+      "11",
+      "13",
+      "10"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "9 + 5 कितना होता है?",
+    "py": "अध्याय 11",
+    "hi": "Vertical Addition • पेज 33",
+    "meaning": "14",
+    "options": [
+      "14",
+      "13",
+      "15",
+      "12"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "7 + 8 कितना होता है?",
+    "py": "अध्याय 11",
+    "hi": "Addition • पेज 34",
+    "meaning": "15",
+    "options": [
+      "15",
+      "14",
+      "16",
+      "13"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "6 + 8 कितना होता है?",
+    "py": "अध्याय 11",
+    "hi": "Addition • पेज 34",
+    "meaning": "14",
+    "options": [
+      "14",
+      "13",
+      "15",
+      "16"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "8 + 8 कितना होता है?",
+    "py": "अध्याय 11",
+    "hi": "Addition • पेज 34",
+    "meaning": "16",
+    "options": [
+      "16",
+      "14",
+      "15",
+      "18"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "किसी संख्या में 0 जोड़ने पर क्या मिलता है?",
+    "py": "अध्याय 12",
+    "hi": "Zero in Addition • पेज 35",
+    "meaning": "वही संख्या (same number)",
+    "options": [
+      "वही संख्या (same number)",
+      "0",
+      "1",
+      "अगली संख्या"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "किसी संख्या में 1 जोड़ने पर योग क्या होता है?",
+    "py": "अध्याय 12",
+    "hi": "Zero in Addition • पेज 36",
+    "meaning": "अगली संख्या (next number)",
+    "options": [
+      "अगली संख्या (next number)",
+      "वही संख्या",
+      "0",
+      "पिछली संख्या"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "16 + 0 कितना होता है?",
+    "py": "अध्याय 12",
+    "hi": "Zero in Addition • पेज 35",
+    "meaning": "16",
+    "options": [
+      "16",
+      "0",
+      "17",
+      "15"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "0 + 8 कितना होता है?",
+    "py": "अध्याय 12",
+    "hi": "Zero in Addition • पेज 35",
+    "meaning": "8",
+    "options": [
+      "8",
+      "0",
+      "9",
+      "7"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "Number line पर 2 + 4 कितना होता है?",
+    "py": "अध्याय 13",
+    "hi": "Number Line • पेज 37",
+    "meaning": "6",
+    "options": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "Number line पर 3 + 5 कितना होता है?",
+    "py": "अध्याय 13",
+    "hi": "Number Line • पेज 37",
+    "meaning": "8",
+    "options": [
+      "8",
+      "7",
+      "9",
+      "6"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "Number line पर 4 + 3 कितना होता है?",
+    "py": "अध्याय 13",
+    "hi": "Number Line • पेज 37",
+    "meaning": "7",
+    "options": [
+      "7",
+      "6",
+      "8",
+      "5"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "13 + 2 कितना होता है?",
+    "py": "अध्याय 13",
+    "hi": "Addition • पेज 38",
+    "meaning": "15",
+    "options": [
+      "15",
+      "14",
+      "16",
+      "11"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "15 + 4 कितना होता है?",
+    "py": "अध्याय 13",
+    "hi": "Addition • पेज 38",
+    "meaning": "19",
+    "options": [
+      "19",
+      "18",
+      "20",
+      "17"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "12 + 7 कितना होता है?",
+    "py": "अध्याय 13",
+    "hi": "Addition • पेज 38",
+    "meaning": "19",
+    "options": [
+      "19",
+      "18",
+      "17",
+      "21"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "6 + 7 कितना होता है?",
+    "py": "अध्याय 13",
+    "hi": "Addition • पेज 39",
+    "meaning": "13",
+    "options": [
+      "13",
+      "12",
+      "14",
+      "11"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "8 + 9 कितना होता है?",
+    "py": "अध्याय 13",
+    "hi": "Addition • पेज 39",
+    "meaning": "17",
+    "options": [
+      "17",
+      "16",
+      "18",
+      "15"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "3 + 3 + 4 कितना होता है?",
+    "py": "अध्याय 13",
+    "hi": "Three numbers • पेज 40",
+    "meaning": "10",
+    "options": [
+      "10",
+      "9",
+      "11",
+      "8"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "2 + 5 + 6 कितना होता है?",
+    "py": "अध्याय 13",
+    "hi": "Three numbers • पेज 40",
+    "meaning": "13",
+    "options": [
+      "13",
+      "12",
+      "14",
+      "11"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "एक टोकरी में 3 सेब और दूसरी में 2 सेब हैं। कुल कितने सेब हैं?",
+    "py": "अध्याय 13",
+    "hi": "Word Problems • पेज 42",
+    "meaning": "5",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "1"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "2 लड़कियाँ और 4 लड़के खेल रहे हैं। कुल कितने बच्चे हैं?",
+    "py": "अध्याय 13",
+    "hi": "Word Problems • पेज 42",
+    "meaning": "6",
+    "options": [
+      "6",
+      "5",
+      "7",
+      "2"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "3 हरे बैग और 6 लाल बैग हैं। कुल कितने बैग हैं?",
+    "py": "अध्याय 13",
+    "hi": "Word Problems • पेज 42",
+    "meaning": "9",
+    "options": [
+      "9",
+      "8",
+      "10",
+      "3"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "घटाने (Subtract) के लिए किस चिह्न का प्रयोग होता है?",
+    "py": "अध्याय 14",
+    "hi": "Subtraction • पेज 43",
+    "meaning": "-",
+    "options": [
+      "-",
+      "+",
+      "x",
+      "÷"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "5 - 1 कितना होता है?",
+    "py": "अध्याय 14",
+    "hi": "Subtraction • पेज 43",
+    "meaning": "4",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "3"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "4 - 3 कितना होता है?",
+    "py": "अध्याय 14",
+    "hi": "Subtraction • पेज 43",
+    "meaning": "1",
+    "options": [
+      "1",
+      "7",
+      "2",
+      "0"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "9 - 4 कितना होता है?",
+    "py": "अध्याय 14",
+    "hi": "Subtraction • पेज 45",
+    "meaning": "5",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "3"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "19 - 3 कितना होता है?",
+    "py": "अध्याय 14",
+    "hi": "Vertical Subtraction • पेज 47",
+    "meaning": "16",
+    "options": [
+      "16",
+      "15",
+      "17",
+      "14"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "18 - 4 कितना होता है?",
+    "py": "अध्याय 14",
+    "hi": "Vertical Subtraction • पेज 47",
+    "meaning": "14",
+    "options": [
+      "14",
+      "13",
+      "15",
+      "12"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "16 - 4 कितना होता है?",
+    "py": "अध्याय 14",
+    "hi": "Subtraction • पेज 48",
+    "meaning": "12",
+    "options": [
+      "12",
+      "11",
+      "13",
+      "10"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "19 - 8 कितना होता है?",
+    "py": "अध्याय 14",
+    "hi": "Subtraction • पेज 48",
+    "meaning": "11",
+    "options": [
+      "11",
+      "10",
+      "12",
+      "9"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "Number line पर 8 - 3 कितना होता है?",
+    "py": "अध्याय 14",
+    "hi": "Number Line • पेज 49",
+    "meaning": "5",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "3"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "38 - 26 कितना होता है?",
+    "py": "अध्याय 14",
+    "hi": "Subtraction • पेज 50",
+    "meaning": "12",
+    "options": [
+      "12",
+      "14",
+      "10",
+      "16"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "48 - 32 कितना होता है?",
+    "py": "अध्याय 14",
+    "hi": "Subtraction • पेज 50",
+    "meaning": "16",
+    "options": [
+      "16",
+      "14",
+      "18",
+      "12"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "भानु के पास 9 पेंसिल हैं, उसने 3 बहन को दीं। कितने बचे?",
+    "py": "अध्याय 14",
+    "hi": "Word Problems • पेज 51",
+    "meaning": "6",
+    "options": [
+      "6",
+      "12",
+      "5",
+      "3"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "15 गुब्बारों में से 5 उड़ गए। कितने बचे?",
+    "py": "अध्याय 14",
+    "hi": "Word Problems • पेज 51",
+    "meaning": "10",
+    "options": [
+      "10",
+      "20",
+      "5",
+      "15"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "20 चिड़ियों में से 10 उड़ गईं। कितनी बचीं?",
+    "py": "अध्याय 14",
+    "hi": "Word Problems • पेज 51",
+    "meaning": "10",
+    "options": [
+      "10",
+      "30",
+      "20",
+      "0"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "17 आमों में से 14 बिक गए। कितने बचे?",
+    "py": "अध्याय 14",
+    "hi": "Word Problems • पेज 51",
+    "meaning": "3",
+    "options": [
+      "3",
+      "31",
+      "4",
+      "2"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "9 मूंगफली में से 3 हाथी ने खा लीं। कितनी बचीं?",
+    "py": "अध्याय 14",
+    "hi": "Word Problems • पेज 52",
+    "meaning": "6",
+    "options": [
+      "6",
+      "12",
+      "5",
+      "3"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "100 को शब्दों में क्या लिखते हैं?",
+    "py": "अध्याय 15",
+    "hi": "Numbers up to 100 • पेज 53",
+    "meaning": "One hundred",
+    "options": [
+      "One hundred",
+      "Ninety-nine",
+      "Ten",
+      "Fifty"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "70 का Number Name क्या है?",
+    "py": "अध्याय 15",
+    "hi": "Numbers up to 100 • पेज 53",
+    "meaning": "Seventy",
+    "options": [
+      "Seventy",
+      "Seventeen",
+      "Sixty",
+      "Eighty"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "90 का Number Name क्या है?",
+    "py": "अध्याय 15",
+    "hi": "Numbers up to 100 • पेज 53",
+    "meaning": "Ninety",
+    "options": [
+      "Ninety",
+      "Nineteen",
+      "Eighty",
+      "Hundred"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "19, 35, 40 को घटते क्रम (Descending Order) में लिखें:",
+    "py": "अध्याय 16",
+    "hi": "Order • पेज 54",
+    "meaning": "40, 35, 19",
+    "options": [
+      "40, 35, 19",
+      "19, 35, 40",
+      "35, 40, 19",
+      "40, 19, 35"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "33, 43, 53 को घटते क्रम में लिखें:",
+    "py": "अध्याय 16",
+    "hi": "Order • पेज 54",
+    "meaning": "53, 43, 33",
+    "options": [
+      "53, 43, 33",
+      "33, 43, 53",
+      "43, 53, 33",
+      "53, 33, 43"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "गुणा (Multiplication) किसका बार-बार जोड़ (repeated addition) है?",
+    "py": "अध्याय 17",
+    "hi": "Multiplication • पेज 56",
+    "meaning": "समान संख्या का",
+    "options": [
+      "समान संख्या का",
+      "शून्य का",
+      "विषम संख्या का",
+      "भिन्न का"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "2 + 2 + 2 को गुणा के रूप में कैसे लिखते हैं?",
+    "py": "अध्याय 17",
+    "hi": "Multiplication • पेज 56",
+    "meaning": "3 × 2",
+    "options": [
+      "3 × 2",
+      "2 × 2",
+      "3 + 2",
+      "6 × 1"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "4 + 4 + 4 का मान क्या है?",
+    "py": "अध्याय 17",
+    "hi": "Multiplication • पेज 56",
+    "meaning": "12",
+    "options": [
+      "12",
+      "8",
+      "16",
+      "10"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "2 × 5 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 2 • पेज 57",
+    "meaning": "10",
+    "options": [
+      "10",
+      "7",
+      "12",
+      "8"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "3 × 6 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 3 • पेज 57",
+    "meaning": "18",
+    "options": [
+      "18",
+      "15",
+      "21",
+      "12"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "4 × 7 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 4 • पेज 57",
+    "meaning": "28",
+    "options": [
+      "28",
+      "24",
+      "32",
+      "21"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "5 × 8 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 5 • पेज 58",
+    "meaning": "40",
+    "options": [
+      "40",
+      "35",
+      "45",
+      "30"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "6 × 6 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 6 • पेज 58",
+    "meaning": "36",
+    "options": [
+      "36",
+      "30",
+      "42",
+      "24"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "7 × 9 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 7 • पेज 58",
+    "meaning": "63",
+    "options": [
+      "63",
+      "56",
+      "70",
+      "49"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "8 × 8 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 8 • पेज 58",
+    "meaning": "64",
+    "options": [
+      "64",
+      "56",
+      "72",
+      "48"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "9 × 6 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 9 • पेज 59",
+    "meaning": "54",
+    "options": [
+      "54",
+      "45",
+      "63",
+      "36"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "10 × 7 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 10 • पेज 59",
+    "meaning": "70",
+    "options": [
+      "70",
+      "60",
+      "80",
+      "17"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "12 × 5 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 12 • पेज 59",
+    "meaning": "60",
+    "options": [
+      "60",
+      "50",
+      "72",
+      "48"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "15 × 4 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 15 • पेज 60",
+    "meaning": "60",
+    "options": [
+      "60",
+      "45",
+      "75",
+      "50"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "20 × 3 कितना होता है?",
+    "py": "अध्याय 17",
+    "hi": "Table of 20 • पेज 61",
+    "meaning": "60",
+    "options": [
+      "60",
+      "40",
+      "80",
+      "23"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "भाग (Division) का चिह्न कौन-सा है?",
+    "py": "अध्याय 18",
+    "hi": "Division • पेज 63",
+    "meaning": "÷",
+    "options": [
+      "÷",
+      "×",
+      "+",
+      "-"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "8 ÷ 2 कितना होता है?",
+    "py": "अध्याय 18",
+    "hi": "Division • पेज 63",
+    "meaning": "4",
+    "options": [
+      "4",
+      "6",
+      "2",
+      "16"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "12 घंटियों को 3-3 के पैक में बाँटने पर कितने पैक बनेंगे?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 64",
+    "meaning": "4",
+    "options": [
+      "4",
+      "3",
+      "6",
+      "9"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "15 उपहारों को 5-5 के पैक में बाँटने पर कितने पैक बनेंगे?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 64",
+    "meaning": "3",
+    "options": [
+      "3",
+      "5",
+      "10",
+      "4"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "24 फूलों को 4-4 के पैक में बाँटने पर कितने पैक बनेंगे?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 64",
+    "meaning": "6",
+    "options": [
+      "6",
+      "4",
+      "8",
+      "5"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "9 ÷ 3 कितना होता है?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 66",
+    "meaning": "3",
+    "options": [
+      "3",
+      "6",
+      "1",
+      "9"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "35 ÷ 5 कितना होता है?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 66",
+    "meaning": "7",
+    "options": [
+      "7",
+      "5",
+      "6",
+      "8"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "24 ÷ 3 कितना होता है?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 66",
+    "meaning": "8",
+    "options": [
+      "8",
+      "6",
+      "9",
+      "7"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "42 ÷ 6 कितना होता है?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 66",
+    "meaning": "7",
+    "options": [
+      "7",
+      "6",
+      "8",
+      "5"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "45 ÷ 9 कितना होता है?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 66",
+    "meaning": "5",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "9"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "72 ÷ 9 कितना होता है?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 66",
+    "meaning": "8",
+    "options": [
+      "8",
+      "7",
+      "9",
+      "6"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "50 ÷ 10 कितना होता है?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 66",
+    "meaning": "5",
+    "options": [
+      "5",
+      "10",
+      "4",
+      "6"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "20 ÷ 20 कितना होता है?",
+    "py": "अध्याय 18",
+    "hi": "Practice Time • पेज 66",
+    "meaning": "1",
+    "options": [
+      "1",
+      "20",
+      "0",
+      "2"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "भारतीय मुद्रा (Money) को किस नाम से जाना जाता है?",
+    "py": "अध्याय 19",
+    "hi": "Money • पेज 67",
+    "meaning": "Rupees और Paise",
+    "options": [
+      "Rupees और Paise",
+      "Dollars और Cents",
+      "Yens",
+      "Pounds"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "किताब में दिखाए गए नोटों में सबसे बड़ा नोट कौन-सा है?",
+    "py": "अध्याय 19",
+    "hi": "Money • पेज 67",
+    "meaning": "₹500",
+    "options": [
+      "₹500",
+      "₹200",
+      "₹100",
+      "₹50"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "₹10 के टैग वाली वस्तु खरीदने के लिए कौन-सा सिक्का/नोट चाहिए?",
+    "py": "अध्याय 19",
+    "hi": "Money • पेज 68",
+    "meaning": "₹10",
+    "options": [
+      "₹10",
+      "₹1",
+      "₹500",
+      "₹200"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "घड़ी की छोटी सुई क्या बताती है?",
+    "py": "अध्याय 20",
+    "hi": "Time • पेज 69",
+    "meaning": "घंटा (Hours)",
+    "options": [
+      "घंटा (Hours)",
+      "सेकंड",
+      "तारीख",
+      "महीना"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "जब दोनों सुइयाँ 12 पर हों, तो क्या समय होता है?",
+    "py": "अध्याय 20",
+    "hi": "Time • पेज 69",
+    "meaning": "12 o'clock",
+    "options": [
+      "12 o'clock",
+      "6 o'clock",
+      "3 o'clock",
+      "9 o'clock"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "छोटी सुई 3 पर और बड़ी सुई 12 पर हो तो क्या समय होगा?",
+    "py": "अध्याय 20",
+    "hi": "Time • पेज 69",
+    "meaning": "3 o'clock",
+    "options": [
+      "3 o'clock",
+      "12 o'clock",
+      "6 o'clock",
+      "9 o'clock"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "छोटी सुई 6 पर और बड़ी सुई 12 पर हो तो क्या समय होगा?",
+    "py": "अध्याय 20",
+    "hi": "Time • पेज 69",
+    "meaning": "6 o'clock",
+    "options": [
+      "6 o'clock",
+      "12 o'clock",
+      "3 o'clock",
+      "9 o'clock"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "छोटी सुई 9 पर और बड़ी सुई 12 पर हो तो क्या समय होगा?",
+    "py": "अध्याय 20",
+    "hi": "Time • पेज 69",
+    "meaning": "9 o'clock",
+    "options": [
+      "9 o'clock",
+      "12 o'clock",
+      "3 o'clock",
+      "6 o'clock"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "किस आकृति (Shape) की कोई भुजा (side) नहीं होती?",
+    "py": "अध्याय 21",
+    "hi": "Shapes • पेज 71",
+    "meaning": "Circle",
+    "options": [
+      "Circle",
+      "Square",
+      "Triangle",
+      "Rectangle"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "Triangle की कितनी भुजाएँ (sides) होती हैं?",
+    "py": "अध्याय 21",
+    "hi": "Shapes • पेज 71",
+    "meaning": "3",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "0"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "Square की कितनी भुजाएँ होती हैं?",
+    "py": "अध्याय 21",
+    "hi": "Shapes • पेज 71",
+    "meaning": "4",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "0"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "गेंद (Ball) किस Solid Shape का उदाहरण है?",
+    "py": "अध्याय 21",
+    "hi": "Solid Shapes • पेज 72",
+    "meaning": "Sphere",
+    "options": [
+      "Sphere",
+      "Cube",
+      "Cuboid",
+      "Cone"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "पासा/घन जैसी आकृति को क्या कहते हैं?",
+    "py": "अध्याय 21",
+    "hi": "Solid Shapes • पेज 72",
+    "meaning": "Cube",
+    "options": [
+      "Cube",
+      "Sphere",
+      "Oval",
+      "Circle"
+    ],
+    "answer": 0
+  }
+];
+
+function loadCustomSets() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+function saveCustomSets(sets) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(sets));
+}
+function getAllSets() {
+  return [
+    { id: DEFAULT_SET_ID, name: 'quiz-class-ukg-Math', questions: DATA, builtin: true },
+    ...loadCustomSets()
+  ];
+}
+
+let currentSetId = DEFAULT_SET_ID;
+let deck = [], idx = 0, score = 0, wrong = [], answered = false, userAnswers = {};
+
+const setSelect = document.getElementById('setSelect');
+const singleTargetSet = document.getElementById('singleTargetSet');
+const bulkTargetSet = document.getElementById('bulkTargetSet');
+const setBadge = document.getElementById('setBadge');
+const player = document.getElementById('player');
+const notice = document.getElementById('notice');
+const rateSelect = document.getElementById('voiceRate');
+
+function getActiveSet() {
+  const sets = getAllSets();
+  return sets.find(s => s.id === currentSetId) || sets[0];
+}
+
+function populateSetDropdowns() {
+  const sets = getAllSets();
+  const optionsHtml = sets.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${s.questions.length})</option>`).join('');
+  setSelect.innerHTML = optionsHtml;
+  setSelect.value = getActiveSet().id;
+
+  singleTargetSet.innerHTML = optionsHtml;
+  bulkTargetSet.innerHTML = `<option value="">-- नया सेट बनाएँ --</option>` + optionsHtml;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getFeedbackText(q, chosenIndex) {
+  if (chosenIndex === q.answer) {
+    return `✅ शाबाश, सही जवाब! ${q.zh} (${q.py}) = ${q.meaning}`;
+  }
+  return `❌ गलत जवाब। सही उत्तर: ${q.options[q.answer]} (${q.zh} • ${q.py})`;
+}
+
+function startSet(setId, customQuestions = null) {
+  const sets = getAllSets();
+  const found = sets.find(s => s.id === setId) || sets[0];
+  currentSetId = found.id;
+  setSelect.value = currentSetId;
+  const source = customQuestions || found.questions;
+  deck = source.map((q, i) => ({ ...q, _id: i }));
+  idx = 0; score = 0; wrong = []; answered = false; userAnswers = {};
+  document.getElementById('done').classList.add('hide');
+  document.getElementById('quiz').classList.remove('hide');
+  render();
+}
+
+function stopAudio() {
+  try { player.pause(); player.currentTime = 0; } catch {}
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+}
+
+function speakChinese(text, forceRate = null) {
+  stopAudio();
+  const rate = forceRate !== null ? forceRate : parseFloat(rateSelect.value || '0.85');
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(text.replace(/_+/g, ' खाली जगह '));
+    u.lang = 'hi-IN';
+    u.rate = rate;
+    const voices = speechSynthesis.getVoices();
+    const zhVoice = voices.find(v => /^hi/i.test(v.lang));
+    if (zhVoice) u.voice = zhVoice;
+    u.onstart = () => { notice.textContent = `🔊 बोला जा रहा है (${rate}x)...`; };
+    u.onend = () => { notice.textContent = ''; };
+    u.onerror = () => { notice.textContent = '⚠️ इस डिवाइस में हिंदी आवाज़ (TTS) उपलब्ध नहीं है।'; };
+    speechSynthesis.speak(u);
+  } else {
+    notice.textContent = '⚠️ इस ब्राउज़र में आवाज़ समर्थित नहीं है।';
+  }
+}
+
+function speakFeedback(text) {
+  try { player.pause(); player.currentTime = 0; } catch {}
+  try {
+    if ('speechSynthesis' in window) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/_+/g, ' खाली जगह '));
+      u.lang = 'hi-IN';
+      u.rate = parseFloat(rateSelect.value || '0.85');
+      const voices = speechSynthesis.getVoices();
+      const enVoice = voices.find(v => /^hi/i.test(v.lang));
+      if (enVoice) u.voice = enVoice;
+      u.onstart = () => { notice.textContent = '🔊 ' + text; };
+      u.onend = () => { notice.textContent = ''; };
+      u.onerror = () => { notice.textContent = ''; };
+      speechSynthesis.speak(u);
+    }
+  } catch {}
+}
+
+function render() {
+  const activeSet = getActiveSet();
+  if (!deck.length) {
+    document.getElementById('zh').textContent = 'कोई सवाल नहीं';
+    document.getElementById('promptPinyin').textContent = '';
+    document.getElementById('promptHindi').textContent = '+ बटन से सवाल जोड़ें';
+    document.getElementById('options').innerHTML = '';
+    return;
+  }
+  const q = deck[idx];
+  const prevAnswer = userAnswers[q._id];
+  answered = Boolean(prevAnswer);
+
+  document.getElementById('number').textContent = `सवाल ${idx + 1} / ${deck.length}`;
+  setBadge.textContent = activeSet.name;
+  document.getElementById('score').textContent = `स्कोर: ${score}`;
+  document.getElementById('bar').style.width = `${((idx + (answered ? 1 : 0)) / deck.length) * 100}%`;
+  document.getElementById('zh').textContent = q.zh;
+  document.getElementById('promptPinyin').textContent = q.py || '';
+  document.getElementById('promptHindi').textContent = q.hi || '';
+  notice.textContent = '';
+
+  const prevBtn = document.getElementById('prev');
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+
+  const fb = document.getElementById('feedback');
+  const nextBtn = document.getElementById('next');
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const box = document.getElementById('options');
+  box.innerHTML = '';
+  const buttons = [];
+  q.options.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.innerHTML = `<span class="letter">${letters[i] || (i+1)}</span><span>${escapeHtml(opt)}</span>`;
+    b.onclick = () => choose(i, b);
+    box.appendChild(b);
+    buttons.push(b);
+  });
+
+  if (prevAnswer) {
+    buttons.forEach(b => b.disabled = true);
+    if (prevAnswer.chosenIndex === q.answer) {
+      buttons[prevAnswer.chosenIndex].classList.add('correct');
+    } else {
+      if (buttons[prevAnswer.chosenIndex]) buttons[prevAnswer.chosenIndex].classList.add('wrong');
+      if (buttons[q.answer]) buttons[q.answer].classList.add('correct');
+    }
+    fb.className = '';
+    fb.textContent = getFeedbackText(q, prevAnswer.chosenIndex);
+    nextBtn.classList.remove('hide');
+  } else {
+    fb.className = 'hide';
+    fb.textContent = '';
+    nextBtn.classList.add('hide');
+  }
+}
+
+function choose(i, btn) {
+  if (answered) return;
+  answered = true;
+  const q = deck[idx];
+  const buttons = [...document.querySelectorAll('#options .opt')];
+  buttons.forEach(b => b.disabled = true);
+
+  const isCorrect = i === q.answer;
+  userAnswers[q._id] = { chosenIndex: i, isCorrect };
+
+  const fb = document.getElementById('feedback');
+  fb.className = '';
+  if (isCorrect) {
+    btn.classList.add('correct');
+    score++;
+    fb.textContent = getFeedbackText(q, i);
+    speakFeedback('शाबाश, सही जवाब!');
+  } else {
+    btn.classList.add('wrong');
+    if (buttons[q.answer]) buttons[q.answer].classList.add('correct');
+    wrong.push(q);
+    fb.textContent = getFeedbackText(q, i);
+    speakFeedback('गलत जवाब, फिर कोशिश करो।');
+  }
+  document.getElementById('score').textContent = `स्कोर: ${score}`;
+  document.getElementById('bar').style.width = `${((idx + 1) / deck.length) * 100}%`;
+  document.getElementById('next').classList.remove('hide');
+}
+
+function goPrevQuestion() {
+  stopAudio();
+  const doneSec = document.getElementById('done');
+  if (!doneSec.classList.contains('hide')) {
+    doneSec.classList.add('hide');
+    document.getElementById('quiz').classList.remove('hide');
+    idx = Math.max(0, deck.length - 1);
+    render();
+    return;
+  }
+  if (idx > 0) {
+    idx--;
+    render();
+  }
+}
+
+function goNextQuestion() {
+  stopAudio();
+  if (idx + 1 < deck.length) {
+    idx++;
+    render();
+  } else {
+    showDone();
+  }
+}
+
+document.getElementById('listen').onclick = () => deck[idx] && speakChinese(deck[idx].zh);
+document.getElementById('listenSlow').onclick = () => deck[idx] && speakChinese(deck[idx].zh, 0.55);
+document.getElementById('prev').onclick = goPrevQuestion;
+document.getElementById('donePrev').onclick = goPrevQuestion;
+document.getElementById('next').onclick = goNextQuestion;
+
+function showDone() {
+  document.getElementById('quiz').classList.add('hide');
+  const done = document.getElementById('done');
+  done.classList.remove('hide');
+  document.getElementById('bar').style.width = '100%';
+  const pct = deck.length ? Math.round((score / deck.length) * 100) : 0;
+  document.getElementById('summary').textContent = `आपका स्कोर: ${score} / ${deck.length} (${pct}%)`;
+  document.getElementById('retryWrong').classList.toggle('hide', wrong.length === 0);
+}
+
+document.getElementById('reset').onclick = () => startSet(currentSetId);
+document.getElementById('restart').onclick = () => startSet(currentSetId);
+document.getElementById('retryWrong').onclick = () => {
+  if (!wrong.length) return;
+  const retryList = wrong.slice();
+  deck = shuffle(retryList);
+  idx = 0; score = 0; wrong = []; answered = false; userAnswers = {};
+  document.getElementById('done').classList.add('hide');
+  document.getElementById('quiz').classList.remove('hide');
+  render();
+};
+
+setSelect.onchange = () => startSet(setSelect.value);
+
+const fsBtn = document.getElementById('fsBtn');
+fsBtn.onclick = async () => {
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    else await document.exitFullscreen();
+  } catch {}
+};
+document.addEventListener('fullscreenchange', () => {
+  fsBtn.textContent = document.fullscreenElement ? '🗗 Exit Fullscreen' : '⛶ Fullscreen';
+});
+
+const modal = document.getElementById('managerModal');
+const modalMsg = document.getElementById('modalMsg');
+document.getElementById('openManager').onclick = () => {
+  modalMsg.textContent = '';
+  populateSetDropdowns();
+  renderSetManager();
+  modal.classList.remove('hide');
+};
+document.getElementById('closeManager').onclick = () => modal.classList.add('hide');
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hide'); });
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    ['single', 'bulk', 'sets'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hide', t !== tab);
+    });
+    if (tab === 'sets') renderSetManager();
+  };
+});
+
+function ensureCustomSet(targetId, newName) {
+  const customSets = loadCustomSets();
+  if (targetId && targetId !== DEFAULT_SET_ID) {
+    const existing = customSets.find(s => s.id === targetId);
+    if (existing) return { sets: customSets, target: existing };
+  }
+  const cleanName = (newName || '').trim() || `Custom Set ${customSets.length + 1}`;
+  const created = { id: 'set_' + Date.now(), name: cleanName, questions: [], builtin: false };
+  customSets.push(created);
+  return { sets: customSets, target: created };
+}
+
+document.getElementById('addSingleBtn').onclick = () => {
+  const zh = document.getElementById('sZh').value.trim();
+  const meaning = document.getElementById('sMeaning').value.trim();
+  if (!zh || !meaning) {
+    modalMsg.textContent = '⚠️ कृपया सवाल और सही उत्तर लिखें।';
+    return;
+  }
+  const py = document.getElementById('sPy').value.trim();
+  const hi = document.getElementById('sHi').value.trim();
+  const wrongs = [
+    document.getElementById('sW1').value.trim() || 'विकल्प 1',
+    document.getElementById('sW2').value.trim() || 'विकल्प 2',
+    document.getElementById('sW3').value.trim() || 'विकल्प 3'
+  ];
+  const allOpts = shuffle([meaning, ...wrongs]);
+  const answer = allOpts.indexOf(meaning);
+  const newQ = { zh, py, hi, meaning, options: allOpts, answer };
+
+  const targetVal = singleTargetSet.value;
+  if (targetVal === DEFAULT_SET_ID) {
+    DATA.push(newQ);
+  } else {
+    const { sets, target } = ensureCustomSet(targetVal, '');
+    target.questions.push(newQ);
+    saveCustomSets(sets);
+  }
+
+  ['sZh','sPy','sHi','sMeaning','sW1','sW2','sW3'].forEach(id => document.getElementById(id).value = '');
+  populateSetDropdowns();
+  modalMsg.textContent = `✅ सवाल "${zh}" जुड़ गया!`;
+  if (currentSetId === targetVal) startSet(currentSetId);
+};
+
+function parseBulkQuestions(raw) {
+  const trimmed = raw.trim();
+  if (!trimmed) return [];
+  if (trimmed.startsWith('[')) {
+    const arr = JSON.parse(trimmed);
+    return arr.filter(q => q && q.zh && (q.meaning || (Array.isArray(q.options) && q.options.length)));
+  }
+  const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const out = [];
+  for (const line of lines) {
+    const parts = line.split('|').map(p => p.trim());
+    if (parts.length < 4) continue;
+    const [zh, py, hi, meaning, ...wrongs] = parts;
+    const w = wrongs.filter(Boolean);
+    while (w.length < 3) w.push('अन्य विकल्प');
+    const opts = shuffle([meaning, ...w.slice(0, 3)]);
+    out.push({ zh, py: py || '', hi: hi || '', meaning, options: opts, answer: opts.indexOf(meaning) });
+  }
+  return out;
+}
+
+document.getElementById('importBulkBtn').onclick = () => {
+  try {
+    const qs = parseBulkQuestions(document.getElementById('bulkText').value);
+    if (!qs.length) {
+      modalMsg.textContent = '⚠️ कोई मान्य सवाल नहीं मिला। फ़ॉर्मेट जांचें।';
+      return;
+    }
+    const nameInput = document.getElementById('bulkSetName').value.trim();
+    const targetSelectVal = bulkTargetSet.value;
+    const { sets, target } = ensureCustomSet(nameInput ? '' : targetSelectVal, nameInput);
+    target.questions.push(...qs);
+    saveCustomSets(sets);
+    currentSetId = target.id;
+    populateSetDropdowns();
+    renderSetManager();
+    startSet(currentSetId);
+    modalMsg.textContent = `✅ "${target.name}" में ${qs.length} सवाल जुड़ गए!`;
+  } catch (err) {
+    modalMsg.textContent = '❌ इम्पोर्ट त्रुटि: ' + err.message;
+  }
+};
+
+document.getElementById('importFile').onchange = (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('bulkText').value = String(reader.result || '');
+    if (!document.getElementById('bulkSetName').value.trim()) {
+      document.getElementById('bulkSetName').value = file.name.replace(/\.[^.]+$/, '');
+    }
+    modalMsg.textContent = `📂 फ़ाइल लोड हुई: ${file.name}`;
+  };
+  reader.readAsText(file);
+};
+
+function renderSetManager() {
+  const container = document.getElementById('setListContainer');
+  const sets = getAllSets();
+  container.innerHTML = sets.map(s => `
+    <div class="set-item">
+      <div>
+        <strong>${escapeHtml(s.name)}</strong>
+        <div style="font-size:12px;color:var(--text-soft);">${s.questions.length} सवाल ${s.builtin ? '• Built-in' : '• Custom'}</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-gold" onclick="selectAndClose('${s.id}')">खोलें</button>
+        ${s.builtin ? '' : `<button type="button" class="btn-crimson" onclick="deleteCustomSet('${s.id}')">हटाएँ</button>`}
+      </div>
+    </div>
+  `).join('');
+}
+
+window.selectAndClose = (id) => {
+  startSet(id);
+  modal.classList.add('hide');
+};
+
+window.deleteCustomSet = (id) => {
+  const next = loadCustomSets().filter(s => s.id !== id);
+  saveCustomSets(next);
+  if (currentSetId === id) currentSetId = DEFAULT_SET_ID;
+  populateSetDropdowns();
+  renderSetManager();
+  startSet(currentSetId);
+  modalMsg.textContent = '🗑️ सेट हटा दिया गया।';
+};
+
+document.addEventListener('keydown', (e) => {
+  const tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+  const modalOpen = !modal.classList.contains('hide');
+  if (e.key === 'Escape' && modalOpen) {
+    modal.classList.add('hide');
+    return;
+  }
+  if (modalOpen) return;
+
+  const key = e.key.toLowerCase();
+  const optionButtons = [...document.querySelectorAll('#options .opt')];
+  const mapIndex = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+
+  if (e.key === 'ArrowLeft' || e.code === 'ArrowLeft' || e.keyCode === 37) {
+    e.preventDefault();
+    goPrevQuestion();
+    return;
+  }
+
+  if (e.key === 'ArrowRight' || e.code === 'ArrowRight' || e.keyCode === 39) {
+    if (document.getElementById('done').classList.contains('hide')) {
+      e.preventDefault();
+      goNextQuestion();
+    }
+    return;
+  }
+
+  if (key in mapIndex && !answered) {
+    const i = mapIndex[key];
+    if (optionButtons[i]) optionButtons[i].click();
+    return;
+  }
+
+  if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') {
+    const nextBtn = document.getElementById('next');
+    if (!nextBtn.classList.contains('hide')) {
+      e.preventDefault();
+      nextBtn.click();
+    }
+  } else if (key === 'r' || key === 's') {
+    document.getElementById('listen').click();
+  } else if (key === 'l') {
+    document.getElementById('listenSlow').click();
+  } else if (key === 'f') {
+    fsBtn.click();
+  }
+}, true);
+
+populateSetDropdowns();
+startSet(DEFAULT_SET_ID);
+</script>
+</body>
+</html>
