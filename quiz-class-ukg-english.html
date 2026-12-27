@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎈 UKG English Quiz (100 Questions)</title>
+<style>
+  :root {
+    --gold: #ffd84d;
+    --gold-bright: #ffe875;
+    --crimson: #b81d38;
+    --crimson-dark: #7a0f22;
+    --bg-glass: rgba(14, 18, 36, 0.78);
+    --panel-border: rgba(255, 216, 77, 0.75);
+    --text-main: #fff9f0;
+    --text-soft: #e8d8c8;
+    --ok: #19a95b;
+    --bad: #dc3545;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: system-ui, 'Noto Sans Devanagari', 'Microsoft YaHei', sans-serif;
+    color: var(--text-main);
+    background: #120816;
+  }
+
+  .bg-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b0b2e 0%, #4b1535 38%, #8f2d42 65%, #d96b43 85%, #f5b067 100%);
+  }
+  .bg-scene svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .bg-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 45%, rgba(20, 8, 28, 0.18) 0%, rgba(10, 4, 18, 0.62) 100%);
+    pointer-events: none;
+  }
+
+  .app {
+    position: relative;
+    z-index: 2;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(8px, 1.4vh, 18px) clamp(12px, 2vw, 32px);
+    gap: clamp(8px, 1.2vh, 14px);
+    overflow: hidden;
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(320px, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    background: rgba(18, 10, 30, 0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 216, 77, 0.6);
+    border-radius: 16px;
+    padding: clamp(8px, 1.1vh, 14px) clamp(14px, 1.8vw, 24px);
+    flex-shrink: 0;
+  }
+
+  .header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  select.set-select {
+    width: 100%;
+    max-width: 760px;
+    background: rgba(255, 248, 225, 0.98);
+    color: #2b1320;
+    border: 3px solid var(--gold);
+    border-radius: 14px;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: clamp(16px, 1.65vw, 24px);
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    text-align-last: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    border-radius: 12px;
+    padding: clamp(7px, 1vh, 11px) clamp(12px, 1.4vw, 18px);
+    font-weight: 700;
+    font-size: clamp(13px, 1.2vw, 16px);
+    transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .btn-plus {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    line-height: 1;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #e03656, #9c162e);
+    color: #fff;
+    border: 2.5px solid var(--gold);
+    box-shadow: 0 3px 0 #4f0916;
+  }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #ffe97a, #f4be1f);
+    color: #2b1200;
+    border: 2px solid #592f00;
+    box-shadow: 0 3px 0 #592f00;
+  }
+  .btn-crimson {
+    background: linear-gradient(180deg, #d9304f, #9c162e);
+    color: #fff;
+    border: 2px solid #ffd84d;
+    box-shadow: 0 3px 0 #4f0916;
+  }
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1.5px solid rgba(255, 216, 77, 0.6);
+  }
+  .btn-white {
+    background: #fff9f0;
+    color: #2b1320;
+    border: 2px solid #2b1320;
+  }
+
+  .panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 3px solid var(--panel-border);
+    border-radius: 24px;
+    padding: clamp(10px, 1.8vh, 22px) clamp(14px, 2.4vw, 34px);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+
+  .top-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: clamp(14px, 1.3vw, 18px);
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .progress {
+    height: 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-bottom: clamp(8px, 1.4vh, 16px);
+  }
+  .fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffde00, #ff6b6b);
+    transition: width 0.25s ease;
+  }
+
+  #quiz {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(12px, 2.4vw, 32px);
+    align-items: center;
+  }
+
+  .question-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: clamp(8px, 1.4vh, 16px);
+    height: 100%;
+  }
+
+  .zh {
+    font-size: clamp(22px, 2.8vw, 40px);
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.75), 0 0 24px rgba(255, 216, 77, 0.35);
+    line-height: 1.2;
+    word-break: normal;
+  }
+
+  .pron {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 248, 214, 0.96);
+    color: #1f1629;
+    border: 3px solid var(--gold);
+    border-radius: 18px;
+    padding: clamp(8px, 1.2vh, 14px) clamp(12px, 1.6vw, 22px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  }
+  .pron .label {
+    display: block;
+    font-size: clamp(10px, 0.9vw, 12px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #7d5200;
+    text-transform: uppercase;
+  }
+  .pron .pinyin {
+    display: block;
+    font-size: clamp(20px, 2.4vw, 34px);
+    font-weight: 850;
+    color: #ad1447;
+    margin: 2px 0;
+  }
+  .pron .hindi {
+    display: block;
+    font-size: clamp(15px, 1.6vw, 23px);
+    font-weight: 700;
+    color: #21243d;
+  }
+
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .speed-select {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1.5px solid rgba(255, 216, 77, 0.65);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: clamp(12px, 1.1vw, 14px);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .speed-select option { background: #1e1229; color: #fff; }
+  #notice {
+    width: 100%;
+    font-size: clamp(12px, 1.05vw, 14px);
+    color: #ffe8a3;
+    min-height: 1.2em;
+  }
+
+  .options-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(6px, 1.2vh, 12px);
+    height: 100%;
+    min-height: 0;
+  }
+  .options-side h3 {
+    margin: 0 0 2px;
+    color: var(--gold-bright);
+    font-size: clamp(16px, 1.6vw, 24px);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+  #options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(7px, 1.2vh, 12px);
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.96);
+    color: #161822;
+    border: 3px solid #2b1a2e;
+    border-radius: 16px;
+    box-shadow: 0 4px 0 #1b0f1e;
+    padding: clamp(7px, 1.1vh, 12px) clamp(10px, 1.2vw, 16px);
+    font-size: clamp(15px, 1.55vw, 22px);
+    font-weight: 800;
+    min-height: clamp(48px, 7.6vh, 72px);
+  }
+  .opt .letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 clamp(36px, 3vw, 48px);
+    height: clamp(36px, 3vw, 48px);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffe97a, #f5be1f);
+    color: #1d1000;
+    font-size: clamp(18px, 1.9vw, 26px);
+    font-weight: 900;
+    border: 2px solid #221300;
+  }
+  .opt:disabled { opacity: 1; cursor: default; }
+  .opt.correct { background: #c2ffd7 !important; border-color: #117a3f !important; color: #053d1e !important; }
+  .opt.wrong { background: #ffd1d6 !important; border-color: #a81c30 !important; color: #690b19 !important; }
+
+  #feedback {
+    padding: clamp(8px, 1.1vh, 12px) 14px;
+    border-radius: 12px;
+    background: rgba(255, 248, 214, 0.96);
+    color: #1d182b;
+    font-size: clamp(13px, 1.2vw, 17px);
+    font-weight: 700;
+    border: 2px solid var(--gold);
+  }
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 2px;
+  }
+
+  #done {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+  }
+  #done h2 {
+    font-size: clamp(28px, 3.6vw, 48px);
+    color: var(--gold-bright);
+    margin: 0;
+  }
+  #summary {
+    font-size: clamp(18px, 2vw, 26px);
+    color: #fff;
+    margin: 0;
+  }
+
+  .hide { display: none !important; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 3, 12, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    width: min(820px, 96vw);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #1b1026;
+    color: #fff;
+    border: 3px solid var(--gold);
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+  }
+  .modal h2 { margin: 0 0 6px; color: var(--gold-bright); font-size: 24px; }
+  .modal p.sub { margin: 0 0 14px; color: var(--text-soft); font-size: 14px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1.5px solid rgba(255,216,77,0.45);
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .tab-btn.active { background: var(--gold); color: #241200; border-color: var(--gold); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 13px; font-weight: 700; color: var(--gold-bright); }
+  .field input, .field textarea, .field select {
+    background: #fff9f0;
+    color: #1c1424;
+    border: 2px solid #c9a236;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font: inherit;
+    font-size: 14px;
+  }
+  .field textarea { min-height: 150px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .set-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .set-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,216,77,0.35);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .set-item strong { color: var(--gold-bright); }
+  .modal-msg { margin-top: 10px; font-size: 14px; font-weight: 700; color: #9effc4; }
+
+  @media (max-width: 900px) {
+    html, body { overflow: auto; }
+    .app { height: auto; min-height: 100vh; }
+    header { grid-template-columns: 1fr; }
+    select.set-select { max-width: none; font-size: 17px; }
+    #quiz { grid-template-columns: 1fr; }
+    .panel { overflow: visible; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true">
+  <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e3c72"/>
+        <stop offset="45%" stop-color="#2a5298"/>
+        <stop offset="78%" stop-color="#4facfe"/>
+        <stop offset="100%" stop-color="#a8edea"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff9c4" stop-opacity="1"/>
+        <stop offset="50%" stop-color="#ffd54f" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#ff9800" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+    <circle cx="1620" cy="180" r="190" fill="url(#sunGlow)"/>
+    <circle cx="1620" cy="180" r="85" fill="#fff59d"/>
+    <g fill="none" stroke-width="18" opacity="0.28">
+      <path d="M220,820 A740,740 0 0,1 1700,820" stroke="#ff5252"/>
+      <path d="M240,820 A720,720 0 0,1 1680,820" stroke="#ffb74d"/>
+      <path d="M260,820 A700,700 0 0,1 1660,820" stroke="#fff176"/>
+      <path d="M280,820 A680,680 0 0,1 1640,820" stroke="#69f0ae"/>
+      <path d="M300,820 A660,660 0 0,1 1620,820" stroke="#40c4ff"/>
+    </g>
+    <g fill="#ffffff" opacity="0.55">
+      <circle cx="240" cy="180" r="55"/><circle cx="300" cy="165" r="70"/><circle cx="370" cy="185" r="50"/>
+      <circle cx="880" cy="130" r="45"/><circle cx="935" cy="118" r="58"/><circle cx="995" cy="135" r="42"/>
+      <circle cx="1320" cy="240" r="40"/><circle cx="1370" cy="228" r="52"/><circle cx="1420" cy="244" r="38"/>
+    </g>
+    <path d="M0,780 Q320,660 680,750 T1420,720 T1920,770 L1920,1080 L0,1080 Z" fill="#2e7d32" opacity="0.85"/>
+    <path d="M0,840 Q420,740 880,830 T1920,810 L1920,1080 L0,1080 Z" fill="#1b5e20"/>
+    <g fill="#ffe082" opacity="0.7">
+      <circle cx="180" cy="90" r="5"/><circle cx="540" cy="70" r="6"/>
+      <circle cx="1180" cy="95" r="5"/><circle cx="1460" cy="110" r="4"/>
+      <circle cx="680" cy="210" r="4"/><circle cx="1790" cy="310" r="5"/>
+    </g>
+  </svg>
+</div>
+<div class="bg-vignette" aria-hidden="true"></div>
+
+<div class="app">
+  <header>
+    <div class="header-left">
+      <button type="button" class="btn-plus" id="openManager" title="नए सेट / सवाल जोड़ें" aria-label="नए सेट / सवाल जोड़ें">+</button>
+    </div>
+    <div class="header-center">
+      <select id="setSelect" class="set-select" title="क्वेश्चन सेट चुनें" aria-label="क्वेश्चन सेट चुनें"></select>
+    </div>
+    <div class="header-right">
+      <button type="button" class="btn-glass" id="fsBtn" title="फुल स्क्रीन (TV Mode)">⛶ Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="panel">
+    <div class="top-stats">
+      <span id="number"></span>
+      <span id="setBadge"></span>
+      <span id="score"></span>
+    </div>
+    <div class="progress" aria-label="प्रगति"><div class="fill" id="bar"></div></div>
+
+    <section id="quiz">
+      <div class="question-side">
+        <div class="zh" id="zh"></div>
+        <div class="pron">
+          <span class="label">📘 Chapter & Topic</span>
+          <span class="pinyin" id="promptPinyin"></span>
+          <span class="hindi" id="promptHindi"></span>
+        </div>
+        <div class="audio-bar">
+          <button class="btn-gold" type="button" id="listen">🔊 साफ़ आवाज़ में सुनें</button>
+          <button class="btn-glass" type="button" id="listenSlow">🐢 धीरे सुनें</button>
+          <select id="voiceRate" class="speed-select" title="आवाज़ की गति">
+            <option value="0.7">स्पीड: 0.7x</option>
+            <option value="0.85" selected>स्पीड: 0.85x (Clear)</option>
+            <option value="1">स्पीड: 1.0x</option>
+          </select>
+        </div>
+        <span id="notice" aria-live="polite"></span>
+      </div>
+
+      <div class="options-side">
+        <h3>सही उत्तर चुनें (Choose the correct answer):</h3>
+        <div id="options"></div>
+        <div id="feedback" class="hide" aria-live="polite"></div>
+        <div class="action-row">
+          <button class="btn-glass" type="button" id="prev">← पिछला</button>
+          <button class="btn-gold hide" type="button" id="next">अगला सवाल →</button>
+          <button class="btn-white" type="button" id="reset">नए सिरे से शुरू करें</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="done" class="hide">
+      <h2>🎉 क्विज़ पूरा हुआ!</h2>
+      <p id="summary" aria-live="polite"></p>
+      <div class="action-row">
+        <button class="btn-glass" type="button" id="donePrev">← पिछला सवाल देखें</button>
+        <button class="btn-gold" type="button" id="retryWrong">गलत सवाल दोहराएँ</button>
+        <button class="btn-white" type="button" id="restart">सभी फिर खेलें</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="managerModal" class="modal-backdrop hide" role="dialog" aria-modal="true" aria-labelledby="mgrTitle">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 id="mgrTitle">➕ नए सवाल / नया सेट जोड़ें</h2>
+      <button type="button" class="btn-glass" id="closeManager">✕ बंद करें</button>
+    </div>
+    <p class="sub">यहाँ आप एक-एक सवाल या पूरा नया सेट एक साथ जोड़ सकते हैं। सभी सेट आपके ब्राउज़र में सेव रहते हैं।</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="single">1 सवाल जोड़ें</button>
+      <button type="button" class="tab-btn" data-tab="bulk">पूरा सेट जोड़ें</button>
+      <button type="button" class="tab-btn" data-tab="sets">सभी सेट मैनेज करें</button>
+    </div>
+
+    <div id="tab-single">
+      <div class="form-grid">
+        <div class="field">
+          <label>किस सेट में जोड़ना है?</label>
+          <select id="singleTargetSet"></select>
+        </div>
+        <div class="field">
+          <label>चाइनीज वाक्य (Chinese)*</label>
+          <input id="sZh" type="text" placeholder="उदा: 早安">
+        </div>
+        <div class="field">
+          <label>Pinyin (पिनयिन)</label>
+          <input id="sPy" type="text" placeholder="उदा: zǎo'ān">
+        </div>
+        <div class="field">
+          <label>हिंदी उच्चारण</label>
+          <input id="sHi" type="text" placeholder="उदा: ज़ाओ-आन">
+        </div>
+        <div class="field full">
+          <label>सही हिंदी अर्थ (Correct Meaning)*</label>
+          <input id="sMeaning" type="text" placeholder="उदा: सुप्रभात">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 1</label>
+          <input id="sW1" type="text" placeholder="उदा: शुभ रात्रि">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 2</label>
+          <input id="sW2" type="text" placeholder="उदा: धन्यवाद">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 3</label>
+          <input id="sW3" type="text" placeholder="उदा: अलविदा">
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button type="button" class="btn-gold" id="addSingleBtn">✅ यह सवाल जोड़ें</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-bulk" class="hide">
+      <div class="form-grid">
+        <div class="field">
+          <label>नए सेट का नाम लिखें (या नीचे से चुनें)</label>
+          <input id="bulkSetName" type="text" placeholder="उदा: Romantic Set 2">
+        </div>
+        <div class="field">
+          <label>या मौजूदा सेट में जोड़ें</label>
+          <select id="bulkTargetSet"></select>
+        </div>
+        <div class="field full">
+          <label>फ़ॉर्मेट: हर लाइन में 1 सवाल (| से अलग करके) या JSON पेस्ट करें</label>
+          <textarea id="bulkText" placeholder="早安 | zǎo'ān | ज़ाओ-आन | सुप्रभात | शुभ रात्रि | धन्यवाद | अलविदा
+晚安 | wǎn'ān | वान-आन | शुभ रात्रि | सुप्रभात | नमस्ते | माफ़ करें"></textarea>
+        </div>
+        <div class="field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button type="button" class="btn-gold" id="importBulkBtn">📥 नया सेट / सवाल इम्पोर्ट करें</button>
+          <label class="btn-glass" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+            📂 .json / .txt फ़ाइल चुनें
+            <input type="file" id="importFile" accept=".json,.txt,.csv" style="display:none">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-sets" class="hide">
+      <div id="setListContainer" class="set-list"></div>
+    </div>
+
+    <div id="modalMsg" class="modal-msg"></div>
+  </div>
+</div>
+
+<audio id="player" preload="none"></audio>
+
+<script>
+const DEFAULT_SET_ID = 'default_ukg_english';
+const STORAGE_KEY = 'ukg_english_quiz_custom_sets_v1';
+
+const DATA = [
+  {"zh":"Which letter comes after 'A'?","py":"Ch 1: Let's Revise ABC","hi":"Alphabet Revision","meaning":"B","options":["E","B","D","C"],"answer":1},
+  {"zh":"Which word begins with the letter 'A'?","py":"Ch 1: Let's Revise ABC","hi":"Alphabet Revision","meaning":"Apple","options":["Ball","Apple","Dog","Chair"],"answer":1},
+  {"zh":"Which letter is for 'Elephant'?","py":"Ch 1: Let's Revise ABC","hi":"Alphabet Revision","meaning":"E","options":["F","G","H","E"],"answer":3},
+  {"zh":"Which word begins with the letter 'L'?","py":"Ch 1: Let's Revise ABC","hi":"Alphabet Revision","meaning":"Lion","options":["Lion","Octopus","Kangaroo","Moon"],"answer":0},
+  {"zh":"Which letter comes between 'P' and 'R'?","py":"Ch 1: Let's Revise ABC","hi":"Alphabet Revision","meaning":"Q","options":["T","Q","S","O"],"answer":1},
+  {"zh":"Which is the last letter of the English alphabet?","py":"Ch 1: Let's Revise ABC","hi":"Alphabet Revision","meaning":"Z","options":["W","X","Y","Z"],"answer":3},
+  {"zh":"How many vowels are there in the English alphabet?","py":"Ch 2: Vowels and Consonants","hi":"Vowels","meaning":"5","options":["5","6","4","21"],"answer":0},
+  {"zh":"Which letters are the vowels?","py":"Ch 2: Vowels and Consonants","hi":"Vowels","meaning":"a, e, i, o, u","options":["a, b, c, d, e","a, e, i, o, u","b, c, d, f, g","p, q, r, s, t"],"answer":1},
+  {"zh":"How many consonants are there in the English alphabet?","py":"Ch 2: Vowels and Consonants","hi":"Consonants","meaning":"21","options":["20","5","26","21"],"answer":3},
+  {"zh":"Which of these is a vowel?","py":"Ch 2: Vowels and Consonants","hi":"Vowels","meaning":"e","options":["e","k","b","m"],"answer":0},
+  {"zh":"Which of these is a consonant?","py":"Ch 2: Vowels and Consonants","hi":"Consonants","meaning":"t","options":["t","a","i","o"],"answer":0},
+  {"zh":"Which word begins with a vowel?","py":"Ch 2: Vowels and Consonants","hi":"Vowels","meaning":"apple","options":["apple","tomato","nib","peacock"],"answer":0},
+  {"zh":"Which word begins with a vowel?","py":"Ch 2: Vowels and Consonants","hi":"Vowels","meaning":"orange","options":["mango","orange","hen","zebra"],"answer":1},
+  {"zh":"Which word begins with a consonant?","py":"Ch 2: Vowels and Consonants","hi":"Consonants","meaning":"dog","options":["dog","umbrella","egg","ant"],"answer":0},
+  {"zh":"Which word has the 'a' sound like 'cat'?","py":"Ch 3: Fun With Phonics (a)","hi":"Sound of 'a'","meaning":"bat","options":["bat","pot","pin","pet"],"answer":0},
+  {"zh":"Fill in the blank: A fat ____ has a bat.","py":"Ch 3: Fun With Phonics (a)","hi":"Sound of 'a'","meaning":"lad","options":["bed","kid","dog","lad"],"answer":3},
+  {"zh":"Which word rhymes with 'fan'?","py":"Ch 3: Fun With Phonics (a)","hi":"Sound of 'a'","meaning":"man","options":["men","fin","fun","man"],"answer":3},
+  {"zh":"Unscramble the jumbled letters: 'aht'","py":"Ch 3: Fun With Phonics (a)","hi":"Sound of 'a'","meaning":"hat","options":["mat","hat","rat","cat"],"answer":1},
+  {"zh":"Which word rhymes with 'car'?","py":"Ch 3: Fun With Phonics (a)","hi":"Sound of 'a'","meaning":"jar","options":["jar","van","cap","tap"],"answer":0},
+  {"zh":"Which word has the 'e' sound like 'pet'?","py":"Ch 3: Fun With Phonics (e)","hi":"Sound of 'e'","meaning":"net","options":["cup","cat","pin","net"],"answer":3},
+  {"zh":"Fill in the blank: He has a ____.","py":"Ch 3: Fun With Phonics (e)","hi":"Sound of 'e'","meaning":"pet","options":["pat","pit","pot","pet"],"answer":3},
+  {"zh":"Which word rhymes with 'red'?","py":"Ch 3: Fun With Phonics (e)","hi":"Sound of 'e'","meaning":"bed","options":["pan","bin","sun","bed"],"answer":3},
+  {"zh":"Which word rhymes with 'hen'?","py":"Ch 3: Fun With Phonics (e)","hi":"Sound of 'e'","meaning":"pen","options":["pin","pan","pen","bun"],"answer":2},
+  {"zh":"Fill in the blank: Sam has a set of red ____.","py":"Ch 3: Fun With Phonics (e)","hi":"Sound of 'e'","meaning":"pens","options":["pots","pins","pens","bats"],"answer":2},
+  {"zh":"Which word has the 'i' sound like 'pin'?","py":"Ch 3: Fun With Phonics (i)","hi":"Sound of 'i'","meaning":"bin","options":["hot","bat","pet","bin"],"answer":3},
+  {"zh":"Fill in the blank: The pin is in the ____.","py":"Ch 3: Fun With Phonics (i)","hi":"Sound of 'i'","meaning":"bin","options":["bin","bed","bun","bag"],"answer":0},
+  {"zh":"Which word rhymes with 'sit'?","py":"Ch 3: Fun With Phonics (i)","hi":"Sound of 'i'","meaning":"pit","options":["pat","pet","pit","pot"],"answer":2},
+  {"zh":"Which word has the 'o' sound like 'pot'?","py":"Ch 3: Fun With Phonics (o)","hi":"Sound of 'o'","meaning":"hot","options":["hut","hat","hit","hot"],"answer":3},
+  {"zh":"Fill in the blank: The old man is on the ____.","py":"Ch 3: Fun With Phonics (o)","hi":"Sound of 'o'","meaning":"cot","options":["cat","cut","cot","kit"],"answer":2},
+  {"zh":"Which word has the 'u' sound like 'tub'?","py":"Ch 3: Fun With Phonics (u)","hi":"Sound of 'u'","meaning":"cub","options":["cab","cob","bib","cub"],"answer":3},
+  {"zh":"Fill in the blank: The bug is on the ____.","py":"Ch 3: Fun With Phonics (u)","hi":"Sound of 'u'","meaning":"rug","options":["bag","rag","leg","rug"],"answer":3},
+  {"zh":"Which word rhymes with 'sun'?","py":"Ch 3: Fun With Phonics (u)","hi":"Sound of 'u'","meaning":"bun","options":["bin","bun","pen","pan"],"answer":1},
+  {"zh":"Complete the word: p _ l l o w","py":"Ch 4: Words","hi":"Pictures and Words","meaning":"pillow","options":["pillow","pullow","pellow","pallow"],"answer":0},
+  {"zh":"Complete the word: g l _ s s","py":"Ch 4: Words","hi":"Pictures and Words","meaning":"glass","options":["gluss","gless","gloss","glass"],"answer":3},
+  {"zh":"Complete the word: c h _ i r","py":"Ch 4: Words","hi":"Pictures and Words","meaning":"chair","options":["choir","cheir","chier","chair"],"answer":3},
+  {"zh":"Which word begins with 'ch'?","py":"Ch 5: New Words","hi":"New Words ('ch')","meaning":"cheese","options":["shark","shop","shoes","cheese"],"answer":3},
+  {"zh":"Which word begins with 'ch'?","py":"Ch 5: New Words","hi":"New Words ('ch')","meaning":"teacher","options":["shirt","teacher","sheep","shell"],"answer":1},
+  {"zh":"Which word begins with 'ch'?","py":"Ch 5: New Words","hi":"New Words ('ch')","meaning":"cherry","options":["shake","ship","cherry","shut"],"answer":2},
+  {"zh":"Which word begins with 'sh'?","py":"Ch 5: New Words","hi":"New Words ('sh')","meaning":"shop","options":["chick","chair","shop","chips"],"answer":2},
+  {"zh":"Which word begins with 'sh'?","py":"Ch 5: New Words","hi":"New Words ('sh')","meaning":"shoes","options":["chef","shoes","beach","cheese"],"answer":1},
+  {"zh":"Which word begins with 'sh'?","py":"Ch 5: New Words","hi":"New Words ('sh')","meaning":"sheep","options":["sheep","chair","children","cherry"],"answer":0},
+  {"zh":"What does the clock say in the poem?","py":"Poem Time: The Clock","hi":"The Clock","meaning":"Tick-Tock","options":["Ring-Ring","Ding-Dong","Tick-Tock","Beep-Beep"],"answer":2},
+  {"zh":"What does the poem tell us to do when we wake up?","py":"Poem Time: The Clock","hi":"The Clock","meaning":"Take a walk","options":["Watch TV","Take a walk","Go to sleep","Eat a cake"],"answer":1},
+  {"zh":"Which word do we use with 'I'?","py":"Ch 6: Hello!","hi":"am / are","meaning":"am","options":["is","are","were","am"],"answer":3},
+  {"zh":"Which word do we use with 'You'?","py":"Ch 6: Hello!","hi":"am / are","meaning":"are","options":["was","am","are","is"],"answer":2},
+  {"zh":"Fill in the blank: I ____ short.","py":"Ch 6: Hello!","hi":"am / are","meaning":"am","options":["am","is","are","have"],"answer":0},
+  {"zh":"Fill in the blank: You ____ tall.","py":"Ch 6: Hello!","hi":"am / are","meaning":"are","options":["has","are","am","is"],"answer":1},
+  {"zh":"Before a naming word beginning with a consonant, we use ____.","py":"Ch 7: Use of 'A' and 'An'","hi":"Rule","meaning":"a","options":["in","an","the","a"],"answer":3},
+  {"zh":"Before a naming word beginning with a vowel, we use ____.","py":"Ch 7: Use of 'A' and 'An'","hi":"Rule","meaning":"an","options":["to","a","an","on"],"answer":2},
+  {"zh":"Fill in the blank: ____ apple","py":"Ch 7: Use of 'A' and 'An'","hi":"A / An","meaning":"An","options":["Am","An","Is","A"],"answer":1},
+  {"zh":"Fill in the blank: ____ elephant","py":"Ch 7: Use of 'A' and 'An'","hi":"A / An","meaning":"An","options":["An","And","Are","A"],"answer":0},
+  {"zh":"Fill in the blank: ____ orange","py":"Ch 7: Use of 'A' and 'An'","hi":"A / An","meaning":"An","options":["Out","In","An","A"],"answer":2},
+  {"zh":"Fill in the blank: ____ hut","py":"Ch 7: Use of 'A' and 'An'","hi":"A / An","meaning":"A","options":["An","Is","A","Am"],"answer":2},
+  {"zh":"Fill in the blank: ____ girl","py":"Ch 7: Use of 'A' and 'An'","hi":"A / An","meaning":"A","options":["On","An","Are","A"],"answer":3},
+  {"zh":"Fill in the blank: ____ ox","py":"Ch 7: Use of 'A' and 'An'","hi":"A / An","meaning":"An","options":["Up","A","In","An"],"answer":3},
+  {"zh":"What is the opposite of 'Day'?","py":"Ch 8: Opposites","hi":"Opposites","meaning":"Night","options":["Night","Up","Tall","Near"],"answer":0},
+  {"zh":"What is the opposite of 'Up'?","py":"Ch 8: Opposites","hi":"Opposites","meaning":"Down","options":["Over","Far","Short","Down"],"answer":3},
+  {"zh":"What is the opposite of 'Under'?","py":"Ch 8: Opposites","hi":"Opposites","meaning":"Over","options":["Day","Near","Cry","Over"],"answer":3},
+  {"zh":"What is the opposite of 'Short'?","py":"Ch 8: Opposites","hi":"Opposites","meaning":"Tall","options":["Tall","Night","Laugh","Down"],"answer":0},
+  {"zh":"What is the opposite of 'Far'?","py":"Ch 8: Opposites","hi":"Opposites","meaning":"Near","options":["Up","Cry","Near","Over"],"answer":2},
+  {"zh":"What is the opposite of 'Cry'?","py":"Ch 8: Opposites","hi":"Opposites","meaning":"Laugh","options":["Night","Laugh","Short","Down"],"answer":1},
+  {"zh":"He is my ____. He works in an office.","py":"Ch 9: Role of Family Members","hi":"Family Members","meaning":"father","options":["sister","mother","aunt","father"],"answer":3},
+  {"zh":"She is my ____. She cooks food for the family.","py":"Ch 9: Role of Family Members","hi":"Family Members","meaning":"mother","options":["brother","father","uncle","mother"],"answer":3},
+  {"zh":"He/She is my brother/sister. We ____ together.","py":"Ch 9: Role of Family Members","hi":"Family Members","meaning":"play","options":["play","cook","work","drive"],"answer":0},
+  {"zh":"This is Ms. Rita. ____ is a teacher.","py":"Ch 10: He or She","hi":"He / She","meaning":"She","options":["She","We","He","It"],"answer":0},
+  {"zh":"This is Mr. Sharma. ____ is a doctor.","py":"Ch 10: He or She","hi":"He / She","meaning":"He","options":["She","They","It","He"],"answer":3},
+  {"zh":"This is my sister. ____ likes to dance.","py":"Ch 10: He or She","hi":"He / She","meaning":"She","options":["You","It","He","She"],"answer":3},
+  {"zh":"This is my father. ____ takes me to school.","py":"Ch 10: He or She","hi":"He / She","meaning":"He","options":["He","It","She","I"],"answer":0},
+  {"zh":"Is a dog an animal? Choose the correct reply.","py":"Ch 11: Use of 'Yes' or 'No'","hi":"Yes / No","meaning":"Yes, it is.","options":["No, it is not.","No, I am not.","Yes, it is.","Yes, I am."],"answer":2},
+  {"zh":"Is an apple a bird?","py":"Ch 11: Use of 'Yes' or 'No'","hi":"Yes / No","meaning":"No, it is not.","options":["Yes, it is.","No, I am not.","Yes, they are.","No, it is not."],"answer":3},
+  {"zh":"Is that a crow? (Showing a deer)","py":"Ch 11: Use of 'Yes' or 'No'","hi":"Yes / No","meaning":"No, that is not. That is a deer.","options":["Yes, this is a crow.","No, it is a dog.","Yes, that is.","No, that is not. That is a deer."],"answer":3},
+  {"zh":"Fill in the blank: ____ a goat.","py":"Ch 12: Use of 'This is' / 'These are'","hi":"This is / These are","meaning":"This is","options":["We are","These are","Those are","This is"],"answer":3},
+  {"zh":"Fill in the blank: ____ her kids (more than one).","py":"Ch 12: Use of 'This is' / 'These are'","hi":"This is / These are","meaning":"These are","options":["That is","These are","This is","It is"],"answer":1},
+  {"zh":"Fill in the blank: ____ birds (many).","py":"Ch 12: Use of 'This is' / 'These are'","hi":"This is / These are","meaning":"These are","options":["These are","He is","This is","That is"],"answer":0},
+  {"zh":"Fill in the blank: ____ a sun.","py":"Ch 12: Use of 'This is' / 'These are'","hi":"This is / These are","meaning":"This is","options":["These are","Those are","They are","This is"],"answer":3},
+  {"zh":"Complete the sentence: What is this? ____ is a bird.","py":"Ch 13: Use of 'What'","hi":"Use of 'What'","meaning":"This","options":["Those","These","They","This"],"answer":3},
+  {"zh":"Which word is used to ask about an object or thing?","py":"Ch 13: Use of 'What'","hi":"Use of 'What'","meaning":"What","options":["And","What","No","Yes"],"answer":1},
+  {"zh":"The bird is ____ the nest.","py":"Ch 14: Use of 'In' and 'Out'","hi":"In / Out","meaning":"in","options":["up","out","in","day"],"answer":2},
+  {"zh":"He is ____ of the classroom.","py":"Ch 14: Use of 'In' and 'Out'","hi":"In / Out","meaning":"out","options":["out","on","to","in"],"answer":0},
+  {"zh":"We sleep on the ____.","py":"Ch 14: Use of 'In' and 'Out'","hi":"Inside My House","meaning":"bed","options":["chair","bed","carpet","cooler"],"answer":1},
+  {"zh":"We drink cold water from the ____.","py":"Inside My House","hi":"Inside My House","meaning":"refrigerator","options":["bed","cooler","refrigerator","carpet"],"answer":2},
+  {"zh":"We keep books in a ____.","py":"Inside My House","hi":"Inside My House","meaning":"book shelf","options":["bathtub","book shelf","sink","carpet"],"answer":1},
+  {"zh":"Who stitches our clothes?","py":"Community Helpers","hi":"Community Helpers","meaning":"The tailor","options":["The cobbler","The postman","The barber","The tailor"],"answer":3},
+  {"zh":"Who brings our letters?","py":"Community Helpers","hi":"Community Helpers","meaning":"The postman","options":["The teacher","The postman","The milkman","The driver"],"answer":1},
+  {"zh":"Who cuts our hair?","py":"Community Helpers","hi":"Community Helpers","meaning":"The barber","options":["The barber","The cobbler","The tailor","The doctor"],"answer":0},
+  {"zh":"Who mends our shoes?","py":"Community Helpers","hi":"Community Helpers","meaning":"The cobbler","options":["The postman","The policeman","The cobbler","The barber"],"answer":2},
+  {"zh":"Question: Is this a clock? Answer: ____","py":"Ch 15: Is This...?","hi":"Is This...?","meaning":"Yes, it is a clock.","options":["Yes, it is a clock.","No, I am a clock.","Yes, they are.","No, this are."],"answer":0},
+  {"zh":"The word 'and' is a ____ word.","py":"Ch 16: Use of 'And'","hi":"Use of 'And'","meaning":"joining","options":["joining","naming","action","opposite"],"answer":0},
+  {"zh":"Fill in the blank: Bread ____ Butter.","py":"Ch 16: Use of 'And'","hi":"Use of 'And'","meaning":"and","options":["and","an","out","in"],"answer":0},
+  {"zh":"Fill in the blank: Bat ____ Ball.","py":"Ch 16: Use of 'And'","hi":"Use of 'And'","meaning":"and","options":["no","is","on","and"],"answer":3},
+  {"zh":"What should you say when you hurt someone?","py":"Ch 17: Good Manners","hi":"Good Manners","meaning":"Sorry","options":["Thank you","Hello","Sorry","Please"],"answer":2},
+  {"zh":"What should you say when you ask for something?","py":"Ch 17: Good Manners","hi":"Good Manners","meaning":"Please","options":["Excuse Me","Please","Sorry","Bye"],"answer":1},
+  {"zh":"What should you say when you receive something?","py":"Ch 17: Good Manners","hi":"Good Manners","meaning":"Thank you","options":["Sorry","Thank you","Please","No"],"answer":1},
+  {"zh":"How many days are there in a week?","py":"Ch 18: Days of the Week","hi":"Days of the Week","meaning":"Seven","options":["Seven","Eight","Six","Five"],"answer":0},
+  {"zh":"Which day comes between Monday and Wednesday?","py":"Ch 18: Days of the Week","hi":"Days of the Week","meaning":"Tuesday","options":["Thursday","Tuesday","Sunday","Friday"],"answer":1},
+  {"zh":"Which day comes before Thursday?","py":"Ch 18: Days of the Week","hi":"Days of the Week","meaning":"Wednesday","options":["Saturday","Friday","Monday","Wednesday"],"answer":3},
+  {"zh":"Which day comes between Thursday and Saturday?","py":"Ch 18: Days of the Week","hi":"Days of the Week","meaning":"Friday","options":["Sunday","Tuesday","Friday","Monday"],"answer":2},
+  {"zh":"What was the name of the hare in the story?","py":"Story Time: The Hare and the Tortoise","hi":"The Hare and the Tortoise","meaning":"Avi","options":["Mickey","John","Sam","Avi"],"answer":3},
+  {"zh":"What was the name of the tortoise in the story?","py":"Story Time: The Hare and the Tortoise","hi":"The Hare and the Tortoise","meaning":"Mickey","options":["Mickey","Harry","David","Avi"],"answer":0},
+  {"zh":"Who won the running race?","py":"Story Time: The Hare and the Tortoise","hi":"The Hare and the Tortoise","meaning":"Mickey (the tortoise)","options":["Mickey (the tortoise)","The frog","The lion","Avi (the hare)"],"answer":0}
+];
+
+function loadCustomSets() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+function saveCustomSets(sets) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(sets));
+}
+function getAllSets() {
+  return [
+    { id: DEFAULT_SET_ID, name: '🎈 UKG English Quiz', questions: DATA, builtin: true },
+    ...loadCustomSets()
+  ];
+}
+
+let currentSetId = DEFAULT_SET_ID;
+let deck = [], idx = 0, score = 0, wrong = [], answered = false, userAnswers = {};
+
+const setSelect = document.getElementById('setSelect');
+const singleTargetSet = document.getElementById('singleTargetSet');
+const bulkTargetSet = document.getElementById('bulkTargetSet');
+const setBadge = document.getElementById('setBadge');
+const player = document.getElementById('player');
+const notice = document.getElementById('notice');
+const rateSelect = document.getElementById('voiceRate');
+
+function getActiveSet() {
+  const sets = getAllSets();
+  return sets.find(s => s.id === currentSetId) || sets[0];
+}
+
+function populateSetDropdowns() {
+  const sets = getAllSets();
+  const optionsHtml = sets.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${s.questions.length})</option>`).join('');
+  setSelect.innerHTML = optionsHtml;
+  setSelect.value = getActiveSet().id;
+
+  singleTargetSet.innerHTML = optionsHtml;
+  bulkTargetSet.innerHTML = `<option value="">-- नया सेट बनाएँ --</option>` + optionsHtml;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getFeedbackText(q, chosenIndex) {
+  if (chosenIndex === q.answer) {
+    return `✅ Good, correct answer! ${q.zh} (${q.py}) = ${q.meaning}`;
+  }
+  return `❌ You missed it, it's an incorrect answer. सही उत्तर: ${q.options[q.answer]} (${q.zh} • ${q.py})`;
+}
+
+function startSet(setId, customQuestions = null) {
+  const sets = getAllSets();
+  const found = sets.find(s => s.id === setId) || sets[0];
+  currentSetId = found.id;
+  setSelect.value = currentSetId;
+  const source = customQuestions || found.questions;
+  deck = source.map((q, i) => ({ ...q, _id: i }));
+  idx = 0; score = 0; wrong = []; answered = false; userAnswers = {};
+  document.getElementById('done').classList.add('hide');
+  document.getElementById('quiz').classList.remove('hide');
+  render();
+}
+
+function stopAudio() {
+  try { player.pause(); player.currentTime = 0; } catch {}
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+}
+
+function speakChinese(text, forceRate = null) {
+  stopAudio();
+  const rate = forceRate !== null ? forceRate : parseFloat(rateSelect.value || '0.85');
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-IN';
+    u.rate = rate;
+    const voices = speechSynthesis.getVoices();
+    const zhVoice = voices.find(v => /en-IN|en-GB|en-US|en/i.test(v.lang));
+    if (zhVoice) u.voice = zhVoice;
+    u.onstart = () => { notice.textContent = `🔊 बोला जा रहा है (${rate}x)...`; };
+    u.onend = () => { notice.textContent = ''; };
+    u.onerror = () => { notice.textContent = '⚠️ इस डिवाइस में English TTS उपलब्ध नहीं है।'; };
+    speechSynthesis.speak(u);
+  } else {
+    notice.textContent = '⚠️ इस ब्राउज़र में आवाज़ समर्थित नहीं है।';
+  }
+}
+
+function speakFeedback(text) {
+  try { player.pause(); player.currentTime = 0; } catch {}
+  try {
+    if ('speechSynthesis' in window) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-IN';
+      u.rate = parseFloat(rateSelect.value || '0.85');
+      const voices = speechSynthesis.getVoices();
+      const enVoice = voices.find(v => /en-IN|en-GB|en-US|en/i.test(v.lang));
+      if (enVoice) u.voice = enVoice;
+      u.onstart = () => { notice.textContent = '🔊 ' + text; };
+      u.onend = () => { notice.textContent = ''; };
+      u.onerror = () => { notice.textContent = ''; };
+      speechSynthesis.speak(u);
+    }
+  } catch {}
+}
+
+function render() {
+  const activeSet = getActiveSet();
+  if (!deck.length) {
+    document.getElementById('zh').textContent = 'कोई सवाल नहीं';
+    document.getElementById('promptPinyin').textContent = '';
+    document.getElementById('promptHindi').textContent = '+ बटन से सवाल जोड़ें';
+    document.getElementById('options').innerHTML = '';
+    return;
+  }
+  const q = deck[idx];
+  const prevAnswer = userAnswers[q._id];
+  answered = Boolean(prevAnswer);
+
+  document.getElementById('number').textContent = `सवाल ${idx + 1} / ${deck.length}`;
+  setBadge.textContent = activeSet.name;
+  document.getElementById('score').textContent = `स्कोर: ${score}`;
+  document.getElementById('bar').style.width = `${((idx + (answered ? 1 : 0)) / deck.length) * 100}%`;
+  document.getElementById('zh').textContent = q.zh;
+  document.getElementById('promptPinyin').textContent = q.py || '';
+  document.getElementById('promptHindi').textContent = q.hi || '';
+  notice.textContent = '';
+
+  const prevBtn = document.getElementById('prev');
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+
+  const fb = document.getElementById('feedback');
+  const nextBtn = document.getElementById('next');
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const box = document.getElementById('options');
+  box.innerHTML = '';
+  const buttons = [];
+  q.options.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.innerHTML = `<span class="letter">${letters[i] || (i+1)}</span><span>${escapeHtml(opt)}</span>`;
+    b.onclick = () => choose(i, b);
+    box.appendChild(b);
+    buttons.push(b);
+  });
+
+  if (prevAnswer) {
+    buttons.forEach(b => b.disabled = true);
+    if (prevAnswer.chosenIndex === q.answer) {
+      buttons[prevAnswer.chosenIndex].classList.add('correct');
+    } else {
+      if (buttons[prevAnswer.chosenIndex]) buttons[prevAnswer.chosenIndex].classList.add('wrong');
+      if (buttons[q.answer]) buttons[q.answer].classList.add('correct');
+    }
+    fb.className = '';
+    fb.textContent = getFeedbackText(q, prevAnswer.chosenIndex);
+    nextBtn.classList.remove('hide');
+  } else {
+    fb.className = 'hide';
+    fb.textContent = '';
+    nextBtn.classList.add('hide');
+  }
+}
+
+function choose(i, btn) {
+  if (answered) return;
+  answered = true;
+  const q = deck[idx];
+  const buttons = [...document.querySelectorAll('#options .opt')];
+  buttons.forEach(b => b.disabled = true);
+
+  const isCorrect = i === q.answer;
+  userAnswers[q._id] = { chosenIndex: i, isCorrect };
+
+  const fb = document.getElementById('feedback');
+  fb.className = '';
+  if (isCorrect) {
+    btn.classList.add('correct');
+    score++;
+    fb.textContent = getFeedbackText(q, i);
+    speakFeedback('Good, correct answer!');
+  } else {
+    btn.classList.add('wrong');
+    if (buttons[q.answer]) buttons[q.answer].classList.add('correct');
+    wrong.push(q);
+    fb.textContent = getFeedbackText(q, i);
+    speakFeedback("You missed it, it's an incorrect answer.");
+  }
+  document.getElementById('score').textContent = `स्कोर: ${score}`;
+  document.getElementById('bar').style.width = `${((idx + 1) / deck.length) * 100}%`;
+  document.getElementById('next').classList.remove('hide');
+}
+
+function goPrevQuestion() {
+  stopAudio();
+  const doneSec = document.getElementById('done');
+  if (!doneSec.classList.contains('hide')) {
+    doneSec.classList.add('hide');
+    document.getElementById('quiz').classList.remove('hide');
+    idx = Math.max(0, deck.length - 1);
+    render();
+    return;
+  }
+  if (idx > 0) {
+    idx--;
+    render();
+  }
+}
+
+function goNextQuestion() {
+  stopAudio();
+  if (idx + 1 < deck.length) {
+    idx++;
+    render();
+  } else {
+    showDone();
+  }
+}
+
+document.getElementById('listen').onclick = () => deck[idx] && speakChinese(deck[idx].zh);
+document.getElementById('listenSlow').onclick = () => deck[idx] && speakChinese(deck[idx].zh, 0.55);
+document.getElementById('prev').onclick = goPrevQuestion;
+document.getElementById('donePrev').onclick = goPrevQuestion;
+document.getElementById('next').onclick = goNextQuestion;
+
+function showDone() {
+  document.getElementById('quiz').classList.add('hide');
+  const done = document.getElementById('done');
+  done.classList.remove('hide');
+  document.getElementById('bar').style.width = '100%';
+  const pct = deck.length ? Math.round((score / deck.length) * 100) : 0;
+  document.getElementById('summary').textContent = `आपका स्कोर: ${score} / ${deck.length} (${pct}%)`;
+  document.getElementById('retryWrong').classList.toggle('hide', wrong.length === 0);
+}
+
+document.getElementById('reset').onclick = () => startSet(currentSetId);
+document.getElementById('restart').onclick = () => startSet(currentSetId);
+document.getElementById('retryWrong').onclick = () => {
+  if (!wrong.length) return;
+  const retryList = wrong.slice();
+  deck = shuffle(retryList);
+  idx = 0; score = 0; wrong = []; answered = false; userAnswers = {};
+  document.getElementById('done').classList.add('hide');
+  document.getElementById('quiz').classList.remove('hide');
+  render();
+};
+
+setSelect.onchange = () => startSet(setSelect.value);
+
+const fsBtn = document.getElementById('fsBtn');
+fsBtn.onclick = async () => {
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    else await document.exitFullscreen();
+  } catch {}
+};
+document.addEventListener('fullscreenchange', () => {
+  fsBtn.textContent = document.fullscreenElement ? '🗗 Exit Fullscreen' : '⛶ Fullscreen';
+});
+
+const modal = document.getElementById('managerModal');
+const modalMsg = document.getElementById('modalMsg');
+document.getElementById('openManager').onclick = () => {
+  modalMsg.textContent = '';
+  populateSetDropdowns();
+  renderSetManager();
+  modal.classList.remove('hide');
+};
+document.getElementById('closeManager').onclick = () => modal.classList.add('hide');
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hide'); });
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    ['single', 'bulk', 'sets'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hide', t !== tab);
+    });
+    if (tab === 'sets') renderSetManager();
+  };
+});
+
+function ensureCustomSet(targetId, newName) {
+  const customSets = loadCustomSets();
+  if (targetId && targetId !== DEFAULT_SET_ID) {
+    const existing = customSets.find(s => s.id === targetId);
+    if (existing) return { sets: customSets, target: existing };
+  }
+  const cleanName = (newName || '').trim() || `Custom Set ${customSets.length + 1}`;
+  const created = { id: 'set_' + Date.now(), name: cleanName, questions: [], builtin: false };
+  customSets.push(created);
+  return { sets: customSets, target: created };
+}
+
+document.getElementById('addSingleBtn').onclick = () => {
+  const zh = document.getElementById('sZh').value.trim();
+  const meaning = document.getElementById('sMeaning').value.trim();
+  if (!zh || !meaning) {
+    modalMsg.textContent = '⚠️ कृपया चाइनीज वाक्य और सही हिंदी अर्थ लिखें।';
+    return;
+  }
+  const py = document.getElementById('sPy').value.trim();
+  const hi = document.getElementById('sHi').value.trim();
+  const wrongs = [
+    document.getElementById('sW1').value.trim() || 'विकल्प 1',
+    document.getElementById('sW2').value.trim() || 'विकल्प 2',
+    document.getElementById('sW3').value.trim() || 'विकल्प 3'
+  ];
+  const allOpts = shuffle([meaning, ...wrongs]);
+  const answer = allOpts.indexOf(meaning);
+  const newQ = { zh, py, hi, meaning, options: allOpts, answer };
+
+  const targetVal = singleTargetSet.value;
+  if (targetVal === DEFAULT_SET_ID) {
+    DATA.push(newQ);
+  } else {
+    const { sets, target } = ensureCustomSet(targetVal, '');
+    target.questions.push(newQ);
+    saveCustomSets(sets);
+  }
+
+  ['sZh','sPy','sHi','sMeaning','sW1','sW2','sW3'].forEach(id => document.getElementById(id).value = '');
+  populateSetDropdowns();
+  modalMsg.textContent = `✅ सवाल "${zh}" जुड़ गया!`;
+  if (currentSetId === targetVal) startSet(currentSetId);
+};
+
+function parseBulkQuestions(raw) {
+  const trimmed = raw.trim();
+  if (!trimmed) return [];
+  if (trimmed.startsWith('[')) {
+    const arr = JSON.parse(trimmed);
+    return arr.filter(q => q && q.zh && (q.meaning || (Array.isArray(q.options) && q.options.length)));
+  }
+  const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const out = [];
+  for (const line of lines) {
+    const parts = line.split('|').map(p => p.trim());
+    if (parts.length < 4) continue;
+    const [zh, py, hi, meaning, ...wrongs] = parts;
+    const w = wrongs.filter(Boolean);
+    while (w.length < 3) w.push('अन्य अर्थ');
+    const opts = shuffle([meaning, ...w.slice(0, 3)]);
+    out.push({ zh, py: py || '', hi: hi || '', meaning, options: opts, answer: opts.indexOf(meaning) });
+  }
+  return out;
+}
+
+document.getElementById('importBulkBtn').onclick = () => {
+  try {
+    const qs = parseBulkQuestions(document.getElementById('bulkText').value);
+    if (!qs.length) {
+      modalMsg.textContent = '⚠️ कोई मान्य सवाल नहीं मिला। फ़ॉर्मेट जांचें।';
+      return;
+    }
+    const nameInput = document.getElementById('bulkSetName').value.trim();
+    const targetSelectVal = bulkTargetSet.value;
+    const { sets, target } = ensureCustomSet(nameInput ? '' : targetSelectVal, nameInput);
+    target.questions.push(...qs);
+    saveCustomSets(sets);
+    currentSetId = target.id;
+    populateSetDropdowns();
+    renderSetManager();
+    startSet(currentSetId);
+    modalMsg.textContent = `✅ "${target.name}" में ${qs.length} सवाल जुड़ गए!`;
+  } catch (err) {
+    modalMsg.textContent = '❌ इम्पोर्ट त्रुटि: ' + err.message;
+  }
+};
+
+document.getElementById('importFile').onchange = (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('bulkText').value = String(reader.result || '');
+    if (!document.getElementById('bulkSetName').value.trim()) {
+      document.getElementById('bulkSetName').value = file.name.replace(/\.[^.]+$/, '');
+    }
+    modalMsg.textContent = `📂 फ़ाइल लोड हुई: ${file.name}`;
+  };
+  reader.readAsText(file);
+};
+
+function renderSetManager() {
+  const container = document.getElementById('setListContainer');
+  const sets = getAllSets();
+  container.innerHTML = sets.map(s => `
+    <div class="set-item">
+      <div>
+        <strong>${escapeHtml(s.name)}</strong>
+        <div style="font-size:12px;color:var(--text-soft);">${s.questions.length} सवाल ${s.builtin ? '• Built-in' : '• Custom'}</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-gold" onclick="selectAndClose('${s.id}')">खोलें</button>
+        ${s.builtin ? '' : `<button type="button" class="btn-crimson" onclick="deleteCustomSet('${s.id}')">हटाएँ</button>`}
+      </div>
+    </div>
+  `).join('');
+}
+
+window.selectAndClose = (id) => {
+  startSet(id);
+  modal.classList.add('hide');
+};
+
+window.deleteCustomSet = (id) => {
+  const next = loadCustomSets().filter(s => s.id !== id);
+  saveCustomSets(next);
+  if (currentSetId === id) currentSetId = DEFAULT_SET_ID;
+  populateSetDropdowns();
+  renderSetManager();
+  startSet(currentSetId);
+  modalMsg.textContent = '🗑️ सेट हटा दिया गया।';
+};
+
+document.addEventListener('keydown', (e) => {
+  const tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+  const modalOpen = !modal.classList.contains('hide');
+  if (e.key === 'Escape' && modalOpen) {
+    modal.classList.add('hide');
+    return;
+  }
+  if (modalOpen) return;
+
+  const key = e.key.toLowerCase();
+  const optionButtons = [...document.querySelectorAll('#options .opt')];
+  const mapIndex = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+
+  if (e.key === 'ArrowLeft' || e.code === 'ArrowLeft' || e.keyCode === 37) {
+    e.preventDefault();
+    goPrevQuestion();
+    return;
+  }
+
+  if (e.key === 'ArrowRight' || e.code === 'ArrowRight' || e.keyCode === 39) {
+    if (document.getElementById('done').classList.contains('hide')) {
+      e.preventDefault();
+      goNextQuestion();
+    }
+    return;
+  }
+
+  if (key in mapIndex && !answered) {
+    const i = mapIndex[key];
+    if (optionButtons[i]) optionButtons[i].click();
+    return;
+  }
+
+  if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') {
+    const nextBtn = document.getElementById('next');
+    if (!nextBtn.classList.contains('hide')) {
+      e.preventDefault();
+      nextBtn.click();
+    }
+  } else if (key === 'r' || key === 's') {
+    document.getElementById('listen').click();
+  } else if (key === 'l') {
+    document.getElementById('listenSlow').click();
+  } else if (key === 'f') {
+    fsBtn.click();
+  }
+}, true);
+
+populateSetDropdowns();
+startSet(DEFAULT_SET_ID);
+</script>
+</body>
+</html>
