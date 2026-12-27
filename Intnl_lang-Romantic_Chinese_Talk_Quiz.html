@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intnl lang-Romantic Chinese Talk Quiz</title>
+<style>
+  :root {
+    --gold: #ffd84d;
+    --gold-bright: #ffe875;
+    --crimson: #b81d38;
+    --crimson-dark: #7a0f22;
+    --bg-glass: rgba(14, 18, 36, 0.78);
+    --panel-border: rgba(255, 216, 77, 0.75);
+    --text-main: #fff9f0;
+    --text-soft: #e8d8c8;
+    --ok: #19a95b;
+    --bad: #dc3545;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: system-ui, 'Noto Sans Devanagari', 'Microsoft YaHei', sans-serif;
+    color: var(--text-main);
+    background: #120816;
+  }
+
+  /* Full-screen Chinese Scenery Background */
+  .bg-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b0b2e 0%, #4b1535 38%, #8f2d42 65%, #d96b43 85%, #f5b067 100%);
+  }
+  .bg-scene svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .bg-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 45%, rgba(20, 8, 28, 0.18) 0%, rgba(10, 4, 18, 0.62) 100%);
+    pointer-events: none;
+  }
+
+  /* Main TV-Screen App Layout */
+  .app {
+    position: relative;
+    z-index: 2;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(8px, 1.3vh, 16px) clamp(12px, 2vw, 32px);
+    gap: clamp(7px, 1.1vh, 12px);
+    overflow: hidden;
+  }
+
+  /* Top Header Bar */
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(220px, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    background: rgba(18, 10, 30, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 216, 77, 0.6);
+    border-radius: 16px;
+    padding: clamp(7px, 1vh, 12px) clamp(12px, 1.6vw, 22px);
+    flex-shrink: 0;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: clamp(14px, 1.45vw, 20px);
+    font-weight: 900;
+    color: var(--gold-bright);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    white-space: nowrap;
+  }
+
+  .header-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  select.set-select {
+    width: 100%;
+    max-width: 640px;
+    background: rgba(255, 248, 225, 0.98);
+    color: #2b1320;
+    border: 3px solid var(--gold);
+    border-radius: 14px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: clamp(14px, 1.4vw, 20px);
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    text-align-last: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Buttons */
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    border-radius: 12px;
+    padding: clamp(7px, 0.95vh, 11px) clamp(12px, 1.3vw, 18px);
+    font-weight: 700;
+    font-size: clamp(13px, 1.15vw, 16px);
+    transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .btn-plus {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    line-height: 1;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #e03656, #9c162e);
+    color: #fff;
+    border: 2.5px solid var(--gold);
+    box-shadow: 0 3px 0 #4f0916;
+  }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #ffe97a, #f4be1f);
+    color: #2b1200;
+    border: 2px solid #592f00;
+    box-shadow: 0 3px 0 #592f00;
+  }
+  .btn-crimson {
+    background: linear-gradient(180deg, #d9304f, #9c162e);
+    color: #fff;
+    border: 2px solid #ffd84d;
+    box-shadow: 0 3px 0 #4f0916;
+  }
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1.5px solid rgba(255, 216, 77, 0.6);
+  }
+  .btn-white {
+    background: #fff9f0;
+    color: #2b1320;
+    border: 2px solid #2b1320;
+  }
+
+  /* Main Quiz Panel */
+  .panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 3px solid var(--panel-border);
+    border-radius: 24px;
+    padding: clamp(10px, 1.6vh, 20px) clamp(14px, 2.2vw, 32px);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+
+  .top-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: clamp(14px, 1.25vw, 18px);
+    font-weight: 800;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .progress {
+    height: 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-bottom: clamp(8px, 1.2vh, 14px);
+  }
+  .fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #ffde00, #ff6b6b);
+    transition: width 0.25s ease;
+  }
+
+  #quiz {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(12px, 2.2vw, 30px);
+    align-items: center;
+  }
+
+  .question-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: clamp(8px, 1.3vh, 14px);
+    height: 100%;
+  }
+
+  .zh {
+    font-size: clamp(34px, 5vw, 72px);
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.75), 0 0 24px rgba(255, 216, 77, 0.35);
+    line-height: 1.2;
+    word-break: keep-all;
+  }
+
+  .pron {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 248, 214, 0.96);
+    color: #1f1629;
+    border: 3px solid var(--gold);
+    border-radius: 18px;
+    padding: clamp(8px, 1.1vh, 14px) clamp(12px, 1.6vw, 22px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  }
+  .pron .label {
+    display: block;
+    font-size: clamp(10px, 0.9vw, 12px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #7d5200;
+    text-transform: uppercase;
+  }
+  .pron .pinyin {
+    display: block;
+    font-size: clamp(20px, 2.3vw, 32px);
+    font-weight: 850;
+    color: #ad1447;
+    margin: 2px 0;
+  }
+  .pron .hindi {
+    display: block;
+    font-size: clamp(15px, 1.55vw, 22px);
+    font-weight: 700;
+    color: #21243d;
+  }
+
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .speed-select {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1.5px solid rgba(255, 216, 77, 0.65);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font: inherit;
+    font-size: clamp(12px, 1.1vw, 14px);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .speed-select option { background: #1e1229; color: #fff; }
+  #notice {
+    width: 100%;
+    font-size: clamp(12px, 1.05vw, 14px);
+    color: #ffe8a3;
+    min-height: 1.2em;
+  }
+
+  .options-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(6px, 1.1vh, 11px);
+    height: 100%;
+    min-height: 0;
+  }
+  .options-side h3 {
+    flex-shrink: 0;
+    margin: 0 0 2px;
+    color: var(--gold-bright);
+    font-size: clamp(16px, 1.55vw, 22px);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+  #options {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(6px, 1.05vh, 11px);
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.96);
+    color: #161822;
+    border: 3px solid #2b1a2e;
+    border-radius: 16px;
+    box-shadow: 0 4px 0 #1b0f1e;
+    padding: clamp(6px, 1vh, 11px) clamp(10px, 1.2vw, 16px);
+    font-size: clamp(15px, 1.5vw, 21px);
+    font-weight: 800;
+    min-height: clamp(46px, 7vh, 66px);
+  }
+  .opt .letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 clamp(34px, 2.8vw, 44px);
+    height: clamp(34px, 2.8vw, 44px);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffe97a, #f5be1f);
+    color: #1d1000;
+    font-size: clamp(17px, 1.8vw, 24px);
+    font-weight: 900;
+    border: 2px solid #221300;
+  }
+  .opt:disabled { opacity: 1; cursor: default; }
+  .opt.correct { background: #c2ffd7 !important; border-color: #117a3f !important; color: #053d1e !important; }
+  .opt.wrong { background: #ffd1d6 !important; border-color: #a81c30 !important; color: #690b19 !important; }
+
+  #feedback {
+    flex-shrink: 0;
+    display: block;
+    min-height: 48px;
+    line-height: 1.4;
+    padding: clamp(7px, 1vh, 11px) 14px;
+    border-radius: 12px;
+    background: rgba(255, 248, 214, 0.97);
+    color: #1d182b;
+    font-size: clamp(13px, 1.15vw, 16px);
+    font-weight: 700;
+    border: 2px solid var(--gold);
+  }
+  #feedback.ok {
+    background: #c2ffd7 !important;
+    border-color: #117a3f !important;
+    color: #053d1e !important;
+  }
+  #feedback.bad {
+    background: #ffd1d6 !important;
+    border-color: #a81c30 !important;
+    color: #690b19 !important;
+  }
+
+  .action-row {
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 2px;
+  }
+  .keys {
+    margin: 2px 0 0;
+    font-size: clamp(11px, 1vw, 13px);
+    color: var(--text-soft);
+  }
+
+  #done {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+  }
+  #done h2 {
+    font-size: clamp(28px, 3.6vw, 48px);
+    color: var(--gold-bright);
+    margin: 0;
+  }
+  #summary {
+    font-size: clamp(17px, 1.95vw, 25px);
+    color: #fff;
+    margin: 0;
+  }
+
+  .hide { display: none !important; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 3, 12, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    width: min(820px, 96vw);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #1b1026;
+    color: #fff;
+    border: 3px solid var(--gold);
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+  }
+  .modal h2 { margin: 0 0 6px; color: var(--gold-bright); font-size: 24px; }
+  .modal p.sub { margin: 0 0 14px; color: var(--text-soft); font-size: 14px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1.5px solid rgba(255,216,77,0.45);
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .tab-btn.active { background: var(--gold); color: #241200; border-color: var(--gold); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 13px; font-weight: 700; color: var(--gold-bright); }
+  .field input, .field textarea, .field select {
+    background: #fff9f0;
+    color: #1c1424;
+    border: 2px solid #c9a236;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font: inherit;
+    font-size: 14px;
+  }
+  .field textarea { min-height: 150px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .set-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .set-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,216,77,0.35);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .set-item strong { color: var(--gold-bright); }
+  .modal-msg { margin-top: 10px; font-size: 14px; font-weight: 700; color: #9effc4; }
+
+  @media (max-width: 960px) {
+    html, body { overflow: auto; }
+    .app { height: auto; min-height: 100vh; }
+    header { grid-template-columns: 1fr; text-align: center; }
+    .header-left, .header-right { justify-content: center; }
+    .brand-title { white-space: normal; }
+    select.set-select { max-width: none; font-size: 17px; }
+    #quiz { grid-template-columns: 1fr; }
+    .panel { overflow: visible; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true">
+  <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff8d6" stop-opacity="1"/>
+        <stop offset="55%" stop-color="#ffe082" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#f57c00" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#d86c44" stop-opacity="0.65"/>
+        <stop offset="50%" stop-color="#5d1f3a" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#190821" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="lanternGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff6b4a"/>
+        <stop offset="50%" stop-color="#d81b2a"/>
+        <stop offset="100%" stop-color="#8c0d1c"/>
+      </linearGradient>
+    </defs>
+    <circle cx="1440" cy="240" r="210" fill="url(#moonGlow)"/>
+    <circle cx="1440" cy="240" r="105" fill="#fff7d1" opacity="0.95"/>
+    <g fill="#ffcf9e" opacity="0.18">
+      <ellipse cx="420" cy="190" rx="180" ry="26"/>
+      <ellipse cx="520" cy="182" rx="120" ry="22"/>
+      <ellipse cx="1180" cy="290" rx="210" ry="22"/>
+      <ellipse cx="1620" cy="360" rx="190" ry="20"/>
+    </g>
+    <path d="M0,740 Q180,460 390,560 T820,510 T1240,590 T1630,490 T1920,610 L1920,1080 L0,1080 Z" fill="#3f132e" opacity="0.65"/>
+    <path d="M0,790 Q240,580 510,650 T980,600 T1480,670 T1920,580 L1920,1080 L0,1080 Z" fill="#2a0c24" opacity="0.82"/>
+    <rect x="0" y="790" width="1920" height="290" fill="url(#waterGrad)"/>
+    <g fill="#ffe49e" opacity="0.28">
+      <rect x="1350" y="810" width="180" height="6" rx="3"/>
+      <rect x="1320" y="828" width="240" height="5" rx="3"/>
+      <rect x="1370" y="846" width="140" height="4" rx="2"/>
+      <rect x="1300" y="868" width="270" height="4" rx="2"/>
+      <rect x="1360" y="892" width="150" height="3" rx="2"/>
+    </g>
+    <path d="M0,840 Q140,700 320,760 Q430,790 520,840 L0,840 Z" fill="#17071a"/>
+    <g transform="translate(170, 360)" fill="#17071a">
+      <rect x="97" y="0" width="6" height="42"/>
+      <path d="M40,68 Q100,40 160,68 L145,74 L55,74 Z"/>
+      <rect x="65" y="74" width="70" height="48"/>
+      <rect x="88" y="86" width="24" height="20" fill="#ffd97d" opacity="0.8"/>
+      <path d="M26,132 Q100,104 174,132 L156,139 L44,139 Z"/>
+      <rect x="54" y="139" width="92" height="54"/>
+      <rect x="86" y="152" width="28" height="24" fill="#ffd97d" opacity="0.72"/>
+      <path d="M12,204 Q100,174 188,204 L168,212 L32,212 Z"/>
+      <rect x="44" y="212" width="112" height="62"/>
+      <rect x="84" y="226" width="32" height="28" fill="#ffd97d" opacity="0.65"/>
+      <path d="M0,286 Q100,254 200,286 L180,295 L20,295 Z"/>
+      <rect x="34" y="295" width="132" height="90"/>
+    </g>
+    <g>
+      <line x1="120" y1="0" x2="120" y2="70" stroke="#ffd84d" stroke-width="3"/>
+      <ellipse cx="120" cy="112" rx="34" ry="42" fill="url(#lanternGrad)"/>
+      <rect x="102" y="66" width="36" height="8" rx="3" fill="#ffd84d"/>
+      <rect x="102" y="150" width="36" height="8" rx="3" fill="#ffd84d"/>
+      <line x1="120" y1="158" x2="120" y2="205" stroke="#ffd84d" stroke-width="4"/>
+      <line x1="250" y1="0" x2="250" y2="42" stroke="#ffd84d" stroke-width="2.5"/>
+      <ellipse cx="250" cy="76" rx="26" ry="33" fill="url(#lanternGrad)"/>
+      <rect x="236" y="40" width="28" height="6" rx="2" fill="#ffd84d"/>
+      <rect x="236" y="106" width="28" height="6" rx="2" fill="#ffd84d"/>
+      <line x1="250" y1="112" x2="250" y2="148" stroke="#ffd84d" stroke-width="3"/>
+      <line x1="1790" y1="0" x2="1790" y2="66" stroke="#ffd84d" stroke-width="3"/>
+      <ellipse cx="1790" cy="108" rx="34" ry="42" fill="url(#lanternGrad)"/>
+      <rect x="1772" y="62" width="36" height="8" rx="3" fill="#ffd84d"/>
+      <rect x="1772" y="146" width="36" height="8" rx="3" fill="#ffd84d"/>
+      <line x1="1790" y1="154" x2="1790" y2="200" stroke="#ffd84d" stroke-width="4"/>
+      <line x1="1665" y1="0" x2="1665" y2="38" stroke="#ffd84d" stroke-width="2.5"/>
+      <ellipse cx="1665" cy="70" rx="25" ry="31" fill="url(#lanternGrad)"/>
+      <rect x="1652" y="36" width="26" height="6" rx="2" fill="#ffd84d"/>
+      <rect x="1652" y="98" width="26" height="6" rx="2" fill="#ffd84d"/>
+      <line x1="1665" y1="104" x2="1665" y2="138" stroke="#ffd84d" stroke-width="3"/>
+    </g>
+    <g stroke="#2a0b1d" stroke-linecap="round" fill="none">
+      <path d="M1920,110 Q1760,150 1630,105 T1460,145" stroke-width="11"/>
+      <path d="M1740,130 Q1680,190 1610,205" stroke-width="6"/>
+    </g>
+    <g fill="#ffb3c6" opacity="0.88">
+      <circle cx="1630" cy="105" r="14"/><circle cx="1650" cy="120" r="11"/>
+      <circle cx="1555" cy="125" r="13"/><circle cx="1475" cy="142" r="12"/>
+      <circle cx="1615" cy="202" r="11"/><circle cx="1705" cy="152" r="13"/>
+      <circle cx="1760" cy="128" r="14"/><circle cx="1825" cy="112" r="12"/>
+    </g>
+  </svg>
+</div>
+<div class="bg-vignette" aria-hidden="true"></div>
+
+<div class="app">
+  <header>
+    <div class="header-left">
+      <button type="button" class="btn-plus" id="openManager" title="नए सेट / सवाल जोड़ें" aria-label="नए सेट / सवाल जोड़ें">+</button>
+      <h1 class="brand-title">Intnl lang-Romantic Chinese Talk Quiz</h1>
+    </div>
+    <div class="header-center">
+      <select id="setSelect" class="set-select" title="क्वेश्चन सेट चुनें" aria-label="क्वेश्चन सेट चुनें"></select>
+    </div>
+    <div class="header-right">
+      <button type="button" class="btn-glass" id="fsBtn" title="फुल स्क्रीन (TV Mode)">⛶ Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="panel">
+    <div class="top-stats">
+      <span id="number"></span>
+      <span id="setBadge"></span>
+      <span id="score"></span>
+    </div>
+    <div class="progress" aria-label="प्रगति"><div class="fill" id="bar"></div></div>
+
+    <section id="quiz">
+      <div class="question-side">
+        <div class="zh" id="zh"></div>
+        <div class="pron">
+          <span class="label">🔤 Pronunciation Guide</span>
+          <span class="pinyin" id="promptPinyin"></span>
+          <span class="hindi" id="promptHindi"></span>
+        </div>
+        <div class="audio-bar">
+          <button class="btn-gold" type="button" id="listen">🔊 साफ़ आवाज़ में सुनें</button>
+          <button class="btn-glass" type="button" id="listenSlow">🐢 धीरे सुनें</button>
+          <select id="voiceRate" class="speed-select" title="आवाज़ की गति" aria-label="आवाज़ की गति">
+            <option value="0.7">स्पीड: 0.7x</option>
+            <option value="0.85" selected>स्पीड: 0.85x (Clear)</option>
+            <option value="1">स्पीड: 1.0x</option>
+          </select>
+        </div>
+        <span id="notice" aria-live="polite"></span>
+      </div>
+
+      <div class="options-side">
+        <h3>इस वाक्य का सही अर्थ चुनें:</h3>
+        <div id="options"></div>
+        <div id="feedback" class="hide" aria-live="polite"></div>
+        <div class="action-row">
+          <button class="btn-glass" type="button" id="prev">← पिछला</button>
+          <button class="btn-gold" type="button" id="next">अगला सवाल →</button>
+          <button class="btn-white" type="button" id="reset">नए सिरे से शुरू करें</button>
+        </div>
+        <p class="keys">⌨️ ← → पिछला/अगला • Enter अगला • 1–4 या A–D उत्तर • R सुनें • L धीरे सुनें • F फुलस्क्रीन</p>
+      </div>
+    </section>
+
+    <section id="done" class="hide">
+      <h2>🎉 क्विज़ पूरा हुआ!</h2>
+      <p id="summary" aria-live="polite"></p>
+      <div class="action-row">
+        <button class="btn-glass" type="button" id="donePrev">← आख़िरी सवाल देखें</button>
+        <button class="btn-gold" type="button" id="retryWrong">गलत सवाल दोहराएँ</button>
+        <button class="btn-white" type="button" id="restart">सभी फिर खेलें</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="managerModal" class="modal-backdrop hide" role="dialog" aria-modal="true" aria-labelledby="mgrTitle">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 id="mgrTitle">➕ नए सवाल / नया सेट जोड़ें</h2>
+      <button type="button" class="btn-glass" id="closeManager">✕ बंद करें</button>
+    </div>
+    <p class="sub">यहाँ आप एक-एक सवाल या पूरा नया सेट एक साथ जोड़ सकते हैं। सभी सेट आपके ब्राउज़र में सेव रहते हैं।</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="single">1 सवाल जोड़ें</button>
+      <button type="button" class="tab-btn" data-tab="bulk">पूरा सेट जोड़ें</button>
+      <button type="button" class="tab-btn" data-tab="sets">सभी सेट मैनेज करें</button>
+    </div>
+
+    <div id="tab-single">
+      <div class="form-grid">
+        <div class="field">
+          <label>किस सेट में जोड़ना है?</label>
+          <select id="singleTargetSet"></select>
+        </div>
+        <div class="field">
+          <label>चाइनीज वाक्य (Chinese)*</label>
+          <input id="sZh" type="text" placeholder="उदा: 早安">
+        </div>
+        <div class="field">
+          <label>Pinyin (पिनयिन)</label>
+          <input id="sPy" type="text" placeholder="उदा: zǎo'ān">
+        </div>
+        <div class="field">
+          <label>हिंदी उच्चारण</label>
+          <input id="sHi" type="text" placeholder="उदा: ज़ाओ-आन">
+        </div>
+        <div class="field full">
+          <label>सही हिंदी अर्थ (Correct Meaning)*</label>
+          <input id="sMeaning" type="text" placeholder="उदा: सुप्रभात">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 1</label>
+          <input id="sW1" type="text" placeholder="उदा: शुभ रात्रि">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 2</label>
+          <input id="sW2" type="text" placeholder="उदा: धन्यवाद">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 3</label>
+          <input id="sW3" type="text" placeholder="उदा: अलविदा">
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button type="button" class="btn-gold" id="addSingleBtn">✅ यह सवाल जोड़ें</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-bulk" class="hide">
+      <div class="form-grid">
+        <div class="field">
+          <label>नए सेट का नाम लिखें (या नीचे से चुनें)</label>
+          <input id="bulkSetName" type="text" placeholder="उदा: Romantic Set 2">
+        </div>
+        <div class="field">
+          <label>या मौजूदा सेट में जोड़ें</label>
+          <select id="bulkTargetSet"></select>
+        </div>
+        <div class="field full">
+          <label>फ़ॉर्मेट: हर लाइन में 1 सवाल (| से अलग करके) या JSON पेस्ट करें</label>
+          <textarea id="bulkText" placeholder="早安 | zǎo'ān | ज़ाओ-आन | सुप्रभात | शुभ रात्रि | धन्यवाद | अलविदा
+晚安 | wǎn'ān | वान-आन | शुभ रात्रि | सुप्रभात | नमस्ते | माफ़ करें"></textarea>
+        </div>
+        <div class="field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button type="button" class="btn-gold" id="importBulkBtn">📥 नया सेट / सवाल इम्पोर्ट करें</button>
+          <label class="btn-glass" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+            📂 .json / .txt फ़ाइल चुनें
+            <input type="file" id="importFile" accept=".json,.txt,.csv" style="display:none">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-sets" class="hide">
+      <div id="setListContainer" class="set-list"></div>
+    </div>
+
+    <div id="modalMsg" class="modal-msg"></div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_SET_ID = 'default_romantic';
+const STORAGE_KEY = 'romantic_chinese_quiz_custom_sets_v3';
+
+const DATA = [
+  { "zh": "我爱你", "py": "wǒ ài nǐ", "hi": "वो आइ नी", "meaning": "मैं तुमसे प्यार करता/करती हूँ", "options": ["मैं तुम पर मोहित हूँ", "मैं तुमसे प्यार करता/करती हूँ", "क्या तुम मुझे माफ़ कर दोगे?", "तुम बहुत हैंडसम हो"], "answer": 1 },
+  { "zh": "我喜欢你", "py": "wǒ xǐhuan nǐ", "hi": "वो शी-ह्वान नी", "meaning": "मैं तुम्हें पसंद करता/करती हूँ", "options": ["मैं तुम्हें पसंद करता/करती हूँ", "हमेशा साथ रहने के लिए शुक्रिया", "तुम मेरा दिल धड़का देते हो", "क्या आज रात खाली हो?"], "answer": 0 },
+  { "zh": "我想你", "py": "wǒ xiǎng nǐ", "hi": "वो श्यांग नी", "meaning": "मुझे तुम्हारी याद आती है", "options": ["मुझे तुम्हारी याद आती है", "क्या मैं तुम्हें गले लगा सकता/सकती हूँ?", "तुम मेरे लिए एकमात्र हो", "तुम बहुत हैंडसम हो"], "answer": 0 },
+  { "zh": "你真漂亮", "py": "nǐ zhēn piàoliang", "hi": "नी झन प्याओ-ल्यांग", "meaning": "तुम सचमुच सुंदर हो", "options": ["मैं तुम्हारे लिए कुछ खाने को लाता/लाती हूँ", "तुम मेरा चाँद हो", "मैं तुम्हें एक सरप्राइज़ देना चाहता/चाहती हूँ", "तुम सचमुच सुंदर हो"], "answer": 3 },
+  { "zh": "你真帅", "py": "nǐ zhēn shuài", "hi": "नी झन श्वाइ", "meaning": "तुम बहुत हैंडसम हो", "options": ["तुम्हारे साथ हर जगह स्वर्ग है", "तुम बहुत हैंडसम हो", "मैं तुमसे प्यार करता/करती हूँ", "मैं तुम्हारे लिए पागल हूँ"], "answer": 1 },
+  { "zh": "你是我的唯一", "py": "nǐ shì wǒ de wéiyī", "hi": "नी शि वो द वेइ-यी", "meaning": "तुम मेरे लिए एकमात्र हो", "options": ["प्रिय / जान", "मेरा दिल तुम्हारा है", "तुम मेरे लिए एकमात्र हो", "मैं तुम्हारे लिए पागल हूँ"], "answer": 2 },
+  { "zh": "你很可爱", "py": "nǐ hěn kě'ài", "hi": "नी हन ख-अाइ", "meaning": "तुम बहुत प्यारे हो", "options": ["क्या मैं तुम्हें गले लगा सकता/सकती हूँ?", "तुम बहुत प्यारे हो", "अच्छे सपने देखो", "क्या मैं तुम्हारा हाथ पकड़ सकता/सकती हूँ?"], "answer": 1 },
+  { "zh": "我永远爱你", "py": "wǒ yǒngyuǎn ài nǐ", "hi": "वो योंग-य्वेन आइ नी", "meaning": "मैं हमेशा तुमसे प्यार करूँगा/करूँगी", "options": ["मुझे कसकर गले लगा लो", "मैं हमेशा तुमसे प्यार करूँगा/करूँगी", "मुझ पर टिककर आराम कर लो", "तुम मेरे लिए एकमात्र हो"], "answer": 1 },
+  { "zh": "我想见你", "py": "wǒ xiǎng jiàn nǐ", "hi": "वो श्यांग ज्येन नी", "meaning": "मैं तुमसे मिलना चाहता/चाहती हूँ", "options": ["चलो डेट पर चलते हैं", "मैं तुमसे तुम्हारी हर चीज़ से प्यार करता/करती हूँ", "मैं तुमसे मिलना चाहता/चाहती हूँ", "माफ़ कर दो, जान"], "answer": 2 },
+  { "zh": "我需要你", "py": "wǒ xūyào nǐ", "hi": "वो श्यू-याओ नी", "meaning": "मुझे तुम्हारी ज़रूरत है", "options": ["तुम मेरे लिए एकमात्र हो", "क्या तुम्हें भूख लगी है?", "मुझे तुम्हारी ज़रूरत है", "मैं तुमसे मिलना चाहता/चाहती हूँ"], "answer": 2 },
+  { "zh": "你愿意做我的女朋友吗", "py": "nǐ yuànyì zuò wǒ de nǚpéngyou ma", "hi": "नी य्वेन-यी ज़्वो वो द न्यू-पंग-यो मा", "meaning": "क्या तुम मेरी गर्लफ्रेंड बनोगी?", "options": ["मैं हमेशा तुम्हारे साथ रहूँगा/रहूँगी", "क्या तुम मेरी गर्लफ्रेंड बनोगी?", "क्या मैं तुम्हारा हाथ पकड़ सकता/सकती हूँ?", "अच्छे सपने देखो"], "answer": 1 },
+  { "zh": "你愿意做我的男朋友吗", "py": "nǐ yuànyì zuò wǒ de nánpéngyou ma", "hi": "नी य्वेन-यी ज़्वो वो द नान-पंग-यो मा", "meaning": "क्या तुम मेरे बॉयफ्रेंड बनोगे?", "options": ["बेबी / प्यारे", "क्या तुम मेरे बॉयफ्रेंड बनोगे?", "मैं तुम्हारे साथ बूढ़ा होना चाहता/चाहती हूँ", "सुप्रभात, जान"], "answer": 1 },
+  { "zh": "可以抱抱你吗", "py": "kěyǐ bào bao nǐ ma", "hi": "ख-यी बाओ-बाओ नी मा", "meaning": "क्या मैं तुम्हें गले लगा सकता/सकती हूँ?", "options": ["मैं तुम्हारा ख़्याल रखना चाहता/चाहती हूँ", "क्या मैं तुम्हें गले लगा सकता/सकती हूँ?", "मैं तुम्हें रोज़ देखना चाहता/चाहती हूँ", "मेरी जैकेट पहन लो"], "answer": 1 },
+  { "zh": "可以牵你的手吗", "py": "kěyǐ qiān nǐ de shǒu ma", "hi": "ख-यी च्येन नी द शोउ मा", "meaning": "क्या मैं तुम्हारा हाथ पकड़ सकता/सकती हूँ?", "options": ["तुम मेरी जान हो", "मुझे तुम्हारी बहुत याद आ रही है", "क्या मैं तुम्हारा हाथ पकड़ सकता/सकती हूँ?", "मुझ पर टिककर आराम कर लो"], "answer": 2 },
+  { "zh": "你让我心动", "py": "nǐ ràng wǒ xīndòng", "hi": "नी रांग वो शिन-दोंग", "meaning": "तुम मेरा दिल धड़का देते हो", "options": ["तुम्हारी आवाज़ बहुत प्यारी है", "तुम मेरा दिल धड़का देते हो", "क्या तुम्हें ठंड लग रही है?", "क्या तुम मुझे माफ़ कर दोगे?"], "answer": 1 },
+  { "zh": "我对你着迷", "py": "wǒ duì nǐ zháomí", "hi": "वो दुइ नी झाओ-मी", "meaning": "मैं तुम पर मोहित हूँ", "options": ["मैं तुम पर मोहित हूँ", "मैं हमेशा तुम्हारे साथ रहूँगा/रहूँगी", "मैं हमेशा तुमसे प्यार करूँगा/करूँगी", "मैं तुम्हें दस हज़ार साल तक प्यार करूँगा/करूँगी"], "answer": 0 },
+  { "zh": "你是我的幸福", "py": "nǐ shì wǒ de xìngfú", "hi": "नी शि वो द शिंग-फू", "meaning": "तुम मेरी खुशी हो", "options": ["तुम मेरी खुशी हो", "मैं तुमसे मिलना चाहता/चाहती हूँ", "तुम्हारी आवाज़ बहुत प्यारी है", "मुझे छोड़कर मत जाना"], "answer": 0 },
+  { "zh": "你的眼睛很美", "py": "nǐ de yǎnjing hěn měi", "hi": "नी द येन-जिंग हन मेइ", "meaning": "तुम्हारी आँखें सुंदर हैं", "options": ["मुझे कसकर गले लगा लो", "मैं तुमसे सबसे ज़्यादा प्यार करता/करती हूँ", "तुम्हारी आँखें सुंदर हैं", "मैं तुम्हें रोज़ देखना चाहता/चाहती हूँ"], "answer": 2 },
+  { "zh": "你今晚有空吗", "py": "nǐ jīnwǎn yǒu kòng ma", "hi": "नी जिन-वान यो खोंग मा", "meaning": "क्या आज रात खाली हो?", "options": ["मुझे तुम्हारी बहुत याद आ रही है", "मुझे तुम्हारी बातें सुनना पसंद है", "क्या आज रात खाली हो?", "मैं तुम्हें एक सरप्राइज़ देना चाहता/चाहती हूँ"], "answer": 2 },
+  { "zh": "我想和你在一起", "py": "wǒ xiǎng hé nǐ zài yīqǐ", "hi": "वो श्यांग ह नी ज़ाइ यी-छी", "meaning": "मैं तुम्हारे साथ रहना चाहता/चाहती हूँ", "options": ["शुभ रात्रि, प्रिय", "मैं तुम्हारे साथ रहना चाहता/चाहती हूँ", "बस तुम्हारे साथ रहना है", "तुम्हारे होने से बहुत खुशी है"], "answer": 1 },
+  { "zh": "亲爱的", "py": "qīn'ài de", "hi": "छिन-आइ द", "meaning": "प्रिय / जान", "options": ["तुम मेरे सबसे अच्छे दोस्त और साथी हो", "तुम बहुत प्यारे हो", "प्रिय / जान", "क्या तुम मेरे बॉयफ्रेंड बनोगे?"], "answer": 2 },
+  { "zh": "宝贝", "py": "bǎobèi", "hi": "बाओ-बेइ", "meaning": "बेबी / प्यारे", "options": ["बेबी / प्यारे", "क्या तुम पहली नज़र के प्यार में मानते हो?", "मुझे तुम्हें खोने से डर लगता है", "मैं तुम्हारा ख़्याल रखना चाहता/चाहती हूँ"], "answer": 0 },
+  { "zh": "你笑起来真好看", "py": "nǐ xiào qǐlái zhēn hǎokàn", "hi": "नी श्याओ छी-लाइ झन हाओ-खान", "meaning": "मुस्कुराते हुए तुम बहुत अच्छे लगते हो", "options": ["शर्माओ मत", "क्या तुम पहली नज़र के प्यार में मानते हो?", "मुस्कुराते हुए तुम बहुत अच्छे लगते हो", "मुझे तुम्हारा स्वभाव पसंद है"], "answer": 2 },
+  { "zh": "我的心里只有你", "py": "wǒ de xīn lǐ zhǐyǒu nǐ", "hi": "वो द शिन ली झी-यो नी", "meaning": "मेरे दिल में सिर्फ तुम हो", "options": ["मैं तुम्हारा ख़्याल रखना चाहता/चाहती हूँ", "क्या तुम थक गए हो?", "मेरे दिल में सिर्फ तुम हो", "तुम मेरा दिल धड़का देते हो"], "answer": 2 },
+  { "zh": "遇见你真好", "py": "yùjiàn nǐ zhēn hǎo", "hi": "यू-ज्येन नी झन हाओ", "meaning": "तुमसे मिलकर बहुत अच्छा लगा", "options": ["मुझसे वादा करो कि नहीं जाओगे", "तुम मेरा दिल धड़का देते हो", "तुमसे मिलकर बहुत अच्छा लगा", "चलो डेट पर चलते हैं"], "answer": 2 },
+  { "zh": "你是我的太阳", "py": "nǐ shì wǒ de tàiyáng", "hi": "नी शि वो द थाइ-यांग", "meaning": "तुम मेरा सूरज हो", "options": ["तुम मेरा सूरज हो", "क्या तुम थक गए हो?", "मैंने तुम्हारे लिए एक गाना लिखा है", "तुम आज बहुत सुंदर लग रही हो"], "answer": 0 },
+  { "zh": "你是我的月亮", "py": "nǐ shì wǒ de yuèliang", "hi": "नी शि वो द य्वे-ल्यांग", "meaning": "तुम मेरा चाँद हो", "options": ["क्या तुम मुझे माफ़ कर दोगे?", "तुम मेरा चाँद हो", "माफ़ कर दो, जान", "क्या तुम मुझसे शादी करोगी?"], "answer": 1 },
+  { "zh": "我想亲你", "py": "wǒ xiǎng qīn nǐ", "hi": "वो श्यांग छिन नी", "meaning": "मैं तुम्हें चूमना चाहता/चाहती हूँ", "options": ["मैं तुम्हें चूमना चाहता/चाहती हूँ", "प्रिय / जान", "हमेशा साथ रहेंगे", "हम दोनों एक-दूसरे के लिए बने हैं"], "answer": 0 },
+  { "zh": "别离开我", "py": "bié líkāi wǒ", "hi": "ब्ये ली-खाइ वो", "meaning": "मुझे छोड़कर मत जाना", "options": ["मुझे छोड़कर मत जाना", "मैं तुम्हारे बिना नहीं रह सकता/सकती", "मुझे तुम्हारी याद आती है", "तुम मेरा दिल धड़का देते हो"], "answer": 0 },
+  { "zh": "我会保护你", "py": "wǒ huì bǎohù nǐ", "hi": "वो हुइ बाओ-हू नी", "meaning": "मैं तुम्हारी रक्षा करूँगा/करूँगी", "options": ["चलो टहलने चलते हैं", "तुम मेरा सब कुछ हो", "मैं तुम्हारी रक्षा करूँगा/करूँगी", "मैं हमेशा तुमसे प्यार करूँगा/करूँगी"], "answer": 2 },
+  { "zh": "我会一直在你身边", "py": "wǒ huì yīzhí zài nǐ shēnbiān", "hi": "वो हुइ यी-झी ज़ाइ नी शन-ब्येन", "meaning": "मैं हमेशा तुम्हारे साथ रहूँगा/रहूँगी", "options": ["तुम मेरी जान हो", "मैं हमेशा तुम्हारे साथ रहूँगा/रहूँगी", "मैं तुमसे मिलना चाहता/चाहती हूँ", "हम दोनों एक-दूसरे के लिए बने हैं"], "answer": 1 },
+  { "zh": "你是我的一切", "py": "nǐ shì wǒ de yīqiè", "hi": "नी शि वो द यी-छ्ये", "meaning": "तुम मेरा सब कुछ हो", "options": ["बेबी / प्यारे", "तुम आज बहुत सुंदर लग रही हो", "मैं तुमसे तुम्हारी हर चीज़ से प्यार करता/करती हूँ", "तुम मेरा सब कुछ हो"], "answer": 3 },
+  { "zh": "我好想你", "py": "wǒ hǎo xiǎng nǐ", "hi": "वो हाओ श्यांग नी", "meaning": "मुझे तुम्हारी बहुत याद आ रही है", "options": ["मैं तुम्हारे लिए कुछ खाने को लाता/लाती हूँ", "मुझे तुम्हारी बहुत याद आ रही है", "चलो शादी कर लेते हैं", "तुम्हारे होने से बहुत खुशी है"], "answer": 1 },
+  { "zh": "每天都想你", "py": "měitiān dōu xiǎng nǐ", "hi": "मेइ-थ्येन दोउ श्यांग नी", "meaning": "मैं हर दिन तुम्हें याद करता/करती हूँ", "options": ["मुझे छोड़कर मत जाना", "मैं हर दिन तुम्हें याद करता/करती हूँ", "तुम मेरा सब कुछ हो", "मैं तुम पर मोहित हूँ"], "answer": 1 },
+  { "zh": "你今天很美", "py": "nǐ jīntiān hěn měi", "hi": "नी जिन-थ्येन हन मेइ", "meaning": "तुम आज बहुत सुंदर लग रही हो", "options": ["तुम आज बहुत सुंदर लग रही हो", "मैं तुम्हारी रक्षा करूँगा/करूँगी", "तुम्हारे साथ हर जगह स्वर्ग है", "मैं तुमसे तुम्हारी हर चीज़ से प्यार करता/करती हूँ"], "answer": 0 },
+  { "zh": "你的声音很好听", "py": "nǐ de shēngyīn hěn hǎotīng", "hi": "नी द शंग-यिन हन हाओ-थिंग", "meaning": "तुम्हारी आवाज़ बहुत प्यारी है", "options": ["तुम्हारी आवाज़ बहुत प्यारी है", "मैं हमेशा तुमसे प्यार करूँगा/करूँगी", "क्या तुम्हें भूख लगी है?", "माफ़ कर दो, जान"], "answer": 0 },
+  { "zh": "我为你疯狂", "py": "wǒ wèi nǐ fēngkuáng", "hi": "वो वेइ नी फंग-ख्वांग", "meaning": "मैं तुम्हारे लिए पागल हूँ", "options": ["तुम्हारे बिना मैं क्या करूँगा/करूँगी", "मैं तुम्हें बस देखते रहना चाहता/चाहती हूँ", "मैं तुम्हारे लिए पागल हूँ", "मुझे तुम्हारी ज़रूरत है"], "answer": 2 },
+  { "zh": "一见钟情", "py": "yī jiàn zhōng qíng", "hi": "यी ज्येन झोंग छिंग", "meaning": "पहली नज़र का प्यार", "options": ["तुम मेरी खुशी हो", "हमेशा साथ रहेंगे", "मैं तुम्हें चूमना चाहता/चाहती हूँ", "पहली नज़र का प्यार"], "answer": 3 },
+  { "zh": "我们约会吧", "py": "wǒmen yuēhuì ba", "hi": "वो-मन य्वे-हुइ बा", "meaning": "चलो डेट पर चलते हैं", "options": ["चलो डेट पर चलते हैं", "तुमसे मिलकर बहुत अच्छा लगा", "क्या मैं तुम्हें गले लगा सकता/सकती हूँ?", "मुझसे प्यार करने के लिए धन्यवाद"], "answer": 0 },
+  { "zh": "嫁给我好吗", "py": "jià gěi wǒ hǎo ma", "hi": "ज्या गेइ वो हाओ मा", "meaning": "क्या तुम मुझसे शादी करोगी?", "options": ["मुझे तुम्हें खोने से डर लगता है", "मैं तुम्हारे साथ बूढ़ा होना चाहता/चाहती हूँ", "मुझसे प्यार करने के लिए धन्यवाद", "क्या तुम मुझसे शादी करोगी?"], "answer": 3 },
+  { "zh": "我们结婚吧", "py": "wǒmen jiéhūn ba", "hi": "वो-मन ज्ये-हुन बा", "meaning": "चलो शादी कर लेते हैं", "options": ["मैं तुम्हें रोज़ देखना चाहता/चाहती हूँ", "तुम मेरी दुनिया को और सुंदर बनाते हो", "चलो शादी कर लेते हैं", "चिंता मत करो, मैं हूँ ना"], "answer": 2 },
+  { "zh": "你是我的命运", "py": "nǐ shì wǒ de mìngyùn", "hi": "नी शि वो द मिंग-यून", "meaning": "तुम मेरी किस्मत हो", "options": ["तुम मेरी किस्मत हो", "क्या मैं तुम्हारा हाथ पकड़ सकता/सकती हूँ?", "मुझ पर टिककर आराम कर लो", "मेरा दिल तुम्हारा है"], "answer": 0 },
+  { "zh": "你是我最好的礼物", "py": "nǐ shì wǒ zuì hǎo de lǐwù", "hi": "नी शि वो ज़ुइ हाओ द ली-वू", "meaning": "तुम मेरा सबसे अच्छा तोहफ़ा हो", "options": ["तुम्हारी आँखें सुंदर हैं", "मेरा हाथ थाम लो", "तुम मेरी जान हो", "तुम मेरा सबसे अच्छा तोहफ़ा हो"], "answer": 3 },
+  { "zh": "没有你我怎么办", "py": "méiyǒu nǐ wǒ zěnme bàn", "hi": "मेइ-यो नी वो ज़न-म बान", "meaning": "तुम्हारे बिना मैं क्या करूँगा/करूँगी", "options": ["तुम मेरा सब कुछ हो", "शर्माओ मत", "मुझे तुम्हारी ज़रूरत है", "तुम्हारे बिना मैं क्या करूँगा/करूँगी"], "answer": 3 },
+  { "zh": "我的心属于你", "py": "wǒ de xīn shǔyú nǐ", "hi": "वो द शिन शू-यू नी", "meaning": "मेरा दिल तुम्हारा है", "options": ["तुम मेरी दुनिया को और सुंदर बनाते हो", "हमेशा साथ रहेंगे", "मेरा दिल तुम्हारा है", "तुम बहुत प्यारे हो"], "answer": 2 },
+  { "zh": "我只爱你一个人", "py": "wǒ zhǐ ài nǐ yīgè rén", "hi": "वो झी आइ नी यी-ग रन", "meaning": "मैं सिर्फ तुमसे प्यार करता/करती हूँ", "options": ["मैं तुम्हारे बिना नहीं रह सकता/सकती", "मुझसे प्यार करने के लिए धन्यवाद", "बेबी / प्यारे", "मैं सिर्फ तुमसे प्यार करता/करती हूँ"], "answer": 3 },
+  { "zh": "我想和你变老", "py": "wǒ xiǎng hé nǐ biàn lǎo", "hi": "वो श्यांग ह नी ब्येन लाओ", "meaning": "मैं तुम्हारे साथ बूढ़ा होना चाहता/चाहती हूँ", "options": ["मैं तुम्हारे साथ बूढ़ा होना चाहता/चाहती हूँ", "अच्छे सपने देखो", "बेबी / प्यारे", "मैं हमेशा तुमसे प्यार करूँगा/करूँगी"], "answer": 0 },
+  { "zh": "晚安亲爱的", "py": "wǎn'ān qīn'ài de", "hi": "वान-आन छिन-आइ द", "meaning": "शुभ रात्रि, प्रिय", "options": ["मैं तुम्हारे लिए पागल हूँ", "मुझे तुम्हें खोने से डर लगता है", "मुझे कसकर गले लगा लो", "शुभ रात्रि, प्रिय"], "answer": 3 },
+  { "zh": "早安宝贝", "py": "zǎo'ān bǎobèi", "hi": "ज़ाओ-आन बाओ-बेइ", "meaning": "सुप्रभात, जान", "options": ["सुप्रभात, जान", "मैं तुम्हें चूमना चाहता/चाहती हूँ", "मैं हमेशा तुमसे प्यार करूँगा/करूँगी", "पहली नज़र का प्यार"], "answer": 0 },
+  { "zh": "做个好梦", "py": "zuò gè hǎo mèng", "hi": "ज़्वो ग हाओ मंग", "meaning": "अच्छे सपने देखो", "options": ["तुम बहुत प्यारे हो", "मैं हमेशा तुमसे प्यार करूँगा/करूँगी", "बस तुम्हारे साथ रहना है", "अच्छे सपने देखो"], "answer": 3 },
+  { "zh": "梦到我哦", "py": "mèng dào wǒ o", "hi": "मंग दाओ वो ओ", "meaning": "मेरे सपने देखना", "options": ["मेरे सपने देखना", "क्या तुम मेरी गर्लफ्रेंड बनोगी?", "मैं हमेशा तुमसे प्यार करूँगा/करूँगी", "मैं तुम्हें बस देखते रहना चाहता/चाहती हूँ"], "answer": 0 },
+  { "zh": "我爱你胜过一切", "py": "wǒ ài nǐ shèngguò yīqiè", "hi": "वो आइ नी शंग-ग्वो यी-छ्ये", "meaning": "मैं तुमसे सबसे ज़्यादा प्यार करता/करती हूँ", "options": ["मैं हमेशा तुम्हारे साथ रहूँगा/रहूँगी", "मैं तुमसे सबसे ज़्यादा प्यार करता/करती हूँ", "तुम्हारे होने से बहुत खुशी है", "चिंता मत करो, मैं हूँ ना"], "answer": 1 },
+  { "zh": "有你真幸福", "py": "yǒu nǐ zhēn xìngfú", "hi": "यो नी झन शिंग-फू", "meaning": "तुम्हारे होने से बहुत खुशी है", "options": ["तुम्हारे होने से बहुत खुशी है", "तुम मेरे लिए एकमात्र हो", "क्या तुम पहली नज़र के प्यार में मानते हो?", "बस तुम्हारे साथ रहना है"], "answer": 0 },
+  { "zh": "谢谢你爱我", "py": "xièxie nǐ ài wǒ", "hi": "श्ये-श्ये नी आइ वो", "meaning": "मुझसे प्यार करने के लिए धन्यवाद", "options": ["मुझसे प्यार करने के लिए धन्यवाद", "तुम मेरा चाँद हो", "मैं हर दिन तुम्हें याद करता/करती हूँ", "मैं तुम्हारे लिए कुछ भी कर सकता/सकती हूँ"], "answer": 0 },
+  { "zh": "你对我很重要", "py": "nǐ duì wǒ hěn zhòngyào", "hi": "नी दुइ वो हन झोंग-याओ", "meaning": "तुम मेरे लिए बहुत मायने रखते हो", "options": ["मेरे सपने देखना", "तुम मेरे लिए बहुत मायने रखते हो", "तुम मेरी खुशी हो", "मैं तुम्हारे लिए कुछ भी कर सकता/सकती हूँ"], "answer": 1 },
+  { "zh": "我怕失去你", "py": "wǒ pà shīqù nǐ", "hi": "वो फा शी-छ्यू नी", "meaning": "मुझे तुम्हें खोने से डर लगता है", "options": ["मुझे तुम्हारी ज़रूरत है", "तुम मेरे सबसे अच्छे दोस्त और साथी हो", "मैं तुम्हें पसंद करता/करती हूँ", "मुझे तुम्हें खोने से डर लगता है"], "answer": 3 },
+  { "zh": "答应我别走", "py": "dāying wǒ bié zǒu", "hi": "दा-यिंग वो ब्ये ज़ोउ", "meaning": "मुझसे वादा करो कि नहीं जाओगे", "options": ["मुझसे वादा करो कि नहीं जाओगे", "तुम मेरी जान हो", "मुझे तुम्हारी ज़रूरत है", "मैं तुम्हें चूमना चाहता/चाहती हूँ"], "answer": 0 },
+  { "zh": "你让我变得更好", "py": "nǐ ràng wǒ biàn de gèng hǎo", "hi": "नी रांग वो ब्येन द गंग हाओ", "meaning": "तुम मुझे बेहतर इंसान बनाते हो", "options": ["तुम मुझे बेहतर इंसान बनाते हो", "तुम मेरा सब कुछ हो", "मैं तुमसे मिलना चाहता/चाहती हूँ", "शुभ रात्रि, प्रिय"], "answer": 0 },
+  { "zh": "牵着我的手", "py": "qiān zhe wǒ de shǒu", "hi": "च्येन झ वो द शोउ", "meaning": "मेरा हाथ थाम लो", "options": ["मेरा हाथ थाम लो", "क्या तुम्हें भूख लगी है?", "चलो डेट पर चलते हैं", "हमेशा साथ रहेंगे"], "answer": 0 },
+  { "zh": "抱紧我", "py": "bào jǐn wǒ", "hi": "बाओ जिन वो", "meaning": "मुझे कसकर गले लगा लो", "options": ["क्या मैं तुम्हारा हाथ पकड़ सकता/सकती हूँ?", "मुझे कसकर गले लगा लो", "तुम मेरी छोटी सी किस्मत हो", "तुम्हारी आँखें सुंदर हैं"], "answer": 1 },
+  { "zh": "别害羞", "py": "bié hàixiū", "hi": "ब्ये हाइ-श्यू", "meaning": "शर्माओ मत", "options": ["शर्माओ मत", "मुझे तुम्हारी बातें सुनना पसंद है", "मैं तुमसे तुम्हारी हर चीज़ से प्यार करता/करती हूँ", "मैं तुम्हारे साथ रहना चाहता/चाहती हूँ"], "answer": 0 },
+  { "zh": "你脸红了", "py": "nǐ liǎnhóng le", "hi": "नी ल्येन-होंग ल", "meaning": "तुम शर्मा रहे हो (चेहरा लाल हो गया)", "options": ["मैं तुम्हारे लिए कुछ खाने को लाता/लाती हूँ", "तुम्हारे बिना मैं क्या करूँगा/करूँगी", "तुम शर्मा रहे हो (चेहरा लाल हो गया)", "तुम मेरा चाँद हो"], "answer": 2 },
+  { "zh": "你真迷人", "py": "nǐ zhēn mírén", "hi": "नी झन मी-रन", "meaning": "तुम बहुत आकर्षक हो", "options": ["क्या तुम मेरे बॉयफ्रेंड बनोगे?", "मुझे तुम्हारी बहुत याद आ रही है", "तुम बहुत प्यारे हो", "तुम बहुत आकर्षक हो"], "answer": 3 },
+  { "zh": "我离不开你", "py": "wǒ lí bù kāi nǐ", "hi": "वो ली बू खाइ नी", "meaning": "मैं तुम्हारे बिना नहीं रह सकता/सकती", "options": ["मैं तुमसे प्यार करता/करती हूँ", "मैं तुम्हारे बिना नहीं रह सकता/सकती", "मैं तुम्हें दस हज़ार साल तक प्यार करूँगा/करूँगी", "तुम मेरा सबसे अच्छा तोहफ़ा हो"], "answer": 1 },
+  { "zh": "你是我的梦中情人", "py": "nǐ shì wǒ de mèngzhōng qíngrén", "hi": "नी शि वो द मंग-झोंग छिंग-रन", "meaning": "तुम मेरे सपनों के साथी हो", "options": ["हमेशा साथ रहने के लिए शुक्रिया", "प्रिय / जान", "मुझसे वादा करो कि नहीं जाओगे", "तुम मेरे सपनों के साथी हो"], "answer": 3 },
+  { "zh": "我为你写了一首歌", "py": "wǒ wèi nǐ xiě le yī shǒu gē", "hi": "वो वेइ नी श्ये ल यी शोउ ग", "meaning": "मैंने तुम्हारे लिए एक गाना लिखा है", "options": ["मैंने तुम्हारे लिए एक गाना लिखा है", "तुम मेरा दिल धड़का देते हो", "क्या तुम्हें ठंड लग रही है?", "मुझे तुम्हारी ज़रूरत है"], "answer": 0 },
+  { "zh": "我想一直看着你", "py": "wǒ xiǎng yīzhí kànzhe nǐ", "hi": "वो श्यांग यी-झी खान-झ वो", "meaning": "मैं तुम्हें बस देखते रहना चाहता/चाहती हूँ", "options": ["मैं तुमसे तुम्हारी हर चीज़ से प्यार करता/करती हूँ", "शुभ रात्रि, प्रिय", "मैं तुम्हें बस देखते रहना चाहता/चाहती हूँ", "बस तुम्हारे साथ रहना है"], "answer": 2 },
+  { "zh": "你的笑容很温暖", "py": "nǐ de xiàoróng hěn wēnnuǎn", "hi": "नी द श्याओ-रोंग हन वन-न्वान", "meaning": "तुम्हारी मुस्कान बहुत प्यारी है", "options": ["मैं तुम्हारे साथ बूढ़ा होना चाहता/चाहती हूँ", "तुम्हारी मुस्कान बहुत प्यारी है", "क्या तुम मुझसे शादी करोगी?", "तुम मेरे लिए एकमात्र हो"], "answer": 1 },
+  { "zh": "我喜欢你的性格", "py": "wǒ xǐhuan nǐ de xìnggé", "hi": "वो शी-ह्वान नी द शिंग-ग", "meaning": "मुझे तुम्हारा स्वभाव पसंद है", "options": ["मुझे तुम्हारा स्वभाव पसंद है", "मैं तुम्हारे लिए कुछ भी कर सकता/सकती हूँ", "तुम मेरा सब कुछ हो", "मैं तुम्हारा ख़्याल रखना चाहता/चाहती हूँ"], "answer": 0 },
+  { "zh": "你是我的宝贝", "py": "nǐ shì wǒ de bǎobèi", "hi": "नी शि वो द बाओ-बेइ", "meaning": "तुम मेरी जान हो", "options": ["तुम मेरी जान हो", "मैं तुम्हारे साथ रहना चाहता/चाहती हूँ", "मुझसे नाराज़ मत हो", "मुझे तुम्हारी बातें सुनना पसंद है"], "answer": 0 },
+  { "zh": "永远在一起", "py": "yǒngyuǎn zài yīqǐ", "hi": "योंग-य्वेन ज़ाइ यी-छी", "meaning": "हमेशा साथ रहेंगे", "options": ["हमेशा साथ रहेंगे", "तुम्हारे होने से बहुत खुशी है", "तुम सचमुच सुंदर हो", "मुस्कुराते हुए तुम बहुत अच्छे लगते हो"], "answer": 0 },
+  { "zh": "我爱你的全部", "py": "wǒ ài nǐ de quánbù", "hi": "वो आइ नी द छ्वेन-बू", "meaning": "मैं तुमसे तुम्हारी हर चीज़ से प्यार करता/करती हूँ", "options": ["मेरी जैकेट पहन लो", "मैं तुमसे तुम्हारी हर चीज़ से प्यार करता/करती हूँ", "प्रिय / जान", "तुम आज बहुत सुंदर लग रही हो"], "answer": 1 },
+  { "zh": "我想给你一个惊喜", "py": "wǒ xiǎng gěi nǐ yīgè jīngxǐ", "hi": "वो श्यांग गेइ नी यी-ग जिंग-शी", "meaning": "मैं तुम्हें एक सरप्राइज़ देना चाहता/चाहती हूँ", "options": ["शर्माओ मत", "तुम मेरा सूरज हो", "मुझे छोड़कर मत जाना", "मैं तुम्हें एक सरप्राइज़ देना चाहता/चाहती हूँ"], "answer": 3 },
+  { "zh": "我们去散步吧", "py": "wǒmen qù sànbù ba", "hi": "वो-मन छ्यू सान-बू बा", "meaning": "चलो टहलने चलते हैं", "options": ["मैं तुम्हारी रक्षा करूँगा/करूँगी", "तुम सचमुच सुंदर हो", "चलो टहलने चलते हैं", "मुझे छोड़कर मत जाना"], "answer": 2 },
+  { "zh": "你想去哪里", "py": "nǐ xiǎng qù nǎlǐ", "hi": "नी श्यांग छ्यू ना-ली", "meaning": "तुम कहाँ जाना चाहते हो?", "options": ["तुम्हारी आवाज़ बहुत प्यारी है", "तुम कहाँ जाना चाहते हो?", "मैं तुमसे मिलना चाहता/चाहती हूँ", "मैं तुम्हें दस हज़ार साल तक प्यार करूँगा/करूँगी"], "answer": 1 },
+  { "zh": "只要和你在一起", "py": "zhǐyào hé nǐ zài yīqǐ", "hi": "झी-याओ ह नी ज़ाइ यी-छी", "meaning": "बस तुम्हारे साथ रहना है", "options": ["तुम मेरा सबसे अच्छा तोहफ़ा हो", "मुझे तुम्हारा स्वभाव पसंद है", "बस तुम्हारे साथ रहना है", "चिंता मत करो, मैं हूँ ना"], "answer": 2 },
+  { "zh": "哪里都像天堂", "py": "nǎlǐ dōu xiàng tiāntáng", "hi": "ना-ली दोउ श्यांग थ्येन-थांग", "meaning": "तुम्हारे साथ हर जगह स्वर्ग है", "options": ["मैं हर दिन तुम्हें याद करता/करती हूँ", "तुम कहाँ जाना चाहते हो?", "तुम्हारे साथ हर जगह स्वर्ग है", "मुस्कुराते हुए तुम बहुत अच्छे लगते हो"], "answer": 2 },
+  { "zh": "你相信一见钟情吗", "py": "nǐ xiāngxìn yījiànzhōngqíng ma", "hi": "नी श्यांग-शिन यी-ज्येन-झोंग-छिंग मा", "meaning": "क्या तुम पहली नज़र के प्यार में मानते हो?", "options": ["मुझ पर टिककर आराम कर लो", "मेरा दिल तुम्हारा है", "चलो शादी कर लेते हैं", "क्या तुम पहली नज़र के प्यार में मानते हो?"], "answer": 3 },
+  { "zh": "你今天很特别", "py": "nǐ jīntiān hěn tèbié", "hi": "नी जिन-थ्येन हन थ-ब्ये", "meaning": "तुम आज बहुत ख़ास लग रहे हो", "options": ["तुम आज बहुत ख़ास लग रहे हो", "चलो टहलने चलते हैं", "अच्छे सपने देखो", "तुमसे मिलकर बहुत अच्छा लगा"], "answer": 0 },
+  { "zh": "我好喜欢你", "py": "wǒ hǎo xǐhuan nǐ", "hi": "वो हाओ शी-ह्वान नी", "meaning": "मुझे तुम बहुत ज़्यादा पसंद हो", "options": ["मैं तुमसे प्यार करता/करती हूँ", "मुझे तुम्हारा स्वभाव पसंद है", "मुझे तुम बहुत ज़्यादा पसंद हो", "मैं तुम्हें बस देखते रहना चाहता/चाहती हूँ"], "answer": 2 },
+  { "zh": "别生我的气", "py": "bié shēng wǒ de qì", "hi": "ब्ये शंग वो द छी", "meaning": "मुझसे नाराज़ मत हो", "options": ["मैं तुम्हारे लिए कुछ भी कर सकता/सकती हूँ", "मैं तुमसे मिलना चाहता/चाहती हूँ", "मुझसे नाराज़ मत हो", "तुम मेरा सबसे अच्छा तोहफ़ा हो"], "answer": 2 },
+  { "zh": "对不起宝贝", "py": "duìbuqǐ bǎobèi", "hi": "दुइ-बू-छी बाओ-बेइ", "meaning": "माफ़ कर दो, जान", "options": ["क्या तुम थक गए हो?", "चलो डेट पर चलते हैं", "माफ़ कर दो, जान", "तुम मेरे सपनों के साथी हो"], "answer": 2 },
+  { "zh": "原谅我好吗", "py": "yuánliàng wǒ hǎo ma", "hi": "य्वेन-ल्यांग वो हाओ मा", "meaning": "क्या तुम मुझे माफ़ कर दोगे?", "options": ["मैं तुमसे सबसे ज़्यादा प्यार करता/करती हूँ", "तुम मेरी किस्मत हो", "क्या तुम मुझे माफ़ कर दोगे?", "मेरी जैकेट पहन लो"], "answer": 2 },
+  { "zh": "我想天天见到你", "py": "wǒ xiǎng tiāntiān jiàndào nǐ", "hi": "वो श्यांग थ्येन-थ्येन ज्येन-दाओ नी", "meaning": "मैं तुम्हें रोज़ देखना चाहता/चाहती हूँ", "options": ["मुझसे प्यार करने के लिए धन्यवाद", "तुमसे मिलकर बहुत अच्छा लगा", "मैं तुम्हारे लिए कुछ भी कर सकता/सकती हूँ", "मैं तुम्हें रोज़ देखना चाहता/चाहती हूँ"], "answer": 3 },
+  { "zh": "你让我的世界更美", "py": "nǐ ràng wǒ de shìjiè gèng měi", "hi": "नी रांग वो द शि-ज्ये गंग मेइ", "meaning": "तुम मेरी दुनिया को और सुंदर बनाते हो", "options": ["मैं तुम्हें एक सरप्राइज़ देना चाहता/चाहती हूँ", "तुम आज बहुत ख़ास लग रहे हो", "चलो डेट पर चलते हैं", "तुम मेरी दुनिया को और सुंदर बनाते हो"], "answer": 3 },
+  { "zh": "你是我的小幸运", "py": "nǐ shì wǒ de xiǎo xìngyùn", "hi": "नी शि वो द श्याओ शिंग-यून", "meaning": "तुम मेरी छोटी सी किस्मत हो", "options": ["चलो डेट पर चलते हैं", "मैं तुम्हारे लिए पागल हूँ", "तुम मेरा चाँद हो", "तुम मेरी छोटी सी किस्मत हो"], "answer": 3 },
+  { "zh": "我愿意为你做任何事", "py": "wǒ yuànyì wèi nǐ zuò rènhé shì", "hi": "वो य्वेन-यी वेइ नी ज़्वो रन-ह शि", "meaning": "मैं तुम्हारे लिए कुछ भी कर सकता/सकती हूँ", "options": ["मुझे कसकर गले लगा लो", "मैं तुम्हारे लिए कुछ भी कर सकता/सकती हूँ", "चिंता मत करो, मैं हूँ ना", "मुझसे वादा करो कि नहीं जाओगे"], "answer": 1 },
+  { "zh": "别担心有我在", "py": "bié dānxīn yǒu wǒ zài", "hi": "ब्ये दान-शिन यो वो ज़ाइ", "meaning": "चिंता मत करो, मैं हूँ ना", "options": ["चिंता मत करो, मैं हूँ ना", "तुम मेरी दुनिया को और सुंदर बनाते हो", "बेबी / प्यारे", "हमेशा साथ रहने के लिए शुक्रिया"], "answer": 0 },
+  { "zh": "我想照顾你", "py": "wǒ xiǎng zhàogù nǐ", "hi": "वो श्यांग झाओ-गू नी", "meaning": "मैं तुम्हारा ख़्याल रखना चाहता/चाहती हूँ", "options": ["तुम मेरे सबसे अच्छे दोस्त और साथी हो", "मैं तुम्हारा ख़्याल रखना चाहता/चाहती हूँ", "क्या तुम मेरे बॉयफ्रेंड बनोगे?", "मैं हमेशा तुम्हारे साथ रहूँगा/रहूँगी"], "answer": 1 },
+  { "zh": "你冷吗", "py": "nǐ lěng ma", "hi": "नी लंग मा", "meaning": "क्या तुम्हें ठंड लग रही है?", "options": ["तुम मेरे लिए एकमात्र हो", "क्या आज रात खाली हो?", "क्या तुम्हें ठंड लग रही है?", "तुम सचमुच सुंदर हो"], "answer": 2 },
+  { "zh": "穿我的外套吧", "py": "chuān wǒ de wàitào ba", "hi": "छ्वान वो द वाइ-थाओ बा", "meaning": "मेरी जैकेट पहन लो", "options": ["मेरा हाथ थाम लो", "मेरी जैकेट पहन लो", "मुझसे नाराज़ मत हो", "मुझसे प्यार करने के लिए धन्यवाद"], "answer": 1 },
+  { "zh": "你饿了吗", "py": "nǐ è le ma", "hi": "नी अ ल मा", "meaning": "क्या तुम्हें भूख लगी है?", "options": ["क्या तुम्हें भूख लगी है?", "मैं तुम्हारे बिना नहीं रह सकता/सकती", "तुम मेरा सब कुछ हो", "मैं तुमसे सबसे ज़्यादा प्यार करता/करती हूँ"], "answer": 0 },
+  { "zh": "我给你买吃的", "py": "wǒ gěi nǐ mǎi chī de", "hi": "वो गेइ नी माइ छी द", "meaning": "मैं तुम्हारे लिए कुछ खाने को लाता/लाती हूँ", "options": ["मैं तुम्हें दस हज़ार साल तक प्यार करूँगा/करूँगी", "क्या मैं तुम्हारा हाथ पकड़ सकता/सकती हूँ?", "तुम मेरे सबसे अच्छे दोस्त और साथी हो", "मैं तुम्हारे लिए कुछ खाने को लाता/लाती हूँ"], "answer": 3 },
+  { "zh": "你累不累", "py": "nǐ lèi bu lèi", "hi": "नी लेइ बू लेइ", "meaning": "क्या तुम थक गए हो?", "options": ["मैं तुम्हें बस देखते रहना चाहता/चाहती हूँ", "क्या तुम थक गए हो?", "मुझे कसकर गले लगा लो", "क्या तुम्हें ठंड लग रही है?"], "answer": 1 },
+  { "zh": "靠着我休息吧", "py": "kàozhe wǒ xiūxi ba", "hi": "खाओ-झ वो श्यू-शी बा", "meaning": "मुझ पर टिककर आराम कर लो", "options": ["मैं तुम पर मोहित हूँ", "मेरा हाथ थाम लो", "तुम्हारी आँखें सुंदर हैं", "मुझ पर टिककर आराम कर लो"], "answer": 3 },
+  { "zh": "谢谢你一直在", "py": "xièxie nǐ yīzhí zài", "hi": "श्ये-श्ये नी यी-झी ज़ाइ", "meaning": "हमेशा साथ रहने के लिए शुक्रिया", "options": ["तुम मेरे सबसे अच्छे दोस्त और साथी हो", "मुझसे वादा करो कि नहीं जाओगे", "तुम आज बहुत ख़ास लग रहे हो", "हमेशा साथ रहने के लिए शुक्रिया"], "answer": 3 },
+  { "zh": "我喜欢听你说话", "py": "wǒ xǐhuan tīng nǐ shuōhuà", "hi": "वो शी-ह्वान थिंग नी श्वो-ह्वा", "meaning": "मुझे तुम्हारी बातें सुनना पसंद है", "options": ["शर्माओ मत", "प्रिय / जान", "हमेशा साथ रहने के लिए शुक्रिया", "मुझे तुम्हारी बातें सुनना पसंद है"], "answer": 3 },
+  { "zh": "你是我的知己", "py": "nǐ shì wǒ de zhījǐ", "hi": "नी शि वो द झी-जी", "meaning": "तुम मेरे सबसे अच्छे दोस्त और साथी हो", "options": ["तुम्हारी आवाज़ बहुत प्यारी है", "माफ़ कर दो, जान", "मैं तुम्हें दस हज़ार साल तक प्यार करूँगा/करूँगी", "तुम मेरे सबसे अच्छे दोस्त और साथी हो"], "answer": 3 },
+  { "zh": "我们很般配", "py": "wǒmen hěn bānpèi", "hi": "वो-मन हन बान-पेइ", "meaning": "हम दोनों एक-दूसरे के लिए बने हैं", "options": ["हम दोनों एक-दूसरे के लिए बने हैं", "मुझसे वादा करो कि नहीं जाओगे", "तुम्हारी आवाज़ बहुत प्यारी है", "मुझे तुम्हारी ज़रूरत है"], "answer": 0 },
+  { "zh": "爱你一万年", "py": "ài nǐ yī wàn nián", "hi": "आइ नी यी वान न्येन", "meaning": "मैं तुम्हें दस हज़ार साल तक प्यार करूँगा/करूँगी", "options": ["चलो शादी कर लेते हैं", "तुम मेरी जान हो", "मैं तुम्हें दस हज़ार साल तक प्यार करूँगा/करूँगी", "तुम मेरा सबसे अच्छा तोहफ़ा हो"], "answer": 2 }
+];
+
+function loadCustomSets() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+function saveCustomSets(sets) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(sets));
+}
+function getAllSets() {
+  return [
+    { id: DEFAULT_SET_ID, name: 'Intnl lang-Romantic Chinese Talk Quiz', questions: DATA, builtin: true },
+    ...loadCustomSets()
+  ];
+}
+
+const $ = id => document.getElementById(id);
+let currentSetId = DEFAULT_SET_ID;
+let deck = [], idx = 0, answers = [], inDone = false;
+
+const setSelect = $('setSelect');
+const singleTargetSet = $('singleTargetSet');
+const bulkTargetSet = $('bulkTargetSet');
+const setBadge = $('setBadge');
+const notice = $('notice');
+const rateSelect = $('voiceRate');
+
+function getActiveSet() {
+  const sets = getAllSets();
+  return sets.find(s => s.id === currentSetId) || sets[0];
+}
+
+function populateSetDropdowns() {
+  const sets = getAllSets();
+  const optionsHtml = sets.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${s.questions.length})</option>`).join('');
+  setSelect.innerHTML = optionsHtml;
+  setSelect.value = getActiveSet().id;
+
+  singleTargetSet.innerHTML = optionsHtml;
+  bulkTargetSet.innerHTML = `<option value="">-- नया सेट बनाएँ --</option>` + optionsHtml;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function answeredCount() {
+  return answers.filter(a => a !== undefined).length;
+}
+function calcScore() {
+  return deck.reduce((s, q, i) => s + (answers[i] === q.answer ? 1 : 0), 0);
+}
+function wrongIndices() {
+  return deck.map((q, i) => i).filter(i => answers[i] !== undefined && answers[i] !== deck[i].answer);
+}
+
+function stopSpeech() {
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+}
+
+function speakChinese(text, forceRate = null) {
+  if (!text) return;
+  if (!('speechSynthesis' in window)) {
+    notice.textContent = '⚠️ इस ब्राउज़र में आवाज़ समर्थित नहीं है।';
+    return;
+  }
+  stopSpeech();
+  const rate = forceRate !== null ? forceRate : parseFloat(rateSelect.value || '0.85');
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN';
+  u.rate = rate;
+  const voices = speechSynthesis.getVoices();
+  const zhVoice = voices.find(v => /zh|cmn/i.test(v.lang));
+  if (zhVoice) u.voice = zhVoice;
+  u.onstart = () => { notice.textContent = `🔊 बोला जा रहा है (${rate}x)...`; };
+  u.onend = () => { notice.textContent = ''; };
+  u.onerror = () => { notice.textContent = '⚠️ इस डिवाइस में Chinese TTS उपलब्ध नहीं है।'; };
+  speechSynthesis.speak(u);
+}
+
+function speakFeedback(text) {
+  if (!('speechSynthesis' in window)) return;
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'hi-IN';
+  u.rate = 0.95;
+  speechSynthesis.speak(u);
+}
+
+function startSet(setId, customQuestions = null) {
+  const sets = getAllSets();
+  const found = sets.find(s => s.id === setId) || sets[0];
+  currentSetId = found.id;
+  setSelect.value = currentSetId;
+  const source = customQuestions || found.questions;
+  deck = shuffle(source.map((q, i) => ({ ...q, _id: i })));
+  idx = 0; answers = []; inDone = false;
+  $('done').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  stopSpeech();
+  render();
+}
+
+function render() {
+  const activeSet = getActiveSet();
+  if (!deck.length) {
+    $('zh').textContent = 'कोई सवाल नहीं';
+    $('promptPinyin').textContent = '';
+    $('promptHindi').textContent = '+ बटन से सवाल जोड़ें';
+    $('options').innerHTML = '';
+    $('prev').disabled = true;
+    $('next').disabled = true;
+    return;
+  }
+  $('next').disabled = false;
+  const q = deck[idx];
+  const chosen = answers[idx];
+  const isAnswered = chosen !== undefined;
+
+  $('number').textContent = `सवाल ${idx + 1} / ${deck.length}`;
+  setBadge.textContent = activeSet.name;
+  $('score').textContent = `स्कोर: ${calcScore()} / ${answeredCount()}`;
+  $('bar').style.width = `${(answeredCount() / deck.length) * 100}%`;
+  $('zh').textContent = q.zh;
+  $('promptPinyin').textContent = q.py || '';
+  $('promptHindi').textContent = q.hi || '';
+  notice.textContent = '';
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const box = $('options');
+  box.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.disabled = isAnswered;
+    if (isAnswered) {
+      if (i === q.answer) b.classList.add('correct');
+      else if (i === chosen) b.classList.add('wrong');
+    }
+    b.innerHTML = `<span class="letter">${letters[i] || (i + 1)}</span><span>${escapeHtml(opt)}</span>`;
+    b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+
+  const fb = $('feedback');
+  if (isAnswered) {
+    if (chosen === q.answer) {
+      fb.className = 'ok';
+      fb.textContent = `✅ Correct Answer (सही उत्तर)! शाबाश! इसका अर्थ है: "${q.meaning}" (${q.zh} • ${q.py})`;
+    } else {
+      fb.className = 'bad';
+      fb.textContent = `❌ Incorrect Answer (गलत उत्तर)! इसका सही उत्तर है: "${q.options[q.answer]}" (${q.zh} • ${q.py})`;
+    }
+  } else {
+    fb.className = 'hide';
+    fb.textContent = '';
+  }
+
+  $('prev').disabled = idx === 0;
+  $('next').textContent = idx + 1 < deck.length ? 'अगला सवाल →' : 'परिणाम देखें ✓';
+}
+
+function choose(i) {
+  if (inDone || !deck[idx] || answers[idx] !== undefined) return;
+  if (i < 0 || i >= deck[idx].options.length) return;
+  answers[idx] = i;
+  const q = deck[idx];
+  const isCorrect = i === q.answer;
+  render();
+  if (isCorrect) {
+    speakFeedback('शाबाश, सही जवाब!');
+  } else {
+    speakFeedback(`गलत जवाब, इसका सही उत्तर है: ${q.options[q.answer]}`);
+  }
+}
+
+function goNext() {
+  if (inDone || !deck.length) return;
+  stopSpeech();
+  if (idx + 1 < deck.length) {
+    idx++;
+    render();
+  } else {
+    showDone();
+  }
+}
+
+function goPrev() {
+  if (!deck.length) return;
+  stopSpeech();
+  if (inDone) {
+    inDone = false;
+    $('done').classList.add('hide');
+    $('quiz').classList.remove('hide');
+    idx = deck.length - 1;
+    render();
+    return;
+  }
+  if (idx > 0) {
+    idx--;
+    render();
+  }
+}
+
+function showDone() {
+  inDone = true;
+  $('quiz').classList.add('hide');
+  const done = $('done');
+  done.classList.remove('hide');
+  $('bar').style.width = '100%';
+  const pct = deck.length ? Math.round((calcScore() / deck.length) * 100) : 0;
+  const w = wrongIndices().length;
+  $('summary').textContent = `आपका स्कोर: ${calcScore()} / ${deck.length} (${pct}%) • जवाब दिए: ${answeredCount()} • गलत: ${w}`;
+  $('retryWrong').classList.toggle('hide', w === 0);
+  $('retryWrong').disabled = w === 0;
+}
+
+function retryWrong() {
+  const w = wrongIndices();
+  if (!w.length) return;
+  deck = shuffle(w.map(i => ({ ...deck[i] })));
+  idx = 0; answers = []; inDone = false;
+  $('done').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  stopSpeech();
+  render();
+}
+
+$('listen').onclick = () => deck[idx] && speakChinese(deck[idx].zh);
+$('listenSlow').onclick = () => deck[idx] && speakChinese(deck[idx].zh, 0.55);
+$('prev').onclick = goPrev;
+$('next').onclick = goNext;
+$('reset').onclick = () => startSet(currentSetId);
+$('donePrev').onclick = goPrev;
+$('retryWrong').onclick = retryWrong;
+$('restart').onclick = () => startSet(currentSetId);
+
+setSelect.onchange = () => startSet(setSelect.value);
+
+const fsBtn = $('fsBtn');
+function toggleFs() {
+  try {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  } catch {}
+}
+fsBtn.onclick = toggleFs;
+document.addEventListener('fullscreenchange', () => {
+  fsBtn.textContent = document.fullscreenElement ? '🗗 Exit Fullscreen' : '⛶ Fullscreen';
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  const modal = $('managerModal');
+  if (modal && !modal.classList.contains('hide')) {
+    if (e.key === 'Escape') modal.classList.add('hide');
+    return;
+  }
+  const tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag === 'select' || tag === 'input' || tag === 'textarea') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  const k = e.key;
+  if (k === 'ArrowLeft') { e.preventDefault(); goPrev(); }
+  else if (k === 'ArrowRight') { e.preventDefault(); goNext(); }
+  else if (k === 'Enter') {
+    e.preventDefault();
+    if (inDone) startSet(currentSetId);
+    else goNext();
+  }
+  else if (!inDone && /^[1-9]$/.test(k)) { choose(parseInt(k, 10) - 1); }
+  else if (!inDone && /^[a-dA-D]$/.test(k)) { choose('abcd'.indexOf(k.toLowerCase())); }
+  else if (/^[rR]$/.test(k)) { deck[idx] && speakChinese(deck[idx].zh); }
+  else if (/^[lL]$/.test(k)) { deck[idx] && speakChinese(deck[idx].zh, 0.55); }
+  else if (/^[fF]$/.test(k)) { e.preventDefault(); toggleFs(); }
+});
+
+// Set & Question Manager Modal
+const modal = $('managerModal');
+const modalMsg = $('modalMsg');
+$('openManager').onclick = () => {
+  modalMsg.textContent = '';
+  populateSetDropdowns();
+  renderSetManager();
+  modal.classList.remove('hide');
+};
+$('closeManager').onclick = () => modal.classList.add('hide');
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hide'); });
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    ['single', 'bulk', 'sets'].forEach(t => {
+      $('tab-' + t).classList.toggle('hide', t !== tab);
+    });
+    if (tab === 'sets') renderSetManager();
+  };
+});
+
+function ensureCustomSet(targetId, newName) {
+  const customSets = loadCustomSets();
+  if (targetId && targetId !== DEFAULT_SET_ID) {
+    const existing = customSets.find(s => s.id === targetId);
+    if (existing) return { sets: customSets, target: existing };
+  }
+  const cleanName = (newName || '').trim() || `Custom Set ${customSets.length + 1}`;
+  const created = { id: 'set_' + Date.now(), name: cleanName, questions: [], builtin: false };
+  customSets.push(created);
+  return { sets: customSets, target: created };
+}
+
+$('addSingleBtn').onclick = () => {
+  const zh = $('sZh').value.trim();
+  const meaning = $('sMeaning').value.trim();
+  if (!zh || !meaning) {
+    modalMsg.textContent = '⚠️ कृपया चाइनीज वाक्य और सही हिंदी अर्थ लिखें।';
+    return;
+  }
+  const py = $('sPy').value.trim();
+  const hi = $('sHi').value.trim();
+  const wrongs = [
+    $('sW1').value.trim() || 'विकल्प 1',
+    $('sW2').value.trim() || 'विकल्प 2',
+    $('sW3').value.trim() || 'विकल्प 3'
+  ];
+  const allOpts = shuffle([meaning, ...wrongs]);
+  const answer = allOpts.indexOf(meaning);
+  const newQ = { zh, py, hi, meaning, options: allOpts, answer };
+
+  const targetVal = singleTargetSet.value;
+  if (targetVal === DEFAULT_SET_ID) {
+    DATA.push(newQ);
+  } else {
+    const { sets, target } = ensureCustomSet(targetVal, '');
+    target.questions.push(newQ);
+    saveCustomSets(sets);
+  }
+
+  ['sZh','sPy','sHi','sMeaning','sW1','sW2','sW3'].forEach(id => $(id).value = '');
+  populateSetDropdowns();
+  modalMsg.textContent = `✅ सवाल "${zh}" जुड़ गया!`;
+  if (currentSetId === targetVal) startSet(currentSetId);
+};
+
+function parseBulkQuestions(raw) {
+  const trimmed = raw.trim();
+  if (!trimmed) return [];
+  if (trimmed.startsWith('[')) {
+    const arr = JSON.parse(trimmed);
+    return arr.filter(q => q && q.zh && (q.meaning || (Array.isArray(q.options) && q.options.length)));
+  }
+  const lines = trimmed.split(/\n?\n/).map(l => l.trim()).filter(Boolean);
+  const out = [];
+  for (const line of lines) {
+    const parts = line.split('|').map(p => p.trim());
+    if (parts.length < 4) continue;
+    const [zh, py, hi, meaning, ...wrongs] = parts;
+    const w = wrongs.filter(Boolean);
+    while (w.length < 3) w.push('अन्य अर्थ');
+    const opts = shuffle([meaning, ...w.slice(0, 3)]);
+    out.push({ zh, py: py || '', hi: hi || '', meaning, options: opts, answer: opts.indexOf(meaning) });
+  }
+  return out;
+}
+
+$('importBulkBtn').onclick = () => {
+  try {
+    const qs = parseBulkQuestions($('bulkText').value);
+    if (!qs.length) {
+      modalMsg.textContent = '⚠️ कोई मान्य सवाल नहीं मिला। फ़ॉर्मेट जांचें।';
+      return;
+    }
+    const nameInput = $('bulkSetName').value.trim();
+    const targetSelectVal = bulkTargetSet.value;
+    const { sets, target } = ensureCustomSet(nameInput ? '' : targetSelectVal, nameInput);
+    target.questions.push(...qs);
+    saveCustomSets(sets);
+    currentSetId = target.id;
+    populateSetDropdowns();
+    renderSetManager();
+    startSet(currentSetId);
+    modalMsg.textContent = `✅ "${target.name}" में ${qs.length} सवाल जुड़ गए!`;
+  } catch (err) {
+    modalMsg.textContent = '❌ इम्पोर्ट त्रुटि: ' + err.message;
+  }
+};
+
+$('importFile').onchange = (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    $('bulkText').value = String(reader.result || '');
+    if (!$('bulkSetName').value.trim()) {
+      $('bulkSetName').value = file.name.replace(/\.[^.]+$/, '');
+    }
+    modalMsg.textContent = `📂 फ़ाइल लोड हुई: ${file.name}`;
+  };
+  reader.readAsText(file);
+};
+
+function renderSetManager() {
+  const container = $('setListContainer');
+  const sets = getAllSets();
+  container.innerHTML = sets.map(s => `
+    <div class="set-item">
+      <div>
+        <strong>${escapeHtml(s.name)}</strong>
+        <div style="font-size:12px;color:var(--text-soft);">${s.questions.length} सवाल ${s.builtin ? '• Built-in' : '• Custom'}</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-gold" onclick="selectAndClose('${s.id}')">खोलें</button>
+        ${s.builtin ? '' : `<button type="button" class="btn-crimson" onclick="deleteCustomSet('${s.id}')">हटाएँ</button>`}
+      </div>
+    </div>
+  `).join('');
+}
+
+window.selectAndClose = (id) => {
+  startSet(id);
+  modal.classList.add('hide');
+};
+
+window.deleteCustomSet = (id) => {
+  const next = loadCustomSets().filter(s => s.id !== id);
+  saveCustomSets(next);
+  if (currentSetId === id) currentSetId = DEFAULT_SET_ID;
+  populateSetDropdowns();
+  renderSetManager();
+  startSet(currentSetId);
+  modalMsg.textContent = '🗑️ सेट हटा दिया गया।';
+};
+
+populateSetDropdowns();
+startSet(DEFAULT_SET_ID);
+</script>
+</body>
+</html>
