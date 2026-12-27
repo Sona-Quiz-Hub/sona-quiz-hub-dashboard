@@ -559,9 +559,13 @@
       { level: "LLB", desc: "LLB Quiz", topics: [] },
       { level: "PhD", desc: "PhD Quiz", topics: [] },
       { level: "Regional Language", desc: "Regional Language Quiz", topics: [] },
-      { level: "International Language", desc: "International Language Quiz", topics: [] }
-    ];
-
+      { level: "International Language", desc: "International Language Quiz", topics: [ {
+        level: "International Language",
+        desc: "International Language Quiz",
+        topics: {id: "romantic-chinese-talk-quiz",
+            title: "Intnl lang-Romantic Chinese Talk Quiz",
+            file: "Intnl_lang-Romantic_Chinese_Talk_Quiz.html"
+          }]}];
     let selectedLevel = "All";
     let searchQuery = "";
 
