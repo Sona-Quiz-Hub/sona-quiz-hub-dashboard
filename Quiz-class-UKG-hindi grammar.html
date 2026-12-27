@@ -1,0 +1,2770 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz-class-UKG-hindi grammar</title>
+<style>
+  :root {
+    --gold: #ffd84d;
+    --gold-bright: #ffe875;
+    --crimson: #b81d38;
+    --crimson-dark: #7a0f22;
+    --bg-glass: rgba(14, 18, 36, 0.78);
+    --panel-border: rgba(255, 216, 77, 0.75);
+    --text-main: #fff9f0;
+    --text-soft: #e8d8c8;
+    --ok: #19a95b;
+    --bad: #dc3545;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: system-ui, 'Noto Sans Devanagari', 'Microsoft YaHei', sans-serif;
+    color: var(--text-main);
+    background: #120816;
+  }
+
+  .bg-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b0b2e 0%, #4b1535 38%, #8f2d42 65%, #d96b43 85%, #f5b067 100%);
+  }
+  .bg-scene svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .bg-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 45%, rgba(20, 8, 28, 0.18) 0%, rgba(10, 4, 18, 0.62) 100%);
+    pointer-events: none;
+  }
+
+  .app {
+    position: relative;
+    z-index: 2;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(8px, 1.4vh, 18px) clamp(12px, 2vw, 32px);
+    gap: clamp(8px, 1.2vh, 14px);
+    overflow: hidden;
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(320px, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    background: rgba(18, 10, 30, 0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 216, 77, 0.6);
+    border-radius: 16px;
+    padding: clamp(8px, 1.1vh, 14px) clamp(14px, 1.8vw, 24px);
+    flex-shrink: 0;
+  }
+
+  .header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  select.set-select {
+    width: 100%;
+    max-width: 760px;
+    background: rgba(255, 248, 225, 0.98);
+    color: #2b1320;
+    border: 3px solid var(--gold);
+    border-radius: 14px;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: clamp(16px, 1.65vw, 24px);
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    text-align-last: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    border-radius: 12px;
+    padding: clamp(7px, 1vh, 11px) clamp(12px, 1.4vw, 18px);
+    font-weight: 700;
+    font-size: clamp(13px, 1.2vw, 16px);
+    transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .btn-plus {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    line-height: 1;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #e03656, #9c162e);
+    color: #fff;
+    border: 2.5px solid var(--gold);
+    box-shadow: 0 3px 0 #4f0916;
+  }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #ffe97a, #f4be1f);
+    color: #2b1200;
+    border: 2px solid #592f00;
+    box-shadow: 0 3px 0 #592f00;
+  }
+  .btn-crimson {
+    background: linear-gradient(180deg, #d9304f, #9c162e);
+    color: #fff;
+    border: 2px solid #ffd84d;
+    box-shadow: 0 3px 0 #4f0916;
+  }
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1.5px solid rgba(255, 216, 77, 0.6);
+  }
+  .btn-white {
+    background: #fff9f0;
+    color: #2b1320;
+    border: 2px solid #2b1320;
+  }
+
+  .panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 3px solid var(--panel-border);
+    border-radius: 24px;
+    padding: clamp(10px, 1.8vh, 22px) clamp(14px, 2.4vw, 34px);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+
+  .top-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: clamp(14px, 1.3vw, 18px);
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .progress {
+    height: 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-bottom: clamp(8px, 1.4vh, 16px);
+  }
+  .fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffde00, #ff6b6b);
+    transition: width 0.25s ease;
+  }
+
+  #quiz {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(12px, 2.4vw, 32px);
+    align-items: center;
+  }
+
+  .question-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: clamp(8px, 1.4vh, 16px);
+    height: 100%;
+  }
+
+  .zh {
+    font-size: clamp(22px, 2.8vw, 40px);
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.75), 0 0 24px rgba(255, 216, 77, 0.35);
+    line-height: 1.2;
+    word-break: normal;
+  }
+
+  .pron {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 248, 214, 0.96);
+    color: #1f1629;
+    border: 3px solid var(--gold);
+    border-radius: 18px;
+    padding: clamp(8px, 1.2vh, 14px) clamp(12px, 1.6vw, 22px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  }
+  .pron .label {
+    display: block;
+    font-size: clamp(10px, 0.9vw, 12px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #7d5200;
+    text-transform: uppercase;
+  }
+  .pron .pinyin {
+    display: block;
+    font-size: clamp(20px, 2.4vw, 34px);
+    font-weight: 850;
+    color: #ad1447;
+    margin: 2px 0;
+  }
+  .pron .hindi {
+    display: block;
+    font-size: clamp(15px, 1.6vw, 23px);
+    font-weight: 700;
+    color: #21243d;
+  }
+
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .speed-select {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1.5px solid rgba(255, 216, 77, 0.65);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: clamp(12px, 1.1vw, 14px);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .speed-select option { background: #1e1229; color: #fff; }
+  #notice {
+    width: 100%;
+    font-size: clamp(12px, 1.05vw, 14px);
+    color: #ffe8a3;
+    min-height: 1.2em;
+  }
+
+  .options-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(6px, 1.2vh, 12px);
+    height: 100%;
+    min-height: 0;
+  }
+  .options-side h3 {
+    margin: 0 0 2px;
+    color: var(--gold-bright);
+    font-size: clamp(16px, 1.6vw, 24px);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+  #options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(7px, 1.2vh, 12px);
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.96);
+    color: #161822;
+    border: 3px solid #2b1a2e;
+    border-radius: 16px;
+    box-shadow: 0 4px 0 #1b0f1e;
+    padding: clamp(7px, 1.1vh, 12px) clamp(10px, 1.2vw, 16px);
+    font-size: clamp(15px, 1.55vw, 22px);
+    font-weight: 800;
+    min-height: clamp(48px, 7.6vh, 72px);
+  }
+  .opt .letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 clamp(36px, 3vw, 48px);
+    height: clamp(36px, 3vw, 48px);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffe97a, #f5be1f);
+    color: #1d1000;
+    font-size: clamp(18px, 1.9vw, 26px);
+    font-weight: 900;
+    border: 2px solid #221300;
+  }
+  .opt:disabled { opacity: 1; cursor: default; }
+  .opt.correct { background: #c2ffd7 !important; border-color: #117a3f !important; color: #053d1e !important; }
+  .opt.wrong { background: #ffd1d6 !important; border-color: #a81c30 !important; color: #690b19 !important; }
+
+  #feedback {
+    padding: clamp(8px, 1.1vh, 12px) 14px;
+    border-radius: 12px;
+    background: rgba(255, 248, 214, 0.96);
+    color: #1d182b;
+    font-size: clamp(13px, 1.2vw, 17px);
+    font-weight: 700;
+    border: 2px solid var(--gold);
+  }
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 2px;
+  }
+
+  #done {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+  }
+  #done h2 {
+    font-size: clamp(28px, 3.6vw, 48px);
+    color: var(--gold-bright);
+    margin: 0;
+  }
+  #summary {
+    font-size: clamp(18px, 2vw, 26px);
+    color: #fff;
+    margin: 0;
+  }
+
+  .hide { display: none !important; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 3, 12, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    width: min(820px, 96vw);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #1b1026;
+    color: #fff;
+    border: 3px solid var(--gold);
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+  }
+  .modal h2 { margin: 0 0 6px; color: var(--gold-bright); font-size: 24px; }
+  .modal p.sub { margin: 0 0 14px; color: var(--text-soft); font-size: 14px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1.5px solid rgba(255,216,77,0.45);
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .tab-btn.active { background: var(--gold); color: #241200; border-color: var(--gold); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 13px; font-weight: 700; color: var(--gold-bright); }
+  .field input, .field textarea, .field select {
+    background: #fff9f0;
+    color: #1c1424;
+    border: 2px solid #c9a236;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font: inherit;
+    font-size: 14px;
+  }
+  .field textarea { min-height: 150px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .set-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .set-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,216,77,0.35);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .set-item strong { color: var(--gold-bright); }
+  .modal-msg { margin-top: 10px; font-size: 14px; font-weight: 700; color: #9effc4; }
+
+  @media (max-width: 900px) {
+    html, body { overflow: auto; }
+    .app { height: auto; min-height: 100vh; }
+    header { grid-template-columns: 1fr; }
+    select.set-select { max-width: none; font-size: 17px; }
+    #quiz { grid-template-columns: 1fr; }
+    .panel { overflow: visible; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true">
+  <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e3c72"/>
+        <stop offset="45%" stop-color="#2a5298"/>
+        <stop offset="78%" stop-color="#4facfe"/>
+        <stop offset="100%" stop-color="#a8edea"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff9c4" stop-opacity="1"/>
+        <stop offset="50%" stop-color="#ffd54f" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#ff9800" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+    <circle cx="1620" cy="180" r="190" fill="url(#sunGlow)"/>
+    <circle cx="1620" cy="180" r="85" fill="#fff59d"/>
+    <g fill="none" stroke-width="18" opacity="0.28">
+      <path d="M220,820 A740,740 0 0,1 1700,820" stroke="#ff5252"/>
+      <path d="M240,820 A720,720 0 0,1 1680,820" stroke="#ffb74d"/>
+      <path d="M260,820 A700,700 0 0,1 1660,820" stroke="#fff176"/>
+      <path d="M280,820 A680,680 0 0,1 1640,820" stroke="#69f0ae"/>
+      <path d="M300,820 A660,660 0 0,1 1620,820" stroke="#40c4ff"/>
+    </g>
+    <g fill="#ffffff" opacity="0.55">
+      <circle cx="240" cy="180" r="55"/><circle cx="300" cy="165" r="70"/><circle cx="370" cy="185" r="50"/>
+      <circle cx="880" cy="130" r="45"/><circle cx="935" cy="118" r="58"/><circle cx="995" cy="135" r="42"/>
+      <circle cx="1320" cy="240" r="40"/><circle cx="1370" cy="228" r="52"/><circle cx="1420" cy="244" r="38"/>
+    </g>
+    <path d="M0,780 Q320,660 680,750 T1420,720 T1920,770 L1920,1080 L0,1080 Z" fill="#2e7d32" opacity="0.85"/>
+    <path d="M0,840 Q420,740 880,830 T1920,810 L1920,1080 L0,1080 Z" fill="#1b5e20"/>
+    <g fill="#ffe082" opacity="0.7">
+      <circle cx="180" cy="90" r="5"/><circle cx="540" cy="70" r="6"/>
+      <circle cx="1180" cy="95" r="5"/><circle cx="1460" cy="110" r="4"/>
+      <circle cx="680" cy="210" r="4"/><circle cx="1790" cy="310" r="5"/>
+    </g>
+  </svg>
+</div>
+<div class="bg-vignette" aria-hidden="true"></div>
+
+<div class="app">
+  <header>
+    <div class="header-left">
+      <button type="button" class="btn-plus" id="openManager" title="नए सेट / सवाल जोड़ें" aria-label="नए सेट / सवाल जोड़ें">+</button>
+    </div>
+    <div class="header-center">
+      <select id="setSelect" class="set-select" title="क्वेश्चन सेट चुनें" aria-label="क्वेश्चन सेट चुनें"></select>
+    </div>
+    <div class="header-right">
+      <button type="button" class="btn-glass" id="fsBtn" title="फुल स्क्रीन (TV Mode)">⛶ Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="panel">
+    <div class="top-stats">
+      <span id="number"></span>
+      <span id="setBadge"></span>
+      <span id="score"></span>
+    </div>
+    <div class="progress" aria-label="प्रगति"><div class="fill" id="bar"></div></div>
+
+    <section id="quiz">
+      <div class="question-side">
+        <div class="zh" id="zh"></div>
+        <div class="pron">
+          <span class="label">📘 Chapter & Topic</span>
+          <span class="pinyin" id="promptPinyin"></span>
+          <span class="hindi" id="promptHindi"></span>
+        </div>
+        <div class="audio-bar">
+          <button class="btn-gold" type="button" id="listen">🔊 साफ़ आवाज़ में सुनें</button>
+          <button class="btn-glass" type="button" id="listenSlow">🐢 धीरे सुनें</button>
+          <select id="voiceRate" class="speed-select" title="आवाज़ की गति">
+            <option value="0.7">स्पीड: 0.7x</option>
+            <option value="0.85" selected>स्पीड: 0.85x (Clear)</option>
+            <option value="1">स्पीड: 1.0x</option>
+          </select>
+        </div>
+        <span id="notice" aria-live="polite"></span>
+      </div>
+
+      <div class="options-side">
+        <h3>सही उत्तर चुनें (Choose the correct answer):</h3>
+        <div id="options"></div>
+        <div id="feedback" class="hide" aria-live="polite"></div>
+        <div class="action-row">
+          <button class="btn-glass" type="button" id="prev">← पिछला</button>
+          <button class="btn-gold hide" type="button" id="next">अगला सवाल →</button>
+          <button class="btn-white" type="button" id="reset">नए सिरे से शुरू करें</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="done" class="hide">
+      <h2>🎉 क्विज़ पूरा हुआ!</h2>
+      <p id="summary" aria-live="polite"></p>
+      <div class="action-row">
+        <button class="btn-glass" type="button" id="donePrev">← पिछला सवाल देखें</button>
+        <button class="btn-gold" type="button" id="retryWrong">गलत सवाल दोहराएँ</button>
+        <button class="btn-white" type="button" id="restart">सभी फिर खेलें</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="managerModal" class="modal-backdrop hide" role="dialog" aria-modal="true" aria-labelledby="mgrTitle">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 id="mgrTitle">➕ नए सवाल / नया सेट जोड़ें</h2>
+      <button type="button" class="btn-glass" id="closeManager">✕ बंद करें</button>
+    </div>
+    <p class="sub">यहाँ आप एक-एक सवाल या पूरा नया सेट एक साथ जोड़ सकते हैं। सभी सेट आपके ब्राउज़र में सेव रहते हैं।</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="single">1 सवाल जोड़ें</button>
+      <button type="button" class="tab-btn" data-tab="bulk">पूरा सेट जोड़ें</button>
+      <button type="button" class="tab-btn" data-tab="sets">सभी सेट मैनेज करें</button>
+    </div>
+
+    <div id="tab-single">
+      <div class="form-grid">
+        <div class="field">
+          <label>किस सेट में जोड़ना है?</label>
+          <select id="singleTargetSet"></select>
+        </div>
+        <div class="field">
+          <label>सवाल (Question)*</label>
+          <input id="sZh" type="text" placeholder="उदा: 'अ' के बाद क्या आता है?">
+        </div>
+        <div class="field">
+          <label>पाठ का नाम (Chapter)</label>
+          <input id="sPy" type="text" placeholder="उदा: पाठ 1: अक्षर">
+        </div>
+        <div class="field">
+          <label>पुस्तक / विषय</label>
+          <input id="sHi" type="text" placeholder="उदा: स्वर धारा">
+        </div>
+        <div class="field full">
+          <label>सही उत्तर (Correct Answer)*</label>
+          <input id="sMeaning" type="text" placeholder="उदा: आ">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 1</label>
+          <input id="sW1" type="text" placeholder="उदा: इ">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 2</label>
+          <input id="sW2" type="text" placeholder="उदा: ई">
+        </div>
+        <div class="field">
+          <label>गलत विकल्प 3</label>
+          <input id="sW3" type="text" placeholder="उदा: उ">
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button type="button" class="btn-gold" id="addSingleBtn">✅ यह सवाल जोड़ें</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-bulk" class="hide">
+      <div class="form-grid">
+        <div class="field">
+          <label>नए सेट का नाम लिखें (या नीचे से चुनें)</label>
+          <input id="bulkSetName" type="text" placeholder="उदा: Practice Set 2">
+        </div>
+        <div class="field">
+          <label>या मौजूदा सेट में जोड़ें</label>
+          <select id="bulkTargetSet"></select>
+        </div>
+        <div class="field full">
+          <label>फ़ॉर्मेट: हर लाइन में 1 सवाल (| से अलग करके) या JSON पेस्ट करें</label>
+          <textarea id="bulkText" placeholder="र + थ क्या होता है? | पाठ 1 | स्वर धारा | रथ | फल | नल | जग"></textarea>
+        </div>
+        <div class="field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button type="button" class="btn-gold" id="importBulkBtn">📥 नया सेट / सवाल इम्पोर्ट करें</button>
+          <label class="btn-glass" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+            📂 .json / .txt फ़ाइल चुनें
+            <input type="file" id="importFile" accept=".json,.txt,.csv" style="display:none">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-sets" class="hide">
+      <div id="setListContainer" class="set-list"></div>
+    </div>
+
+    <div id="modalMsg" class="modal-msg"></div>
+  </div>
+</div>
+
+<audio id="player" preload="none"></audio>
+
+<script>
+const DEFAULT_SET_ID = 'default_ukg_swardhara';
+const STORAGE_KEY = 'ukg_swardhara_quiz_custom_sets_v1';
+
+const DATA = [
+  {
+    "zh": "'अ' के बाद कौन सा स्वर आता है?",
+    "py": "वर्णमाला (स्वर)",
+    "hi": "स्वर धारा • पेज 3",
+    "meaning": "आ",
+    "options": [
+      "आ",
+      "इ",
+      "ई",
+      "उ"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "'इ' के बाद कौन सा स्वर आता है?",
+    "py": "वर्णमाला (स्वर)",
+    "hi": "स्वर धारा • पेज 3",
+    "meaning": "ई",
+    "options": [
+      "उ",
+      "ई",
+      "ए",
+      "आ"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "'उ' के बाद कौन सा स्वर आता है?",
+    "py": "वर्णमाला (स्वर)",
+    "hi": "स्वर धारा • पेज 3",
+    "meaning": "ऊ",
+    "options": [
+      "ऋ",
+      "ए",
+      "ऊ",
+      "ऐ"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "'ए' के बाद कौन सा स्वर आता है?",
+    "py": "वर्णमाला (स्वर)",
+    "hi": "स्वर धारा • पेज 3",
+    "meaning": "ऐ",
+    "options": [
+      "ओ",
+      "औ",
+      "ऐ",
+      "अं"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "'क' के बाद कौन सा व्यंजन आता है?",
+    "py": "वर्णमाला (व्यंजन)",
+    "hi": "स्वर धारा • पेज 3",
+    "meaning": "ख",
+    "options": [
+      "ख",
+      "ग",
+      "घ",
+      "च"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "'ट' के बाद कौन सा व्यंजन आता है?",
+    "py": "वर्णमाला (व्यंजन)",
+    "hi": "स्वर धारा • पेज 3",
+    "meaning": "ठ",
+    "options": [
+      "ड",
+      "ढ",
+      "ठ",
+      "ण"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "'प' के बाद कौन सा व्यंजन आता है?",
+    "py": "वर्णमाला (व्यंजन)",
+    "hi": "स्वर धारा • पेज 3",
+    "meaning": "फ",
+    "options": [
+      "ब",
+      "भ",
+      "म",
+      "फ"
+    ],
+    "answer": 3
+  },
+  {
+    "zh": "'क्ष, त्र, ज्ञ, श्र' क्या कहलाते हैं?",
+    "py": "वर्णमाला (व्यंजन)",
+    "hi": "स्वर धारा • पेज 3",
+    "meaning": "संयुक्ताक्षर",
+    "options": [
+      "स्वर",
+      "संयुक्ताक्षर",
+      "मात्रा",
+      "विसर्ग"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "र + थ मिलाकर कौन सा शब्द बनेगा?",
+    "py": "पाठ 1: दो अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 4",
+    "meaning": "रथ",
+    "options": [
+      "रथ",
+      "फल",
+      "नल",
+      "जग"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "फ + ल मिलाकर कौन सा शब्द बनेगा?",
+    "py": "पाठ 1: दो अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 4",
+    "meaning": "फल",
+    "options": [
+      "नल",
+      "फल",
+      "घर",
+      "वन"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "न + ल मिलाकर कौन सा शब्द बनेगा?",
+    "py": "पाठ 1: दो अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 4",
+    "meaning": "नल",
+    "options": [
+      "टब",
+      "रथ",
+      "नल",
+      "कप"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "पूरा करो: बस पर ____।",
+    "py": "पाठ 1: दो अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 4",
+    "meaning": "चढ़",
+    "options": [
+      "रख",
+      "चख",
+      "चढ़",
+      "ढक"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "पूरा करो: फल ____।",
+    "py": "पाठ 1: दो अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 4",
+    "meaning": "ढक",
+    "options": [
+      "पढ़",
+      "ढक",
+      "चल",
+      "भर"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "पूरा करो: यह खत ____।",
+    "py": "पाठ 1: दो अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 4",
+    "meaning": "पढ़",
+    "options": [
+      "पढ़",
+      "रख",
+      "चख",
+      "बच"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "पूरा करो: टब ____ कर रख।",
+    "py": "पाठ 1: दो अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 4",
+    "meaning": "भर",
+    "options": [
+      "कर",
+      "चल",
+      "भर",
+      "मर"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "क + म + ल मिलाकर क्या बनेगा?",
+    "py": "पाठ 2: तीन अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 5",
+    "meaning": "कमल",
+    "options": [
+      "मटर",
+      "मगर",
+      "कमल",
+      "कलम"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "म + ट + र मिलाकर क्या बनेगा?",
+    "py": "पाठ 2: तीन अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 5",
+    "meaning": "मटर",
+    "options": [
+      "मटर",
+      "नहर",
+      "लहर",
+      "गगन"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "पूरा करो: मदन ____ कर।",
+    "py": "पाठ 2: तीन अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 5",
+    "meaning": "भजन",
+    "options": [
+      "कलश",
+      "भजन",
+      "नकल",
+      "सड़क"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "पूरा करो: शरद ____ पकड़।",
+    "py": "पाठ 2: तीन अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 5",
+    "meaning": "बतख",
+    "options": [
+      "डगर",
+      "बटन",
+      "बतख",
+      "महक"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "पूरा करो: इधर ____ रख।",
+    "py": "पाठ 2: तीन अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 5",
+    "meaning": "कलश",
+    "options": [
+      "कलश",
+      "मचल",
+      "भड़क",
+      "नहर"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "इनमें तीन अक्षरों वाला शब्द कौन सा है?",
+    "py": "पाठ 2: तीन अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 5",
+    "meaning": "मगर",
+    "options": [
+      "रथ",
+      "मगर",
+      "टमटम",
+      "नल"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "ट + म + ट + म मिलाकर क्या बनेगा?",
+    "py": "पाठ 3: चार अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 6",
+    "meaning": "टमटम",
+    "options": [
+      "दमकल",
+      "अजगर",
+      "टमटम",
+      "थरमस"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "अ + ज + ग + र मिलाकर क्या बनेगा?",
+    "py": "पाठ 3: चार अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 6",
+    "meaning": "अजगर",
+    "options": [
+      "अजगर",
+      "अदरक",
+      "अचकन",
+      "उपवन"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "पूरा करो: पनघट पर कलश ____।",
+    "py": "पाठ 3: चार अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 7",
+    "meaning": "भर",
+    "options": [
+      "चल",
+      "भर",
+      "रख",
+      "कर"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "पूरा करो: भगवन भजन ____।",
+    "py": "पाठ 3: चार अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 7",
+    "meaning": "कर",
+    "options": [
+      "रख",
+      "भर",
+      "कर",
+      "मत"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "पूरा करो: ____ पहन।",
+    "py": "पाठ 3: चार अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 7",
+    "meaning": "अचकन",
+    "options": [
+      "बचपन",
+      "अचकन",
+      "पचपन",
+      "अनशन"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "पूरा करो: टब भर कर ____।",
+    "py": "पाठ 3: चार अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 7",
+    "meaning": "रख",
+    "options": [
+      "चल",
+      "रख",
+      "मत",
+      "खत"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "आग बुझाने वाली गाड़ी क्या कहलाती है?",
+    "py": "पाठ 3: चार अक्षरों वाले शब्द",
+    "hi": "स्वर धारा • पेज 6",
+    "meaning": "दमकल",
+    "options": [
+      "टमटम",
+      "सरकस",
+      "दमकल",
+      "कटहल"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "किस स्वर की कोई मात्रा नहीं होती?",
+    "py": "पाठ 4: मात्राओं का प्रयोग",
+    "hi": "स्वर धारा • पेज 8",
+    "meaning": "अ",
+    "options": [
+      "आ",
+      "इ",
+      "अ",
+      "उ"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "'आ' की मात्रा (ा) व्यंजन के किस ओर लगती है?",
+    "py": "पाठ 4: मात्राओं का प्रयोग",
+    "hi": "स्वर धारा • पेज 8",
+    "meaning": "व्यंजन के दाएँ",
+    "options": [
+      "व्यंजन के बाएँ",
+      "व्यंजन के दाएँ",
+      "व्यंजन के ऊपर",
+      "व्यंजन के नीचे"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "'इ' की मात्रा (ि) व्यंजन के किस ओर लगती है?",
+    "py": "पाठ 4: मात्राओं का प्रयोग",
+    "hi": "स्वर धारा • पेज 8",
+    "meaning": "व्यंजन के बाएँ",
+    "options": [
+      "व्यंजन के बाएँ",
+      "व्यंजन के दाएँ",
+      "व्यंजन के ऊपर",
+      "व्यंजन के नीचे"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "'उ, ऊ, ऋ' की मात्राएँ व्यंजन के कहाँ लगती हैं?",
+    "py": "पाठ 4: मात्राओं का प्रयोग",
+    "hi": "स्वर धारा • पेज 8",
+    "meaning": "व्यंजन के नीचे",
+    "options": [
+      "व्यंजन के ऊपर",
+      "व्यंजन के नीचे",
+      "व्यंजन के दाएँ",
+      "व्यंजन के बाएँ"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "'ए, ऐ' की मात्राएँ व्यंजन के कहाँ लगती हैं?",
+    "py": "पाठ 4: मात्राओं का प्रयोग",
+    "hi": "स्वर धारा • पेज 8",
+    "meaning": "व्यंजन के ऊपर",
+    "options": [
+      "व्यंजन के नीचे",
+      "व्यंजन के बाएँ",
+      "व्यंजन के ऊपर",
+      "व्यंजन के दाएँ"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "इनमें 'आ' की मात्रा वाला शब्द कौन सा है?",
+    "py": "पाठ 5: आ की मात्रा",
+    "hi": "स्वर धारा • पेज 9",
+    "meaning": "अनार",
+    "options": [
+      "कमल",
+      "अनार",
+      "फल",
+      "रथ"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "पूरा करो: राम ____ लाया।",
+    "py": "पाठ 5: आ की मात्रा",
+    "hi": "स्वर धारा • पेज 10",
+    "meaning": "गमला",
+    "options": [
+      "गमला",
+      "कमला",
+      "ताला",
+      "नाला"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "पूरा करो: ____ मत फाड़।",
+    "py": "पाठ 5: आ की मात्रा",
+    "hi": "स्वर धारा • पेज 10",
+    "meaning": "कागज़",
+    "options": [
+      "अनार",
+      "कागज़",
+      "गमला",
+      "बाजा"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "पूरा करो: राजा ____ बजा।",
+    "py": "पाठ 5: आ की मात्रा",
+    "hi": "स्वर धारा • पेज 10",
+    "meaning": "बाजा",
+    "options": [
+      "बजा",
+      "बाजा",
+      "माला",
+      "ताला"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "सुलेख वाक्य पूरा करो: चाचा का ____ कर।",
+    "py": "पाठ 5: आ की मात्रा",
+    "hi": "स्वर धारा • पेज 10",
+    "meaning": "आदर",
+    "options": [
+      "काम",
+      "आदर",
+      "नाम",
+      "पान"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें से कौन सा फल 'आ' की मात्रा वाला है?",
+    "py": "पाठ 5: आ की मात्रा",
+    "hi": "स्वर धारा • पेज 9",
+    "meaning": "आम",
+    "options": [
+      "आम",
+      "बेर",
+      "सेब",
+      "ईख"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "इनमें 'इ' की मात्रा (ि) वाला शब्द कौन सा है?",
+    "py": "पाठ 6: इ की मात्रा",
+    "hi": "स्वर धारा • पेज 11",
+    "meaning": "किताब",
+    "options": [
+      "हाथी",
+      "किताब",
+      "गुलाब",
+      "अनार"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "साइकिल पर मित्र आया। मित्र का नाम क्या था?",
+    "py": "पाठ 6: इ की मात्रा",
+    "hi": "स्वर धारा • पेज 12",
+    "meaning": "अनिल",
+    "options": [
+      "विमल",
+      "अनिल",
+      "दिवाकर",
+      "किशन"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "अनिल किसका पत्र लाया था?",
+    "py": "पाठ 6: इ की मात्रा",
+    "hi": "स्वर धारा • पेज 12",
+    "meaning": "दिवाकर",
+    "options": [
+      "रवि",
+      "शनि",
+      "दिवाकर",
+      "विकास"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "सही वर्तनी वाला शब्द चुनें:",
+    "py": "पाठ 6: इ की मात्रा",
+    "hi": "स्वर धारा • पेज 13",
+    "meaning": "किशमिश",
+    "options": [
+      "किशमिश",
+      "किशमशि",
+      "कशिमिश",
+      "कीशमिश"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "सही वर्तनी वाला शब्द चुनें:",
+    "py": "पाठ 6: इ की मात्रा",
+    "hi": "स्वर धारा • पेज 13",
+    "meaning": "किताब",
+    "options": [
+      "कतिब",
+      "कताबि",
+      "किताब",
+      "कीताब"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "सही वर्तनी वाला शब्द चुनें:",
+    "py": "पाठ 6: इ की मात्रा",
+    "hi": "स्वर धारा • पेज 13",
+    "meaning": "कविता",
+    "options": [
+      "किवता",
+      "कविता",
+      "कावति",
+      "कवीता"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "सुलेख पूरा करो: विशाल ____ बजा।",
+    "py": "पाठ 6: इ की मात्रा",
+    "hi": "स्वर धारा • पेज 13",
+    "meaning": "सितार",
+    "options": [
+      "गिलास",
+      "सितार",
+      "किताब",
+      "निब"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें 'ई' की मात्रा (ी) वाला शब्द कौन सा है?",
+    "py": "पाठ 7: ई की मात्रा",
+    "hi": "स्वर धारा • पेज 14",
+    "meaning": "मछली",
+    "options": [
+      "हिरन",
+      "मछली",
+      "बुलबुल",
+      "तकिया"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "दीपावली पर छबीली की कौन आई?",
+    "py": "पाठ 7: ई की मात्रा",
+    "hi": "स्वर धारा • पेज 15",
+    "meaning": "मामी",
+    "options": [
+      "मामी",
+      "चाची",
+      "दादी",
+      "बुआ"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "आतिशबाजी कौन चला रहा था?",
+    "py": "पाठ 7: ई की मात्रा",
+    "hi": "स्वर धारा • पेज 15",
+    "meaning": "नीरज",
+    "options": [
+      "धीरज",
+      "नीरज",
+      "दीपक",
+      "भीम"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "पूरा करो: नानी मीठी-मीठी ____ लाई।",
+    "py": "पाठ 7: ई की मात्रा",
+    "hi": "स्वर धारा • पेज 16",
+    "meaning": "लीची",
+    "options": [
+      "लीची",
+      "लड़ी",
+      "नीली",
+      "खीर"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "पूरा करो: दादी ____ साड़ी पहनकर आई।",
+    "py": "पाठ 7: ई की मात्रा",
+    "hi": "स्वर धारा • पेज 16",
+    "meaning": "नीली",
+    "options": [
+      "लकड़ी",
+      "नीली",
+      "फीकी",
+      "गीली"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "पूरा करो: ____ पानी पी।",
+    "py": "पाठ 7: ई की मात्रा",
+    "hi": "स्वर धारा • पेज 16",
+    "meaning": "शीतल",
+    "options": [
+      "पीतल",
+      "शीतल",
+      "नीरज",
+      "दीपक"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "सही वर्तनी वाला शब्द चुनें:",
+    "py": "पाठ 7: ई की मात्रा",
+    "hi": "स्वर धारा • पेज 16",
+    "meaning": "दीपावली",
+    "options": [
+      "दीपवाली",
+      "दापीवली",
+      "दीपावली",
+      "दिपावली"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "सही वर्तनी वाला शब्द चुनें:",
+    "py": "पाठ 7: ई की मात्रा",
+    "hi": "स्वर धारा • पेज 16",
+    "meaning": "बिजली",
+    "options": [
+      "बीजली",
+      "बिजली",
+      "बीजलि",
+      "बिजलि"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें 'उ' की मात्रा (ु) वाला शब्द कौन सा है?",
+    "py": "पाठ 8: उ की मात्रा",
+    "hi": "स्वर धारा • पेज 17",
+    "meaning": "गुलाब",
+    "options": [
+      "कबूतर",
+      "गुलाब",
+      "झूला",
+      "सूरज"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "राहुल और कुसुम ने किसकी कलम लगाई?",
+    "py": "पाठ 8: उ की मात्रा",
+    "hi": "स्वर धारा • पेज 18",
+    "meaning": "गुलाब",
+    "options": [
+      "चमेली",
+      "गुलाब",
+      "गेंदा",
+      "कमल"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "कुसुम की नानी सुनार की दुकान से क्या लाई?",
+    "py": "पाठ 8: उ की मात्रा",
+    "hi": "स्वर धारा • पेज 18",
+    "meaning": "झुमकी",
+    "options": [
+      "चूड़ी",
+      "झुमकी",
+      "पायल",
+      "अँगूठी"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "गाना कौन सुना रही थी?",
+    "py": "पाठ 8: उ की मात्रा",
+    "hi": "स्वर धारा • पेज 18",
+    "meaning": "बुलबुल",
+    "options": [
+      "मैना",
+      "कोयल",
+      "बुलबुल",
+      "चिड़िया"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "सही वर्तनी वाला शब्द चुनें:",
+    "py": "पाठ 8: उ की मात्रा",
+    "hi": "स्वर धारा • पेज 19",
+    "meaning": "मुकुट",
+    "options": [
+      "मकुटु",
+      "मुकुट",
+      "मुकटु",
+      "मूकूट"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "सही वर्तनी वाला शब्द चुनें:",
+    "py": "पाठ 8: उ की मात्रा",
+    "hi": "स्वर धारा • पेज 19",
+    "meaning": "दातुन",
+    "options": [
+      "दातुन",
+      "दातनु",
+      "दातुनु",
+      "दतून"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "सही वर्तनी वाला शब्द चुनें:",
+    "py": "पाठ 8: उ की मात्रा",
+    "hi": "स्वर धारा • पेज 19",
+    "meaning": "गुलाब",
+    "options": [
+      "गुलाबु",
+      "गलाब",
+      "गुलाब",
+      "गूलाब"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "इनमें 'ऊ' की मात्रा (ू) वाला शब्द कौन सा है?",
+    "py": "पाठ 9: ऊ की मात्रा",
+    "hi": "स्वर धारा • पेज 20",
+    "meaning": "कबूतर",
+    "options": [
+      "कछुआ",
+      "बुलबुल",
+      "कबूतर",
+      "मुकुट"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "सूरज ने बाबूजी का क्या साफ़ किया?",
+    "py": "पाठ 9: ऊ की मात्रा",
+    "hi": "स्वर धारा • पेज 21",
+    "meaning": "कमरा और फूलदान",
+    "options": [
+      "कपड़ा",
+      "कमरा और फूलदान",
+      "जूता",
+      "चश्मा"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "रामू तू क्या उड़ा?",
+    "py": "पाठ 9: ऊ की मात्रा",
+    "hi": "स्वर धारा • पेज 21",
+    "meaning": "कबूतर",
+    "options": [
+      "पतंग",
+      "कबूतर",
+      "चूहा",
+      "कबूतर"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "म + ज + बू + त मिलाकर क्या बनेगा?",
+    "py": "पाठ 9: ऊ की मात्रा",
+    "hi": "स्वर धारा • पेज 22",
+    "meaning": "मजबूत",
+    "options": [
+      "मजदूर",
+      "मजबूत",
+      "तरबूज",
+      "फूलदान"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "क + बू + त + र मिलाकर क्या बनेगा?",
+    "py": "पाठ 9: ऊ की मात्रा",
+    "hi": "स्वर धारा • पेज 22",
+    "meaning": "कबूतर",
+    "options": [
+      "कबूतर",
+      "खरबूज",
+      "पतलून",
+      "शहतूत"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "प + त + लू + न मिलाकर क्या बनेगा?",
+    "py": "पाठ 9: ऊ की मात्रा",
+    "hi": "स्वर धारा • पेज 22",
+    "meaning": "पतलून",
+    "options": [
+      "कानून",
+      "पतलून",
+      "फूलदान",
+      "खजूर"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें 'ऋ' की मात्रा (ृ) वाला शब्द कौन सा है?",
+    "py": "पाठ 10: ऋ की मात्रा",
+    "hi": "स्वर धारा • पेज 23",
+    "meaning": "वृक्ष",
+    "options": [
+      "पेड़",
+      "वृक्ष",
+      "फूल",
+      "पत्ता"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "नृप किसका पीछा कर रहा था?",
+    "py": "पाठ 10: ऋ की मात्रा",
+    "hi": "स्वर धारा • पेज 24",
+    "meaning": "मृग",
+    "options": [
+      "शेर",
+      "मृग",
+      "वृषभ",
+      "हाथी"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "कृषक और नृप मृग के साथ कहाँ गए?",
+    "py": "पाठ 10: ऋ की मात्रा",
+    "hi": "स्वर धारा • पेज 24",
+    "meaning": "ऋषि आश्रम",
+    "options": [
+      "महल",
+      "ऋषि आश्रम",
+      "बाज़ार",
+      "वन"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "ऋषि ने किस पर दया करने की शिक्षा दी?",
+    "py": "पाठ 10: ऋ की मात्रा",
+    "hi": "स्वर धारा • पेज 24",
+    "meaning": "पशु पर",
+    "options": [
+      "धन पर",
+      "पशु पर",
+      "राजा पर",
+      "घर पर"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "'गृह' का सही अर्थ क्या है?",
+    "py": "पाठ 10: ऋ की मात्रा",
+    "hi": "स्वर धारा • पेज 23",
+    "meaning": "घर",
+    "options": [
+      "घर",
+      "पेड़",
+      "बैल",
+      "किसान"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "'कृ' से कौन सा शब्द बनता है?",
+    "py": "पाठ 10: ऋ की मात्रा",
+    "hi": "स्वर धारा • पेज 25",
+    "meaning": "कृषक",
+    "options": [
+      "वृक्ष",
+      "मृग",
+      "कृषक",
+      "गृह"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "इनमें 'ए' की मात्रा (े) वाला शब्द कौन सा है?",
+    "py": "पाठ 11: ए की मात्रा",
+    "hi": "स्वर धारा • पेज 26",
+    "meaning": "सेब",
+    "options": [
+      "मैना",
+      "सेब",
+      "बैल",
+      "पैसा"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "नेहा, नरेश, सुरेश और महेश कहाँ घूमने गए?",
+    "py": "पाठ 11: ए की मात्रा",
+    "hi": "स्वर धारा • पेज 27",
+    "meaning": "मेला",
+    "options": [
+      "बाज़ार",
+      "मेला",
+      "स्कूल",
+      "गाँव"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "मेले में सबने मिलकर क्या खाई?",
+    "py": "पाठ 11: ए की मात्रा",
+    "hi": "स्वर धारा • पेज 27",
+    "meaning": "जलेबी",
+    "options": [
+      "खीर",
+      "जलेबी",
+      "मिठाई",
+      "पूरी"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "सरकस में भालू क्या लगाकर नाचा?",
+    "py": "पाठ 11: ए की मात्रा",
+    "hi": "स्वर धारा • पेज 27",
+    "meaning": "ऐनक",
+    "options": [
+      "टोपी",
+      "ऐनक",
+      "चश्मा",
+      "जूता"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "'बे' जोड़कर 'कार' से कौन सा शब्द बनेगा?",
+    "py": "पाठ 11: ए की मात्रा",
+    "hi": "स्वर धारा • पेज 28",
+    "meaning": "बेकार",
+    "options": [
+      "बेलन",
+      "बेकार",
+      "बेसन",
+      "बेटा"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "रंगीन वर्ण पर 'ए' की मात्रा लगाकर सही शब्द चुनें: सहली",
+    "py": "पाठ 11: ए की मात्रा",
+    "hi": "स्वर धारा • पेज 28",
+    "meaning": "सहेली",
+    "options": [
+      "सहली",
+      "सहेली",
+      "सहैली",
+      "सोहेली"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें 'ऐ' की मात्रा (ै) वाला शब्द कौन सा है?",
+    "py": "पाठ 12: ऐ की मात्रा",
+    "hi": "स्वर धारा • पेज 29",
+    "meaning": "सैनिक",
+    "options": [
+      "शेर",
+      "सैनिक",
+      "मेला",
+      "करेला"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "वैभव के पास क्या था?",
+    "py": "पाठ 12: ऐ की मात्रा",
+    "hi": "स्वर धारा • पेज 30",
+    "meaning": "बैलगाड़ी",
+    "options": [
+      "साइकिल",
+      "बैलगाड़ी",
+      "कार",
+      "ताँगा"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "बैल ने खपरैल पर किसे देखा?",
+    "py": "पाठ 12: ऐ की मात्रा",
+    "hi": "स्वर धारा • पेज 30",
+    "meaning": "डकैत",
+    "options": [
+      "चोर",
+      "डकैत",
+      "सैनिक",
+      "भालू"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "खपरैल के पास कौन दूध देती थी?",
+    "py": "पाठ 12: ऐ की मात्रा",
+    "hi": "स्वर धारा • पेज 30",
+    "meaning": "गैया",
+    "options": [
+      "बकरी",
+      "गैया",
+      "भैंस",
+      "मैना"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें से 'ऐ' की मात्रा वाला शब्द छाँटें:",
+    "py": "पाठ 12: ऐ की मात्रा",
+    "hi": "स्वर धारा • पेज 31",
+    "meaning": "नैनीताल",
+    "options": [
+      "दीपक",
+      "दुकान",
+      "नैनीताल",
+      "साकार"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "'शतानी' पर 'ऐ' की मात्रा लगाने से क्या बनेगा?",
+    "py": "पाठ 12: ऐ की मात्रा",
+    "hi": "स्वर धारा • पेज 31",
+    "meaning": "शैतानी",
+    "options": [
+      "शेतानी",
+      "शैतानी",
+      "शौतानी",
+      "शतानी"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें 'ओ' की मात्रा (ो) वाला शब्द कौन सा है?",
+    "py": "पाठ 13: ओ की मात्रा",
+    "hi": "स्वर धारा • पेज 32",
+    "meaning": "जोकर",
+    "options": [
+      "नौका",
+      "जोकर",
+      "कौआ",
+      "पौधा"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "धोबी का क्या नाम था?",
+    "py": "पाठ 13: ओ की मात्रा",
+    "hi": "स्वर धारा • पेज 33",
+    "meaning": "सोहन",
+    "options": [
+      "मोहन",
+      "गोपाल",
+      "सोहन",
+      "मनोज"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "चोर किसके कपड़े ले गया?",
+    "py": "पाठ 13: ओ की मात्रा",
+    "hi": "स्वर धारा • पेज 33",
+    "meaning": "धोबी के",
+    "options": [
+      "गोपाल के",
+      "धोबी के",
+      "मोहन के",
+      "मोची के"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "गोपाल के भाई का क्या नाम था?",
+    "py": "पाठ 13: ओ की मात्रा",
+    "hi": "स्वर धारा • पेज 33",
+    "meaning": "मोहन",
+    "options": [
+      "सोहन",
+      "मोहन",
+      "राजन",
+      "मनोज"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "'भजन' में 'ओ' की मात्रा लगाने से खाने की कौन सी चीज़ बनेगी?",
+    "py": "पाठ 13: ओ की मात्रा",
+    "hi": "स्वर धारा • पेज 34",
+    "meaning": "भोजन",
+    "options": [
+      "भजन",
+      "भोजन",
+      "भौजन",
+      "भेजन"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "पूरा करो: ____ की मात्रा वाला शब्द 'ढोलक' है।",
+    "py": "पाठ 13: ओ की मात्रा",
+    "hi": "स्वर धारा • पेज 32",
+    "meaning": "ओ",
+    "options": [
+      "औ",
+      "ओ",
+      "ए",
+      "ऐ"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें 'औ' की मात्रा (ौ) वाला शब्द कौन सा है?",
+    "py": "पाठ 14: औ की मात्रा",
+    "hi": "स्वर धारा • पेज 35",
+    "meaning": "नौका",
+    "options": [
+      "घोड़ा",
+      "तोता",
+      "नौका",
+      "मोर"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "आज कौन-कौन आए थे?",
+    "py": "पाठ 14: औ की मात्रा",
+    "hi": "स्वर धारा • पेज 36",
+    "meaning": "मौसी और मौसा",
+    "options": [
+      "चाचा और चाची",
+      "मौसी और मौसा",
+      "नाना और नानी",
+      "मामा और मामी"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "नौकर चौराहे से क्या लाया?",
+    "py": "पाठ 14: औ की मात्रा",
+    "hi": "स्वर धारा • पेज 36",
+    "meaning": "समोसा और कचौड़ी",
+    "options": [
+      "जलेबी",
+      "समोसा और कचौड़ी",
+      "पकौड़ी",
+      "मिठाई"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "सौरभ किसका भाई है?",
+    "py": "पाठ 14: औ की मात्रा",
+    "hi": "स्वर धारा • पेज 36",
+    "meaning": "गौरी का",
+    "options": [
+      "मौसी का",
+      "गौरी का",
+      "नेहा का",
+      "माया का"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "'गोरी' में 'ओ' की जगह 'औ' की मात्रा लगाने पर क्या बनेगा?",
+    "py": "पाठ 14: औ की मात्रा",
+    "hi": "स्वर धारा • पेज 37",
+    "meaning": "गौरी",
+    "options": [
+      "गौरी",
+      "गेरी",
+      "गैरी",
+      "गुरी"
+    ],
+    "answer": 0
+  },
+  {
+    "zh": "'मोसी' में 'ओ' की जगह 'औ' की मात्रा लगाने पर क्या बनेगा?",
+    "py": "पाठ 14: औ की मात्रा",
+    "hi": "स्वर धारा • पेज 37",
+    "meaning": "मौसी",
+    "options": [
+      "मसी",
+      "मौसी",
+      "मीसी",
+      "मूसी"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें अनुस्वार 'अं' (ं) वाला शब्द कौन सा है?",
+    "py": "पाठ 15: अनुस्वार 'अं' का प्रयोग",
+    "hi": "स्वर धारा • पेज 38",
+    "meaning": "झंडा",
+    "options": [
+      "चाँद",
+      "झंडा",
+      "साँप",
+      "आँख"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "मंदिर की चोटी पर किस रंग का झंडा लहरा रहा है?",
+    "py": "पाठ 15: अनुस्वार 'अं' का प्रयोग",
+    "hi": "स्वर धारा • पेज 39",
+    "meaning": "केसरिया",
+    "options": [
+      "हरा",
+      "सफेद",
+      "केसरिया",
+      "नीला"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "मंदिर किस नदी के किनारे स्थित है?",
+    "py": "पाठ 15: अनुस्वार 'अं' का प्रयोग",
+    "hi": "स्वर धारा • पेज 39",
+    "meaning": "गंगा",
+    "options": [
+      "यमुना",
+      "गंगा",
+      "सरस्वती",
+      "कावेरी"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "पंडित जी ने सबको क्या दिए?",
+    "py": "पाठ 15: अनुस्वार 'अं' का प्रयोग",
+    "hi": "स्वर धारा • पेज 39",
+    "meaning": "अंगूर",
+    "options": [
+      "सेब",
+      "अंगूर",
+      "केला",
+      "अनार"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "संजय, मंगल और संगीता ने मंदिर में क्या बजाया?",
+    "py": "पाठ 15: अनुस्वार 'अं' का प्रयोग",
+    "hi": "स्वर धारा • पेज 39",
+    "meaning": "घंटा और शंख",
+    "options": [
+      "ढोलक",
+      "घंटा और शंख",
+      "बाँसुरी",
+      "सितार"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें चंद्रबिंदु (ँ) वाला शब्द कौन सा है?",
+    "py": "पाठ 16: चंद्रबिंदु 'अँ' का प्रयोग",
+    "hi": "स्वर धारा • पेज 41",
+    "meaning": "चाँद",
+    "options": [
+      "अंडा",
+      "चाँद",
+      "पतंग",
+      "झंडा"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "माँ कहाँ बैठी है?",
+    "py": "पाठ 16: चंद्रबिंदु 'अँ' का प्रयोग",
+    "hi": "स्वर धारा • पेज 41",
+    "meaning": "आँगन में",
+    "options": [
+      "कमरे में",
+      "आँगन में",
+      "छत पर",
+      "मंदिर में"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "बाँसुरीवाला किसकी बनी बाँसुरी बेचता है?",
+    "py": "पाठ 16: चंद्रबिंदु 'अँ' का प्रयोग",
+    "hi": "स्वर धारा • पेज 41",
+    "meaning": "बाँस की",
+    "options": [
+      "लकड़ी की",
+      "बाँस की",
+      "लोहे की",
+      "सोने की"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "चाँदनी कैसी लड़की है?",
+    "py": "पाठ 16: चंद्रबिंदु 'अँ' का प्रयोग",
+    "hi": "स्वर धारा • पेज 41",
+    "meaning": "हँसमुख",
+    "options": [
+      "दुखी",
+      "हँसमुख",
+      "नटखट",
+      "शांत"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें विसर्ग (:) वाला शब्द कौन सा है?",
+    "py": "पाठ 17: विसर्ग का प्रयोग",
+    "hi": "स्वर धारा • पेज 42",
+    "meaning": "दुःख",
+    "options": [
+      "सुख",
+      "दुःख",
+      "चाँद",
+      "पतंग"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "सुबह कितने बजे उठो?",
+    "py": "पाठ 17: विसर्ग का प्रयोग",
+    "hi": "स्वर धारा • पेज 42",
+    "meaning": "छः बजे",
+    "options": [
+      "पाँच बजे",
+      "छः बजे",
+      "सात बजे",
+      "आठ बजे"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "'शनैः शनैः' का अर्थ क्या है?",
+    "py": "पाठ 17: विसर्ग का प्रयोग",
+    "hi": "स्वर धारा • पेज 42",
+    "meaning": "धीरे-धीरे",
+    "options": [
+      "तेज़-तेज़",
+      "धीरे-धीरे",
+      "बार-बार",
+      "अचानक"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें र्-रेफ (र्) वाला शब्द कौन सा है?",
+    "py": "पाठ 18: र्-रेफ का प्रयोग",
+    "hi": "स्वर धारा • पेज 43",
+    "meaning": "पर्वत",
+    "options": [
+      "ट्रक",
+      "चक्र",
+      "पर्वत",
+      "ट्रेन"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "रामनाथ कैसा किसान है?",
+    "py": "पाठ 18: र्-रेफ का प्रयोग",
+    "hi": "स्वर धारा • पेज 43",
+    "meaning": "कर्मठ",
+    "options": [
+      "आलसी",
+      "कर्मठ",
+      "निर्धन",
+      "चतुर"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "रामनाथ किसकी सेवा करता है?",
+    "py": "पाठ 18: र्-रेफ का प्रयोग",
+    "hi": "स्वर धारा • पेज 43",
+    "meaning": "निर्धन की",
+    "options": [
+      "राजा की",
+      "निर्धन की",
+      "पशु की",
+      "चोर की"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें र-पदेन वाला शब्द कौन सा है?",
+    "py": "पाठ 19: र-पदेन का प्रयोग",
+    "hi": "स्वर धारा • पेज 44",
+    "meaning": "चक्र",
+    "options": [
+      "सूर्य",
+      "बर्फ",
+      "चक्र",
+      "पर्वत"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "गुरु द्रोण का प्रियतम शिष्य कौन था?",
+    "py": "पाठ 19: र-पदेन का प्रयोग",
+    "hi": "स्वर धारा • पेज 44",
+    "meaning": "अर्जुन",
+    "options": [
+      "भीम",
+      "अर्जुन",
+      "नकुल",
+      "सहदेव"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "गुरु द्रोण ने अर्जुन को क्या बनाने की प्रतिज्ञा की थी?",
+    "py": "पाठ 19: र-पदेन का प्रयोग",
+    "hi": "स्वर धारा • पेज 44",
+    "meaning": "सर्वश्रेष्ठ धनुर्धर",
+    "options": [
+      "राजा",
+      "सर्वश्रेष्ठ धनुर्धर",
+      "आचार्य",
+      "सैनिक"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "सम्पत कैसा व्यक्ति है?",
+    "py": "पाठ 21: आधे अक्षर से बने शब्द",
+    "hi": "स्वर धारा • पेज 47",
+    "meaning": "सज्जन",
+    "options": [
+      "क्रूर",
+      "सज्जन",
+      "आलसी",
+      "गरीब"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "सम्पत कहाँ रहता है?",
+    "py": "पाठ 21: आधे अक्षर से बने शब्द",
+    "hi": "स्वर धारा • पेज 47",
+    "meaning": "दिल्ली में",
+    "options": [
+      "आगरा में",
+      "दिल्ली में",
+      "जयपुर में",
+      "कानपुर में"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "सम्पत की नन्हीं बिल्ली क्या पसन्द करती है?",
+    "py": "पाठ 21: आधे अक्षर से बने शब्द",
+    "hi": "स्वर धारा • पेज 47",
+    "meaning": "मक्खन",
+    "options": [
+      "दूध",
+      "मक्खन",
+      "रोटी",
+      "चावल"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें 'क्ष' से बना शब्द कौन सा है?",
+    "py": "पाठ 22: संयुक्ताक्षरों का प्रयोग",
+    "hi": "स्वर धारा • पेज 49",
+    "meaning": "कक्षा",
+    "options": [
+      "त्रिशूल",
+      "कक्षा",
+      "श्रमिक",
+      "ज्ञानी"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें 'त्र' से बना शब्द कौन सा है?",
+    "py": "पाठ 22: संयुक्ताक्षरों का प्रयोग",
+    "hi": "स्वर धारा • पेज 49",
+    "meaning": "त्रिशूल",
+    "options": [
+      "यज्ञ",
+      "त्रिशूल",
+      "क्षमा",
+      "आश्रम"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इनमें 'श्र' से बना शब्द कौन सा है?",
+    "py": "पाठ 22: संयुक्ताक्षरों का प्रयोग",
+    "hi": "स्वर धारा • पेज 49",
+    "meaning": "श्रमिक",
+    "options": [
+      "विज्ञान",
+      "त्रिभुज",
+      "श्रमिक",
+      "क्षमता"
+    ],
+    "answer": 2
+  },
+  {
+    "zh": "कविता 'फूल' में फूल कहाँ मुस्कुराते हैं?",
+    "py": "कविता: फूल",
+    "hi": "स्वर धारा • पेज 53",
+    "meaning": "काँटों में",
+    "options": [
+      "पानी में",
+      "काँटों में",
+      "आसमान में",
+      "रेत में"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "'फूल' पूरब में किसे देखकर स्वागत में खिल जाते हैं?",
+    "py": "कविता: फूल",
+    "hi": "स्वर धारा • पेज 53",
+    "meaning": "सूरज को",
+    "options": [
+      "चाँद को",
+      "सूरज को",
+      "तारों को",
+      "बादल को"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "'कौआ चला मोर बनने' कहानी में कौए का बच्चा क्या बनना चाहता था?",
+    "py": "कहानी: कौआ चला मोर बनने",
+    "hi": "स्वर धारा • पेज 54-55",
+    "meaning": "मोर",
+    "options": [
+      "तोता",
+      "मोर",
+      "हंस",
+      "कबूतर"
+    ],
+    "answer": 1
+  },
+  {
+    "zh": "इस कहानी से हमें क्या शिक्षा मिलती है?",
+    "py": "कहानी: कौआ चला मोर बनने",
+    "hi": "स्वर धारा • पेज 55",
+    "meaning": "हमें कभी दूसरों की नकल नहीं करनी चाहिए।",
+    "options": [
+      "हमें सबकी नकल करनी चाहिए।",
+      "हमें कभी दूसरों की नकल नहीं करनी चाहिए।",
+      "हमें नाचना चाहिए।",
+      "हमें जंगल में घूमना चाहिए।"
+    ],
+    "answer": 1
+  }
+];
+
+function loadCustomSets() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+function saveCustomSets(sets) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(sets));
+}
+function getAllSets() {
+  return [
+    { id: DEFAULT_SET_ID, name: 'Quiz-class-UKG-hindi grammar', questions: DATA, builtin: true },
+    ...loadCustomSets()
+  ];
+}
+
+let currentSetId = DEFAULT_SET_ID;
+let deck = [], idx = 0, score = 0, wrong = [], answered = false, userAnswers = {};
+
+const setSelect = document.getElementById('setSelect');
+const singleTargetSet = document.getElementById('singleTargetSet');
+const bulkTargetSet = document.getElementById('bulkTargetSet');
+const setBadge = document.getElementById('setBadge');
+const player = document.getElementById('player');
+const notice = document.getElementById('notice');
+const rateSelect = document.getElementById('voiceRate');
+
+function getActiveSet() {
+  const sets = getAllSets();
+  return sets.find(s => s.id === currentSetId) || sets[0];
+}
+
+function populateSetDropdowns() {
+  const sets = getAllSets();
+  const optionsHtml = sets.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${s.questions.length})</option>`).join('');
+  setSelect.innerHTML = optionsHtml;
+  setSelect.value = getActiveSet().id;
+
+  singleTargetSet.innerHTML = optionsHtml;
+  bulkTargetSet.innerHTML = `<option value="">-- नया सेट बनाएँ --</option>` + optionsHtml;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getFeedbackText(q, chosenIndex) {
+  if (chosenIndex === q.answer) {
+    return `✅ शाबाश, सही जवाब! ${q.zh} (${q.py}) = ${q.meaning}`;
+  }
+  return `❌ गलत जवाब। सही उत्तर: ${q.options[q.answer]} (${q.zh} • ${q.py})`;
+}
+
+function startSet(setId, customQuestions = null) {
+  const sets = getAllSets();
+  const found = sets.find(s => s.id === setId) || sets[0];
+  currentSetId = found.id;
+  setSelect.value = currentSetId;
+  const source = customQuestions || found.questions;
+  deck = source.map((q, i) => ({ ...q, _id: i }));
+  idx = 0; score = 0; wrong = []; answered = false; userAnswers = {};
+  document.getElementById('done').classList.add('hide');
+  document.getElementById('quiz').classList.remove('hide');
+  render();
+}
+
+function stopAudio() {
+  try { player.pause(); player.currentTime = 0; } catch {}
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+}
+
+function speakChinese(text, forceRate = null) {
+  stopAudio();
+  const rate = forceRate !== null ? forceRate : parseFloat(rateSelect.value || '0.85');
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(text.replace(/_+/g, ' खाली जगह '));
+    u.lang = 'hi-IN';
+    u.rate = rate;
+    const voices = speechSynthesis.getVoices();
+    const zhVoice = voices.find(v => /^hi/i.test(v.lang));
+    if (zhVoice) u.voice = zhVoice;
+    u.onstart = () => { notice.textContent = `🔊 बोला जा रहा है (${rate}x)...`; };
+    u.onend = () => { notice.textContent = ''; };
+    u.onerror = () => { notice.textContent = '⚠️ इस डिवाइस में हिंदी आवाज़ (TTS) उपलब्ध नहीं है।'; };
+    speechSynthesis.speak(u);
+  } else {
+    notice.textContent = '⚠️ इस ब्राउज़र में आवाज़ समर्थित नहीं है।';
+  }
+}
+
+function speakFeedback(text) {
+  try { player.pause(); player.currentTime = 0; } catch {}
+  try {
+    if ('speechSynthesis' in window) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/_+/g, ' खाली जगह '));
+      u.lang = 'hi-IN';
+      u.rate = parseFloat(rateSelect.value || '0.85');
+      const voices = speechSynthesis.getVoices();
+      const enVoice = voices.find(v => /^hi/i.test(v.lang));
+      if (enVoice) u.voice = enVoice;
+      u.onstart = () => { notice.textContent = '🔊 ' + text; };
+      u.onend = () => { notice.textContent = ''; };
+      u.onerror = () => { notice.textContent = ''; };
+      speechSynthesis.speak(u);
+    }
+  } catch {}
+}
+
+function render() {
+  const activeSet = getActiveSet();
+  if (!deck.length) {
+    document.getElementById('zh').textContent = 'कोई सवाल नहीं';
+    document.getElementById('promptPinyin').textContent = '';
+    document.getElementById('promptHindi').textContent = '+ बटन से सवाल जोड़ें';
+    document.getElementById('options').innerHTML = '';
+    return;
+  }
+  const q = deck[idx];
+  const prevAnswer = userAnswers[q._id];
+  answered = Boolean(prevAnswer);
+
+  document.getElementById('number').textContent = `सवाल ${idx + 1} / ${deck.length}`;
+  setBadge.textContent = activeSet.name;
+  document.getElementById('score').textContent = `स्कोर: ${score}`;
+  document.getElementById('bar').style.width = `${((idx + (answered ? 1 : 0)) / deck.length) * 100}%`;
+  document.getElementById('zh').textContent = q.zh;
+  document.getElementById('promptPinyin').textContent = q.py || '';
+  document.getElementById('promptHindi').textContent = q.hi || '';
+  notice.textContent = '';
+
+  const prevBtn = document.getElementById('prev');
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+
+  const fb = document.getElementById('feedback');
+  const nextBtn = document.getElementById('next');
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const box = document.getElementById('options');
+  box.innerHTML = '';
+  const buttons = [];
+  q.options.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.innerHTML = `<span class="letter">${letters[i] || (i+1)}</span><span>${escapeHtml(opt)}</span>`;
+    b.onclick = () => choose(i, b);
+    box.appendChild(b);
+    buttons.push(b);
+  });
+
+  if (prevAnswer) {
+    buttons.forEach(b => b.disabled = true);
+    if (prevAnswer.chosenIndex === q.answer) {
+      buttons[prevAnswer.chosenIndex].classList.add('correct');
+    } else {
+      if (buttons[prevAnswer.chosenIndex]) buttons[prevAnswer.chosenIndex].classList.add('wrong');
+      if (buttons[q.answer]) buttons[q.answer].classList.add('correct');
+    }
+    fb.className = '';
+    fb.textContent = getFeedbackText(q, prevAnswer.chosenIndex);
+    nextBtn.classList.remove('hide');
+  } else {
+    fb.className = 'hide';
+    fb.textContent = '';
+    nextBtn.classList.add('hide');
+  }
+}
+
+function choose(i, btn) {
+  if (answered) return;
+  answered = true;
+  const q = deck[idx];
+  const buttons = [...document.querySelectorAll('#options .opt')];
+  buttons.forEach(b => b.disabled = true);
+
+  const isCorrect = i === q.answer;
+  userAnswers[q._id] = { chosenIndex: i, isCorrect };
+
+  const fb = document.getElementById('feedback');
+  fb.className = '';
+  if (isCorrect) {
+    btn.classList.add('correct');
+    score++;
+    fb.textContent = getFeedbackText(q, i);
+    speakFeedback('शाबाश, सही जवाब!');
+  } else {
+    btn.classList.add('wrong');
+    if (buttons[q.answer]) buttons[q.answer].classList.add('correct');
+    wrong.push(q);
+    fb.textContent = getFeedbackText(q, i);
+    speakFeedback('गलत जवाब, फिर कोशिश करो।');
+  }
+  document.getElementById('score').textContent = `स्कोर: ${score}`;
+  document.getElementById('bar').style.width = `${((idx + 1) / deck.length) * 100}%`;
+  document.getElementById('next').classList.remove('hide');
+}
+
+function goPrevQuestion() {
+  stopAudio();
+  const doneSec = document.getElementById('done');
+  if (!doneSec.classList.contains('hide')) {
+    doneSec.classList.add('hide');
+    document.getElementById('quiz').classList.remove('hide');
+    idx = Math.max(0, deck.length - 1);
+    render();
+    return;
+  }
+  if (idx > 0) {
+    idx--;
+    render();
+  }
+}
+
+function goNextQuestion() {
+  stopAudio();
+  if (idx + 1 < deck.length) {
+    idx++;
+    render();
+  } else {
+    showDone();
+  }
+}
+
+document.getElementById('listen').onclick = () => deck[idx] && speakChinese(deck[idx].zh);
+document.getElementById('listenSlow').onclick = () => deck[idx] && speakChinese(deck[idx].zh, 0.55);
+document.getElementById('prev').onclick = goPrevQuestion;
+document.getElementById('donePrev').onclick = goPrevQuestion;
+document.getElementById('next').onclick = goNextQuestion;
+
+function showDone() {
+  document.getElementById('quiz').classList.add('hide');
+  const done = document.getElementById('done');
+  done.classList.remove('hide');
+  document.getElementById('bar').style.width = '100%';
+  const pct = deck.length ? Math.round((score / deck.length) * 100) : 0;
+  document.getElementById('summary').textContent = `आपका स्कोर: ${score} / ${deck.length} (${pct}%)`;
+  document.getElementById('retryWrong').classList.toggle('hide', wrong.length === 0);
+}
+
+document.getElementById('reset').onclick = () => startSet(currentSetId);
+document.getElementById('restart').onclick = () => startSet(currentSetId);
+document.getElementById('retryWrong').onclick = () => {
+  if (!wrong.length) return;
+  const retryList = wrong.slice();
+  deck = shuffle(retryList);
+  idx = 0; score = 0; wrong = []; answered = false; userAnswers = {};
+  document.getElementById('done').classList.add('hide');
+  document.getElementById('quiz').classList.remove('hide');
+  render();
+};
+
+setSelect.onchange = () => startSet(setSelect.value);
+
+const fsBtn = document.getElementById('fsBtn');
+fsBtn.onclick = async () => {
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    else await document.exitFullscreen();
+  } catch {}
+};
+document.addEventListener('fullscreenchange', () => {
+  fsBtn.textContent = document.fullscreenElement ? '🗗 Exit Fullscreen' : '⛶ Fullscreen';
+});
+
+const modal = document.getElementById('managerModal');
+const modalMsg = document.getElementById('modalMsg');
+document.getElementById('openManager').onclick = () => {
+  modalMsg.textContent = '';
+  populateSetDropdowns();
+  renderSetManager();
+  modal.classList.remove('hide');
+};
+document.getElementById('closeManager').onclick = () => modal.classList.add('hide');
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hide'); });
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    ['single', 'bulk', 'sets'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hide', t !== tab);
+    });
+    if (tab === 'sets') renderSetManager();
+  };
+});
+
+function ensureCustomSet(targetId, newName) {
+  const customSets = loadCustomSets();
+  if (targetId && targetId !== DEFAULT_SET_ID) {
+    const existing = customSets.find(s => s.id === targetId);
+    if (existing) return { sets: customSets, target: existing };
+  }
+  const cleanName = (newName || '').trim() || `Custom Set ${customSets.length + 1}`;
+  const created = { id: 'set_' + Date.now(), name: cleanName, questions: [], builtin: false };
+  customSets.push(created);
+  return { sets: customSets, target: created };
+}
+
+document.getElementById('addSingleBtn').onclick = () => {
+  const zh = document.getElementById('sZh').value.trim();
+  const meaning = document.getElementById('sMeaning').value.trim();
+  if (!zh || !meaning) {
+    modalMsg.textContent = '⚠️ कृपया सवाल और सही उत्तर लिखें।';
+    return;
+  }
+  const py = document.getElementById('sPy').value.trim();
+  const hi = document.getElementById('sHi').value.trim();
+  const wrongs = [
+    document.getElementById('sW1').value.trim() || 'विकल्प 1',
+    document.getElementById('sW2').value.trim() || 'विकल्प 2',
+    document.getElementById('sW3').value.trim() || 'विकल्प 3'
+  ];
+  const allOpts = shuffle([meaning, ...wrongs]);
+  const answer = allOpts.indexOf(meaning);
+  const newQ = { zh, py, hi, meaning, options: allOpts, answer };
+
+  const targetVal = singleTargetSet.value;
+  if (targetVal === DEFAULT_SET_ID) {
+    DATA.push(newQ);
+  } else {
+    const { sets, target } = ensureCustomSet(targetVal, '');
+    target.questions.push(newQ);
+    saveCustomSets(sets);
+  }
+
+  ['sZh','sPy','sHi','sMeaning','sW1','sW2','sW3'].forEach(id => document.getElementById(id).value = '');
+  populateSetDropdowns();
+  modalMsg.textContent = `✅ सवाल "${zh}" जुड़ गया!`;
+  if (currentSetId === targetVal) startSet(currentSetId);
+};
+
+function parseBulkQuestions(raw) {
+  const trimmed = raw.trim();
+  if (!trimmed) return [];
+  if (trimmed.startsWith('[')) {
+    const arr = JSON.parse(trimmed);
+    return arr.filter(q => q && q.zh && (q.meaning || (Array.isArray(q.options) && q.options.length)));
+  }
+  const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const out = [];
+  for (const line of lines) {
+    const parts = line.split('|').map(p => p.trim());
+    if (parts.length < 4) continue;
+    const [zh, py, hi, meaning, ...wrongs] = parts;
+    const w = wrongs.filter(Boolean);
+    while (w.length < 3) w.push('अन्य विकल्प');
+    const opts = shuffle([meaning, ...w.slice(0, 3)]);
+    out.push({ zh, py: py || '', hi: hi || '', meaning, options: opts, answer: opts.indexOf(meaning) });
+  }
+  return out;
+}
+
+document.getElementById('importBulkBtn').onclick = () => {
+  try {
+    const qs = parseBulkQuestions(document.getElementById('bulkText').value);
+    if (!qs.length) {
+      modalMsg.textContent = '⚠️ कोई मान्य सवाल नहीं मिला। फ़ॉर्मेट जांचें।';
+      return;
+    }
+    const nameInput = document.getElementById('bulkSetName').value.trim();
+    const targetSelectVal = bulkTargetSet.value;
+    const { sets, target } = ensureCustomSet(nameInput ? '' : targetSelectVal, nameInput);
+    target.questions.push(...qs);
+    saveCustomSets(sets);
+    currentSetId = target.id;
+    populateSetDropdowns();
+    renderSetManager();
+    startSet(currentSetId);
+    modalMsg.textContent = `✅ "${target.name}" में ${qs.length} सवाल जुड़ गए!`;
+  } catch (err) {
+    modalMsg.textContent = '❌ इम्पोर्ट त्रुटि: ' + err.message;
+  }
+};
+
+document.getElementById('importFile').onchange = (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('bulkText').value = String(reader.result || '');
+    if (!document.getElementById('bulkSetName').value.trim()) {
+      document.getElementById('bulkSetName').value = file.name.replace(/\.[^.]+$/, '');
+    }
+    modalMsg.textContent = `📂 फ़ाइल लोड हुई: ${file.name}`;
+  };
+  reader.readAsText(file);
+};
+
+function renderSetManager() {
+  const container = document.getElementById('setListContainer');
+  const sets = getAllSets();
+  container.innerHTML = sets.map(s => `
+    <div class="set-item">
+      <div>
+        <strong>${escapeHtml(s.name)}</strong>
+        <div style="font-size:12px;color:var(--text-soft);">${s.questions.length} सवाल ${s.builtin ? '• Built-in' : '• Custom'}</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-gold" onclick="selectAndClose('${s.id}')">खोलें</button>
+        ${s.builtin ? '' : `<button type="button" class="btn-crimson" onclick="deleteCustomSet('${s.id}')">हटाएँ</button>`}
+      </div>
+    </div>
+  `).join('');
+}
+
+window.selectAndClose = (id) => {
+  startSet(id);
+  modal.classList.add('hide');
+};
+
+window.deleteCustomSet = (id) => {
+  const next = loadCustomSets().filter(s => s.id !== id);
+  saveCustomSets(next);
+  if (currentSetId === id) currentSetId = DEFAULT_SET_ID;
+  populateSetDropdowns();
+  renderSetManager();
+  startSet(currentSetId);
+  modalMsg.textContent = '🗑️ सेट हटा दिया गया।';
+};
+
+document.addEventListener('keydown', (e) => {
+  const tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+  const modalOpen = !modal.classList.contains('hide');
+  if (e.key === 'Escape' && modalOpen) {
+    modal.classList.add('hide');
+    return;
+  }
+  if (modalOpen) return;
+
+  const key = e.key.toLowerCase();
+  const optionButtons = [...document.querySelectorAll('#options .opt')];
+  const mapIndex = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+
+  if (e.key === 'ArrowLeft' || e.code === 'ArrowLeft' || e.keyCode === 37) {
+    e.preventDefault();
+    goPrevQuestion();
+    return;
+  }
+
+  if (e.key === 'ArrowRight' || e.code === 'ArrowRight' || e.keyCode === 39) {
+    if (document.getElementById('done').classList.contains('hide')) {
+      e.preventDefault();
+      goNextQuestion();
+    }
+    return;
+  }
+
+  if (key in mapIndex && !answered) {
+    const i = mapIndex[key];
+    if (optionButtons[i]) optionButtons[i].click();
+    return;
+  }
+
+  if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') {
+    const nextBtn = document.getElementById('next');
+    if (!nextBtn.classList.contains('hide')) {
+      e.preventDefault();
+      nextBtn.click();
+    }
+  } else if (key === 'r' || key === 's') {
+    document.getElementById('listen').click();
+  } else if (key === 'l') {
+    document.getElementById('listenSlow').click();
+  } else if (key === 'f') {
+    fsBtn.click();
+  }
+}, true);
+
+populateSetDropdowns();
+startSet(DEFAULT_SET_ID);
+</script>
+</body>
+</html>
