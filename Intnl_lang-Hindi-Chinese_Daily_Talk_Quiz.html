@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intnl lang-Hindi-Chinese Daily Talk Quiz</title>
+  <style>
+    :root {
+      --navy-bg: #070e23;
+      --navy-card: #0b1636;
+      --navy-panel: #101c42;
+      --gold-banner: #f2e1a6;
+      --gold-border: #cfa53c;
+      --gold-btn: #e5b82c;
+      --green-correct: #b7f0c0;
+      --green-border: #28a745;
+      --red-wrong: #f8c6cc;
+      --red-border: #dc3545;
+      --text-light: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--navy-bg);
+      color: var(--text-light);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: clamp(6px, 1vh, 14px);
+    }
+
+    .kids-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      transition: opacity 0.25s ease;
+      overflow: hidden;
+    }
+    .kids-bg.hidden-layer {
+      opacity: 0;
+    }
+    .float-slow {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+    .float-mid {
+      animation: floatMid 6.5s ease-in-out infinite;
+    }
+    .twinkle {
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-10px) translateX(12px); }
+    }
+    @keyframes floatMid {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(8px) translateX(-10px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .quiz-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      padding: clamp(10px, 1.5vh, 22px) clamp(14px, 2vw, 32px);
+      border: 2.5px solid rgba(229, 184, 44, 0.55);
+      background: linear-gradient(180deg, #0b1636 0%, var(--navy-bg) 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: clamp(8px, 1.2vh, 14px);
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 360px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #f5c838 0%, #d49b14 100%);
+      color: #111629;
+      border: 1.5px solid #f7dc7c;
+      box-shadow: 0 4px 0 #8d6508, 0 8px 16px rgba(0, 0, 0, 0.35);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .btn-gold:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #8d6508;
+    }
+
+    .btn-dark-ctrl {
+      background: linear-gradient(180deg, #1b2854 0%, #101938 100%);
+      color: #f3f6ff;
+      border: 1.5px solid rgba(242, 225, 166, 0.5);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-dark-ctrl:hover {
+      background: linear-gradient(180deg, #24356e 0%, #15214a 100%);
+    }
+
+    .reset-btn {
+      width: clamp(44px, 3.2vw, 52px);
+      height: clamp(44px, 3.2vw, 52px);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(22px, 1.8vw, 28px);
+      flex-shrink: 0;
+    }
+
+    .top-pill {
+      background: linear-gradient(180deg, #f6e7b2 0%, #e7cf85 100%);
+      color: #161b2e;
+      border: 2.5px solid #c9a13a;
+      border-radius: 14px;
+      padding: clamp(8px, 1vh, 12px) clamp(12px, 1.4vw, 18px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 300px;
+      max-width: 680px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .top-pill select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #161b2e;
+      font-weight: 800;
+      font-size: clamp(15px, 1.35vw, 20px);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .ctrl-btn {
+      border-radius: 12px;
+      padding: clamp(8px, 1vh, 12px) clamp(12px, 1.3vw, 18px);
+      font-size: clamp(13px, 1.1vw, 16px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-section {
+      margin-bottom: clamp(8px, 1.2vh, 14px);
+      flex-shrink: 0;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: clamp(14px, 1.25vw, 19px);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .status-center {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      color: #e2e8f0;
+    }
+
+    .badge-unique {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: clamp(11px, 0.95vw, 13px);
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+    }
+    .badge-warn {
+      background: rgba(244, 63, 94, 0.22);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.65);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: clamp(10px, 1.2vh, 14px);
+      border-radius: 999px;
+      background: #17234d;
+      border: 1px solid rgba(100, 116, 139, 0.5);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #34d399);
+      transition: width 0.25s ease;
+    }
+
+    .main-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: clamp(16px, 2.5vw, 38px);
+      align-items: center;
+    }
+
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: clamp(10px, 1.6vh, 18px);
+      padding: 6px 0;
+      height: 100%;
+    }
+
+    .question-title {
+      margin: 0;
+      font-size: clamp(26px, 3.1vw, 46px);
+      line-height: 1.3;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .chapter-banner {
+      width: 100%;
+      max-width: 580px;
+      border-radius: 18px;
+      padding: clamp(12px, 1.6vh, 18px) clamp(16px, 1.8vw, 24px);
+      background: linear-gradient(180deg, #f5e6b3 0%, #ebd38d 100%);
+      color: #161b2e;
+      border: 2.5px solid var(--gold-border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .chapter-label {
+      font-size: clamp(11px, 0.95vw, 13px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5c470b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .chapter-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: #0ea5e9;
+      display: inline-block;
+    }
+
+    .chapter-title {
+      font-size: clamp(18px, 1.65vw, 24px);
+      font-weight: 800;
+      color: #7a1622;
+      margin-top: 4px;
+    }
+
+    .chapter-topic {
+      font-size: clamp(13px, 1.15vw, 16px);
+      font-weight: 600;
+      color: #1e293b;
+      margin-top: 2px;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .audio-controls select {
+      border-radius: 12px;
+      padding: clamp(8px, 1vh, 12px) clamp(10px, 1.2vw, 14px);
+      font-size: clamp(13px, 1.1vw, 16px);
+      outline: none;
+    }
+
+    .pron-box {
+      width: 100%;
+      max-width: 580px;
+      border-radius: 14px;
+      padding: clamp(10px, 1.3vh, 14px) clamp(14px, 1.6vw, 20px);
+      background: rgba(13, 24, 61, 0.92);
+      border: 1.5px solid rgba(242, 225, 166, 0.4);
+      font-size: clamp(14px, 1.2vw, 18px);
+      color: #fde68a;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .status-note {
+      font-size: clamp(12px, 1vw, 14px);
+      color: var(--text-muted);
+      min-height: 18px;
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(8px, 1.2vh, 14px);
+      height: 100%;
+      min-height: 0;
+    }
+
+    .options-heading {
+      font-size: clamp(16px, 1.45vw, 22px);
+      font-weight: 800;
+      color: #fcd34d;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.1vh, 13px);
+    }
+
+    .option-card {
+      width: 100%;
+      border-radius: 15px;
+      padding: clamp(10px, 1.4vh, 16px) clamp(14px, 1.6vw, 20px);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      background: #f3f5fa;
+      color: #111827;
+      border: 2.5px solid #cbd5e1;
+      font-size: clamp(15px, 1.45vw, 22px);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--gold-btn);
+      background: #ffffff;
+    }
+    .option-card:disabled {
+      cursor: default;
+    }
+    .option-card.correct {
+      background: var(--green-correct);
+      border-color: var(--green-border);
+      color: #0b3b18;
+    }
+    .option-card.wrong {
+      background: var(--red-wrong);
+      border-color: var(--red-border);
+      color: #5c1119;
+    }
+
+    .option-badge {
+      width: clamp(36px, 2.8vw, 46px);
+      height: clamp(36px, 2.8vw, 46px);
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(16px, 1.5vw, 22px);
+      font-weight: 900;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #f5c838 0%, #d59d17 100%);
+      color: #14192b;
+      border: 1.5px solid #8d6508;
+    }
+    .option-card.correct .option-badge {
+      background: #1f9d44;
+      color: #ffffff;
+      border-color: #146c2e;
+    }
+    .option-card.wrong .option-badge {
+      background: #d63344;
+      color: #ffffff;
+      border-color: #931c28;
+    }
+
+    .feedback-banner {
+      border-radius: 14px;
+      padding: clamp(10px, 1.3vh, 14px) clamp(14px, 1.6vw, 18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #c2ffd7;
+      color: #053d1e;
+      border: 2.5px solid var(--green-border);
+      font-size: clamp(14px, 1.2vw, 18px);
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      min-height: 54px;
+    }
+    .feedback-banner.wrong-mode {
+      background: #ffd1d6;
+      border-color: var(--red-border);
+      color: #690b19;
+    }
+    .feedback-banner.hidden {
+      display: none;
+    }
+
+    .feedback-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.4;
+    }
+
+    .play-answer-btn {
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: clamp(12px, 1.05vw, 15px);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .nav-btn {
+      border-radius: 12px;
+      padding: clamp(10px, 1.2vh, 14px) clamp(16px, 1.6vw, 24px);
+      font-size: clamp(14px, 1.2vw, 18px);
+    }
+
+    .restart-btn {
+      border-radius: 12px;
+      padding: clamp(10px, 1.2vh, 14px) clamp(16px, 1.6vw, 24px);
+      font-size: clamp(14px, 1.2vw, 18px);
+      font-weight: 800;
+      background: #f3f5fa;
+      color: #111827;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+    }
+    .restart-btn:hover {
+      background: #ffffff;
+    }
+
+    .shortcut-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(13, 24, 61, 0.92);
+      border: 1px solid rgba(242, 225, 166, 0.28);
+      font-size: clamp(11px, 0.95vw, 13px);
+      color: #cbd5e1;
+    }
+    .shortcut-bar strong {
+      color: #fcd34d;
+    }
+    kbd {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #1e293b;
+      color: #fde68a;
+      border: 1px solid #475569;
+      font-family: inherit;
+      font-size: 11px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.hidden {
+      display: none;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 20px;
+      background: #0c1738;
+      border: 2px solid var(--gold-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      color: #f8fafc;
+    }
+    .modal-card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #fde68a;
+    }
+    .modal-card p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .modal-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .modal-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fcd34d;
+      margin-bottom: 4px;
+    }
+    .modal-field input,
+    .modal-field select,
+    .modal-field textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #070e24;
+      color: #f8fafc;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .modal-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6ee7b7;
+      min-height: 18px;
+    }
+
+    @media (max-width: 960px) {
+      html, body {
+        overflow: auto;
+        height: auto;
+      }
+      .quiz-shell {
+        height: auto;
+        min-height: 100vh;
+      }
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="kidsBg" class="kids-bg" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="float-slow" fill="#fde68a">
+        <ellipse cx="180" cy="140" rx="70" ry="26" />
+        <circle cx="155" cy="128" r="26" />
+        <circle cx="205" cy="126" r="30" />
+      </g>
+      <g class="float-mid" fill="#93c5fd">
+        <ellipse cx="1220" cy="175" rx="82" ry="28" />
+        <circle cx="1190" cy="160" r="30" />
+        <circle cx="1250" cy="162" r="32" />
+      </g>
+      <g class="twinkle" fill="#fbbf24">
+        <polygon points="120,420 132,446 160,449 139,468 145,496 120,481 95,496 101,468 80,449 108,446" />
+        <polygon points="1330,520 1340,542 1364,545 1346,561 1351,585 1330,572 1309,585 1314,561 1296,545 1320,542" />
+      </g>
+      <g class="float-slow" stroke="#6ee7b7" stroke-width="4" fill="none" stroke-linecap="round">
+        <path d="M90 760 Q130 720 170 760 T250 760" />
+        <circle cx="1290" cy="760" r="22" stroke-dasharray="8 8" />
+      </g>
+    </svg>
+  </div>
+
+  <main id="quizApp" class="quiz-shell" tabindex="-1">
+    <header class="header-row">
+      <div class="header-left">
+        <button id="addQuestionBtn" type="button" class="btn-gold reset-btn" title="नए चीनी सवाल जोड़ें / JSON इम्पोर्ट">+</button>
+        <div class="top-pill">
+          <span aria-hidden="true">🎈</span>
+          <select id="batchSelect" aria-label="सवालों के बैच चुनें"></select>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button id="bgToggleBtn" type="button" class="btn-dark-ctrl ctrl-btn" title="बैकग्राउंड चालू/बंद करें">
+          ✨ BG: ऑन
+        </button>
+        <button id="fullscreenBtn" type="button" class="btn-dark-ctrl ctrl-btn" title="Fullscreen (F)">
+          <span>⛶</span>
+          <span>Fullscreen</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="status-section">
+      <div class="status-row">
+        <div id="questionCounter" style="color: #fcd34d;">सवाल 1 / 1000</div>
+        <div class="status-center">
+          <span>🎈</span>
+          <span>Intnl lang-Hindi-Chinese Daily Talk Quiz</span>
+          <span id="uniquenessBadge" class="badge-unique">1000/1000 unique</span>
+        </div>
+        <div id="scoreCounter" style="color: #6ee7b7;">स्कोर: 0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: 0.1%;"></div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="left-col">
+        <h1 id="questionText" class="question-title">
+          "आप कैसे हैं?" का चीनी अर्थ क्या है?
+        </h1>
+
+        <div class="chapter-banner">
+          <div class="chapter-label">
+            <span class="chapter-dot"></span>
+            <span>CHAPTER &amp; TOPIC</span>
+          </div>
+          <div id="chapterTitle" class="chapter-title">Ch 1: पड़ोसी व अभिवादन</div>
+          <div id="topicSubtitle" class="chapter-topic">Neighbors &amp; Greetings</div>
+        </div>
+
+        <div class="audio-controls">
+          <button id="playClearBtn" type="button" class="btn-gold ctrl-btn">
+            <span>🔊</span>
+            <span>साफ़ आवाज़ में सुनें</span>
+          </button>
+          <button id="playSlowBtn" type="button" class="btn-dark-ctrl ctrl-btn">
+            <span>🐢</span>
+            <span>धीरे सुनें</span>
+          </button>
+          <select id="speedSelect" class="btn-dark-ctrl" aria-label="आवाज़ की स्पीड">
+            <option value="0.7">स्पीड: 0.70x (Slow)</option>
+            <option value="0.85" selected>स्पीड: 0.85x (Clear)</option>
+            <option value="1.0">स्पीड: 1.0x (Normal)</option>
+          </select>
+          <button id="feedbackVoiceToggleBtn" type="button" class="btn-dark-ctrl ctrl-btn" aria-pressed="true">
+            <span>💬</span>
+            <span>फ़ीडबैक आवाज़: ऑन</span>
+          </button>
+        </div>
+
+        <div id="pronunciationBox" class="pron-box">
+          उच्चारण: 您好，您最近好吗？ (Nín hǎo, nín zuìjìn hǎo ma? | नीन हाओ, नीन त्स्वे-जिन हाओ मा?)
+        </div>
+        <div id="audioStatus" class="status-note">स्थिति: तैयार</div>
+      </div>
+
+      <div class="right-col">
+        <div class="options-heading">सही उत्तर चुनें (Choose the correct answer):</div>
+        <div id="optionsContainer" class="options-list"></div>
+
+        <div id="feedbackBanner" class="feedback-banner hidden" role="status">
+          <div class="feedback-left">
+            <span id="feedbackIcon">✅</span>
+            <div id="feedbackText"></div>
+          </div>
+          <button id="playAnswerBtn" type="button" class="btn-dark-ctrl play-answer-btn">
+            🔊 उत्तर सुनें
+          </button>
+        </div>
+
+        <div class="action-row">
+          <button id="prevQuestionBtn" type="button" class="btn-dark-ctrl nav-btn">← पिछला</button>
+          <button id="nextQuestionBtn" type="button" class="btn-gold nav-btn">अगला सवाल →</button>
+          <button id="restartBatchBtn" type="button" class="restart-btn">नए सिरे से शुरू करें</button>
+        </div>
+
+        <div class="shortcut-bar">
+          <strong>शॉर्टकट्स:</strong>
+          <span><kbd>R</kbd> सवाल</span>
+          <span><kbd>L</kbd> धीरे</span>
+          <span><kbd>←</kbd> पिछला</span>
+          <span><kbd>Enter / →</kbd> अगला</span>
+          <span><kbd>1-4 / A-D</kbd> उत्तर</span>
+          <span><kbd>F</kbd> फुलस्क्रीन</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="addQuestionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 id="modalTitle">नए चीनी सवाल जोड़ें / JSON इम्पोर्ट</h2>
+      <p>
+        यहाँ आप बाद में अपने नए दैनिक बोलचाल के सवाल जोड़ सकते हैं। क्रम संख्या (Q1–Q1000+) और <code>localStorage</code> प्रोग्रेस सुरक्षित रहेगी।
+      </p>
+
+      <div class="modal-grid two-col">
+        <div class="modal-field">
+          <label for="customHindi">हिंदी वाक्य / प्रश्न</label>
+          <input id="customHindi" type="text" placeholder="जैसे: क्या आप थोड़ा कम करेंगे?" />
+        </div>
+        <div class="modal-field">
+          <label for="customChapter">अध्याय (Chapter)</label>
+          <select id="customChapter"></select>
+        </div>
+        <div class="modal-field">
+          <label for="customHanzi">सही चीनी वाक्य (中文 Hanzi)</label>
+          <input id="customHanzi" type="text" placeholder="जैसे: 能便宜一点吗？" />
+        </div>
+        <div class="modal-field">
+          <label for="customPinyin">पिनयिन (Pinyin)</label>
+          <input id="customPinyin" type="text" placeholder="जैसे: Néng piányi yīdiǎn ma?" />
+        </div>
+      </div>
+
+      <div class="modal-field" style="margin-top: 10px;">
+        <label for="customDevanagari">हिंदी देवनागरी उच्चारण</label>
+        <input id="customDevanagari" type="text" placeholder="जैसे: नंग पियान-ई ई-डियन मा?" />
+      </div>
+
+      <div class="modal-field" style="margin-top: 10px;">
+        <label for="customJsonInput">या JSON Array पेस्ट करें (वैकल्पिक — <code>[{ hindi, hanzi, pinyin, devanagari, chapter }]</code>)</label>
+        <textarea id="customJsonInput" rows="3" placeholder='[{"hindi":"आज मौसम अच्छा है","hanzi":"今天天气很好","pinyin":"Jīntiān tiānqì hěn hǎo","devanagari":"जिन-थियान थियान-छी हन हाओ"}]'></textarea>
+      </div>
+
+      <div id="modalMessage" class="modal-msg"></div>
+
+      <div class="modal-actions">
+        <button id="closeModalBtn" type="button" class="restart-btn" style="padding: 8px 16px; font-size: 13px;">बंद करें</button>
+        <button id="saveCustomQuestionBtn" type="button" class="btn-gold ctrl-btn">सवाल जोड़ें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var BASE_TOTAL_QUESTIONS = 1000;
+      var BATCH_SIZE = 100;
+      var STORAGE_KEY = 'intnl_hindi_chinese_daily_talk_quiz_v3';
+      var CUSTOM_STORAGE_KEY = 'intnl_hindi_chinese_daily_talk_extra_v3';
+
+      var EXTRA_CHINESE_QUESTIONS = [];
+
+      var CHAPTERS = [
+        { title: 'Ch 1: पड़ोसी व अभिवादन', topic: 'Neighbors & Greetings' },
+        { title: 'Ch 2: बाज़ार व सब्ज़ी वाला', topic: 'Market & Vegetable Vendors' },
+        { title: 'Ch 3: दुकान व ग्राहक संवाद', topic: 'Shops & Customer Etiquette' },
+        { title: 'Ch 4: नाई / सैलून व ग्रूमिंग', topic: 'Barber, Salon & Personal Care' },
+        { title: 'Ch 5: अस्पताल, डॉक्टर व मरीज़', topic: 'Hospital, Doctor & Patient' },
+        { title: 'Ch 6: ऑफ़िस व सहकर्मी', topic: 'Office & Colleagues' },
+        { title: 'Ch 7: मकान व प्रॉपर्टी डीलर', topic: 'Housing & Property Dealer' },
+        { title: 'Ch 8: यात्रा, टैक्सी व दिशा', topic: 'Transport, Taxi & Directions' },
+        { title: 'Ch 9: विनम्र अनुरोध व आभार', topic: 'Polite Requests & Gratitude' },
+        { title: 'Ch 10: दैनिक शिष्टाचार व आपात मदद', topic: 'Everyday Etiquette & Emergencies' }
+      ];
+
+      // 250 distinct daily talk phrases (hindi, hanzi, pinyin, devanagari, domain)
+      var PHRASE_BANK = [
+        ['आपका दिन कैसा बीता?', '您今天过得怎么样？', 'Nín jīntiān guò de zěnmeyàng?', 'नीन जिन-थियान क्वो द त्स्न-म-यांग?', 'अभिवादन'],
+        ['मैं अभी घर पहुँचा हूँ।', '我刚到家。', 'Wǒ gāng dào jiā.', 'वो कांग ताओ च्या।', 'घर'],
+        ['क्या आज छुट्टी का दिन है?', '今天是休息日吗？', 'Jīntiān shì xiūxirì ma?', 'जिन-थियान श स्यो-सी-र मा?', 'दिन'],
+        ['सब्ज़ी ताज़ा दिख रही है।', '这些菜看起来很新鲜。', 'Zhèxiē cài kànqǐlái hěn xīnxiān.', 'ज-स्ये त्साई खान-छी-लाई हन शिन-स्येन।', 'सब्ज़ी'],
+        ['थोड़ी हरी मिर्च दे दीजिए।', '请给一点青辣椒。', 'Qǐng gěi yīdiǎn qīng làjiāo.', 'छिंग गेई ई-डियन छिंग ला-च्याओ।', 'सब्ज़ी'],
+        ['क्या यह दाम अंतिम है?', '这是最终价格吗？', 'Zhè shì zuìzhōng jiàgé ma?', 'ज श त्स्वे-चोंग च्या-क मा?', 'मोलभाव'],
+        ['कृपया बिल बना दीजिए।', '请帮我结账开单。', 'Qǐng bāng wǒ jiézhàng kāidān.', 'छिंग पांग वो च्ये-चांग खाई-तान।', 'दुकान'],
+        ['बालों को हल्का ट्रिम कर दें।', '请稍微修剪一下头发。', 'Qǐng shāowēi xiūjiǎn yīxià tóufa.', 'छिंग शाओ-वेई स्यो-च्येन ई-स्या थोउ-फ़ा।', 'सैलून'],
+        ['दाढ़ी सही शेप में कर दीजिए।', '请把胡子修出形状。', 'Qǐng bǎ húzi xiūchū xíngzhuàng.', 'छिंग पा हू-त्स स्यो-छू सिंग-च्वांग।', 'सैलून'],
+        ['डॉक्टर साहब कब तक मिलेंगे?', '医生几点可以接诊？', 'Yīshēng jǐ diǎn kěyǐ jiēzhěn?', 'ई-शंग ची त्येन ख-ई च्ये-जन?', 'अस्पताल'],
+        ['मुझे गले में दर्द है।', '我嗓子疼。', 'Wǒ sǎngzi téng.', 'वो सांग-त्स थंग।', 'मरीज़'],
+        ['दवाई रात में लेनी है क्या?', '这药需要晚上吃吗？', 'Zhè yào xūyào wǎnshang chī ma?', 'ज याओ स्यू-याओ वान-शांग छी मा?', 'दवाई'],
+        ['क्या मीटिंग शुरू हो गई?', '会议开始了吗？', 'Huìyì kāishǐ le ma?', 'ह्वे-ई खाई-श ल मा?', 'ऑफ़िस'],
+        ['कृपया फ़ाइल ईमेल कर दें।', '请把文件发到邮箱。', 'Qǐng bǎ wénjiàn fā dào yóuxiāng.', 'छिंग पा वन-च्येन फ़ा ताओ योउ-स्यांग।', 'ऑफ़िस'],
+        ['क्या यह कमरा खाली है?', '这间房空着吗？', 'Zhè jiān fáng kòngzhe ma?', 'ज च्येन फ़ांग खोंग-ज मा?', 'मकान'],
+        ['बिजली का बिल कितना आया?', '电费是多少？', 'Diànfèi shì duōshao?', 'दियान-फ़ेई श त्वो-शाओ?', 'मकान'],
+        ['किराया नकद या ऑनलाइन दें?', '房租付现金还是线上转？', 'Fángzū fù xiànjīn háishì xiànshàng zhuǎn?', 'फ़ांग-त्सू फ़ू स्येन-चिन हाई-श स्येन-शांग च्वान?', 'किराया'],
+        ['रेलवे स्टेशन किस तरफ़ है?', '火车站在哪个方向？', 'Huǒchēzhàn zài nǎge fāngxiàng?', 'ह्वो-छ-चान त्साई ना-क फ़ांग-स्यांग?', 'दिशा'],
+        ['क्या आप धीरे बोल सकते हैं?', '您可以说慢一点吗？', 'Nín kěyǐ shuō màn yīdiǎn ma?', 'नीन ख-ई श्वो मान ई-डियन मा?', 'अनुरोध'],
+        ['आपकी सहायता के लिए धन्यवाद।', '谢谢您的帮忙。', 'Xièxie nín de bāngmáng.', 'स्ये-स्ये नीन द पांग-मांग।', 'आभार'],
+        ['क्षमा करें, मुझे देर हो गई।', '抱歉，我迟到了。', 'Bàoqiàn, wǒ chídào le.', 'पाओ-छ्येन, वो छ-ताओ ल।', 'क्षमा'],
+        ['क्या यहाँ पीने का पानी है?', '这里有喝的水吗？', 'Zhèlǐ yǒu hē de shuǐ ma?', 'ज-ली यो ह द श्वे मा?', 'पानी'],
+        ['आपका शुभ नाम क्या है?', '请问您怎么称呼？', 'Qǐngwèn nín zěnme chēnghu?', 'छिंग-वन नीन त्स्न-म छंग-हू?', 'परिचय'],
+        ['मुझे थोड़ी चीनी समझ आती है।', '我懂一点中文。', 'Wǒ dǒng yīdiǎn Zhōngwén.', 'वो तोंग ई-डियन चोंग-वन।', 'भाषा'],
+        ['कृपया तुरंत मदद भेजिए।', '请立刻派人帮忙。', 'Qǐng lìkè pài rén bāngmáng.', 'छिंग ली-ख फाई रन पांग-मांग।', 'आपात'],
+        ['सुबह की नमस्ते।', '早上好。', 'Zǎoshang hǎo.', 'त्साओ-शांग हाओ।', 'सुबह'],
+        ['शुभ संध्या, कैसे हैं?', '晚上好，您好吗？', 'Wǎnshang hǎo, nín hǎo ma?', 'वान-शांग हाओ, नीन हाओ मा?', 'शाम'],
+        ['आप कहाँ से हैं?', '您是哪里人？', 'Nín shì nǎlǐ rén?', 'नीन श ना-ली रन?', 'परिचय'],
+        ['मैं भारत से हूँ।', '我来自印度。', 'Wǒ láizì Yìndù.', 'वो लाई-त्स इन-तू।', 'परिचय'],
+        ['क्या आप पास में रहते हैं?', '您住在这附近吗？', 'Nín zhù zài zhè fùjìn ma?', 'नीन चू त्साई ज फ़ू-चिन मा?', 'पड़ोसी'],
+        ['आलू कितने का किलो है?', '土豆一斤多少钱？', 'Tǔdòu yī jīn duōshao qián?', 'थू-तोउ ई चिन त्वो-शाओ छ्यान?', 'सब्ज़ी'],
+        ['प्याज़ ताज़ा है क्या?', '洋葱新鲜吗？', 'Yángcōng xīnxiān ma?', 'यांग-त्सोंग शिन-स्येन मा?', 'सब्ज़ी'],
+        ['मुझे एक किलो टमाटर चाहिए।', '我想要一斤西红柿。', 'Wǒ xiǎng yào yī jīn xīhóngshì.', 'वो स्यांग याओ ई चिन सी-होंग-श।', 'सब्ज़ी'],
+        ['क्या यह केला पका है?', '这根香蕉熟了吗？', 'Zhè gēn xiāngjiāo shú le ma?', 'ज कन स्यांग-च्याओ शू ल मा?', 'फल'],
+        ['कुल कितना बिल बना?', '总共多少钱？', 'Zǒnggòng duōshao qián?', 'त्सोंग-कोंग त्वो-शाओ छ्यान?', 'हिसाब'],
+        ['क्या कार्ड चल जाएगा?', '能刷卡吗？', 'Néng shuākǎ ma?', 'नंग श्वा-खा मा?', 'भुगतान'],
+        ['स्कैन करके पेमेंट कर दूँ?', '扫码付可以吗？', 'Sǎomǎ fù kěyǐ ma?', 'साओ-मा फ़ू ख-ई मा?', 'भुगतान'],
+        ['क्या इसका मध्यम साइज है?', '有中号的吗？', 'Yǒu zhōnghào de ma?', 'यो चोंग-हाओ द मा?', 'दुकान'],
+        ['क्या एक्सचेंज हो जाएगा?', '可以换货吗？', 'Kěyǐ huànhuò ma?', 'ख-ई ह्वान-ह्वो मा?', 'दुकान'],
+        ['पीछे से हल्का छोटा कर दें।', '后面稍微剪短一点。', 'Hòumiàn shāowēi jiǎn duǎn yīdiǎn.', 'होउ-म्येन शाओ-वेई च्येन त्वान ई-डियन।', 'सैलून'],
+        ['गर्म पानी ठीक रखिएगा।', '热水温度请调好。', 'Rèshuǐ wēndù qǐng tiáohǎo.', 'र-श्वे वन-तू छिंग थ्याओ-हाओ।', 'सैलून'],
+        ['क्या आज भीड़ ज़्यादा है?', '今天人多吗？', 'Jīntiān rén duō ma?', 'जिन-थियान रन त्वो मा?', 'अस्पताल'],
+        ['रजिस्ट्रेशन कहाँ होगा?', '请问在哪里登记？', 'Qǐngwèn zài nǎlǐ dēngjì?', 'छिंग-वन त्साई ना-ली तंग-ची?', 'अस्पताल'],
+        ['सिर भारी लग रहा है।', '我头有点沉。', 'Wǒ tóu yǒudiǎn chén.', 'वो थोउ यो-डियन छन।', 'मरीज़'],
+        ['पेट में हल्की जलन है।', '我胃有点烧。', 'Wǒ wèi yǒudiǎn shāo.', 'वो वेई यो-डियन शाओ।', 'मरीज़'],
+        ['क्या जाँच के लिए भूखा रहना होगा?', '检查前需要空腹吗？', 'Jiǎnchá qián xūyào kōngfù ma?', 'च्येन-छा छ्यान स्यू-याओ खोंग-फ़ू मा?', 'जाँच'],
+        ['डॉक्टर को दोबारा कब दिखाना है?', '什么时候复诊？', 'Shénme shíhou fùzhěn?', 'शन-म श-होउ फ़ू-जन?', 'डॉक्टर'],
+        ['कृपया यह पर्ची देख लें।', '请帮我看一下这张单子。', 'Qǐng bāng wǒ kàn yīxià zhè zhāng dānzi.', 'छिंग पांग वो खान ई-स्या ज चांग तान-त्स।', 'रिपोर्ट'],
+        ['मैं बस पहुँच ही रहा हूँ।', '我马上就到。', 'Wǒ mǎshàng jiù dào.', 'वो मा-शांग च्यो ताओ।', 'यात्रा'],
+        ['क्या आज जल्दी छुट्टी मिलेगी?', '今天能早点下班吗？', 'Jīntiān néng zǎodiǎn xiàbān ma?', 'जिन-थियान नंग त्साओ-डियन स्या-पान मा?', 'ऑफ़िस'],
+        ['खाने की छुट्टी कितने बजे है?', '午饭时间是几点？', 'Wǔfàn shíjiān shì jǐ diǎn?', 'ऊ-फ़ान श-च्येन श ची त्येन?', 'ऑफ़िस'],
+        ['कृपया यह जानकारी आगे भेज दें।', '请把这个信息传下去。', 'Qǐng bǎ zhège xìnxī chuán xiàqù.', 'छिंग पा ज-ग शिन-सी छ्वान स्या-छ्यू।', 'ऑफ़िस'],
+        ['कागज़ खत्म हो गए हैं।', '纸用完了。', 'Zhǐ yòngwán le.', 'च योंग-वान ल।', 'ऑफ़िस'],
+        ['नेट धीमा चल रहा है।', '网速有点慢。', 'Wǎngsù yǒudiǎn màn.', 'वांग-सू यो-डियन मान।', 'ऑफ़िस'],
+        ['कमरे में रोशनी अच्छी आती है क्या?', '房间光线好吗？', 'Fángjiān guāngxiàn hǎo ma?', 'फ़ांग-च्येन क्वांग-स्येन हाओ मा?', 'मकान'],
+        ['गाड़ी खड़ी करने की जगह है क्या?', '有地方停车吗？', 'Yǒu dìfang tíngchē ma?', 'यो ती-फ़ांग थिंग-छ मा?', 'मकान'],
+        ['क्या पास में सब्ज़ी मिलती है?', '附近买菜方便吗？', 'Fùjìn mǎi cài fāngbiàn ma?', 'फ़ू-चिन माई त्साई फ़ांग-ब्येन मा?', 'मकान'],
+        ['क्या लिफ़्ट चालू है?', '电梯能用吗？', 'Diàntī néng yòng ma?', 'दियान-थी नंग योंग मा?', 'मकान'],
+        ['किराया किस दिन जमा करना होगा?', '房租哪天交？', 'Fángzū nǎ tiān jiāo?', 'फ़ांग-त्सू ना थियान च्याओ?', 'किराया'],
+        ['क्या कमीशन देना होगा?', '需要付佣金吗？', 'Xūyào fù yōngjīn ma?', 'स्यू-याओ फ़ू योंग-चिन मा?', 'डीलर'],
+        ['मीटर से चलेंगे क्या?', '按表走吗？', 'Àn biǎo zǒu ma?', 'आन प्याओ त्सोउ मा?', 'टैक्सी'],
+        ['यहाँ से कितनी दूरी है?', '离这里有多远？', 'Lí zhèlǐ yǒu duō yuǎn?', 'ली ज-ली यो त्वो वेन?', 'यात्रा'],
+        ['कृपया यहीं रोक दीजिए।', '请就在这里停。', 'Qǐng jiù zài zhèlǐ tíng.', 'छिंग च्यो त्साई ज-ली थिंग।', 'यात्रा'],
+        ['सीधे जाकर बाएँ मुड़ें।', '直走后向左转。', 'Zhízǒu hòu xiàng zuǒ zhuǎn.', 'च-त्सोउ होउ स्यांग त्सो च्वान।', 'दिशा'],
+        ['सीधे जाकर दाएँ मुड़ें।', '直走后向右转。', 'Zhízǒu hòu xiàng yòu zhuǎn.', 'च-त्सोउ होउ स्यांग योउ च्वान।', 'दिशा'],
+        ['अगला पड़ाव कौन सा है?', '下一站到哪儿？', 'Xià yī zhàn dào nǎr?', 'स्या ई चान ताओ नार?', 'यात्रा'],
+        ['क्या यह गाड़ी वहाँ जाती है?', '这辆车去那里吗？', 'Zhè liàng chē qù nàlǐ ma?', 'ज ल्यांग छ छ्यू ना-ली मा?', 'यात्रा'],
+        ['कृपया एक बार और बोलिए।', '请再说一次。', 'Qǐng zài shuō yī cì.', 'छिंग त्साई श्वो ई त्स्।', 'अनुरोध'],
+        ['क्या यह जगह खाली है?', '这儿有人坐吗？', 'Zhèr yǒu rén zuò ma?', 'जर यो रन त्सो मा?', 'शिष्टाचार'],
+        ['कोई दिक्कत नहीं है।', '没问题，不用介意。', 'Méi wèntí, bùyòng jièyì.', 'मेई वन-थी, बू-योंग च्ये-ई।', 'शिष्टाचार'],
+        ['सुझाव के लिए धन्यवाद।', '谢谢您的提议。', 'Xièxie nín de tíyì.', 'स्ये-स्ये नीन द थी-ई।', 'आभार'],
+        ['माफ़ कीजिए, ध्यान नहीं रहा।', '对不起，没留意。', 'Duìbuqǐ, méi liúyì.', 'त्वे-बू-छी, मेई ल्योउ-ई।', 'क्षमा'],
+        ['क्या थोड़ा समय दे सकते हैं?', '能抽点时间吗？', 'Néng chōu diǎn shíjiān ma?', 'नंग छोउ द्यान श-च्येन मा?', 'अनुरोध'],
+        ['चाय पिएँगे या कॉफ़ी?', '想喝茶还是咖啡？', 'Xiǎng hē chá háishì kāfēi?', 'स्यांग ह छा हाई-श खा-फ़ेई?', 'मेजबानी'],
+        ['आइए, अंदर आ जाइए।', '请进来吧。', 'Qǐng jìnlái ba.', 'छिंग चिन-लाई पा।', 'स्वागत'],
+        ['कृपया आराम से बैठिए।', '请随便坐。', 'Qǐng suíbiàn zuò.', 'छिंग स्वेई-ब्येन त्सो।', 'स्वागत'],
+        ['आज मौसम सुहाना है।', '今天天气很好。', 'Jīntiān tiānqì hěn hǎo.', 'जिन-थियान थियान-छी हन हाओ।', 'मौसम'],
+        ['आज गर्मी बहुत है।', '今天特别热。', 'Jīntiān tèbié rè.', 'जिन-थियान थ-ब्ये र।', 'मौसम'],
+        ['शायद आज बारिश हो।', '今天可能会下雨。', 'Jīntiān kěnéng huì xiàyǔ.', 'जिन-थियान ख-नंग ह्वे स्या-यू।', 'मौसम'],
+        ['क्या सिग्नल ठीक आ रहा है?', '信号好吗？', 'Xìnhào hǎo ma?', 'शिन-हाओ हाओ मा?', 'फ़ोन'],
+        ['फ़ोन की बैटरी कम है।', '手机电量低了。', 'Shǒujī diànliàng dī le.', 'शोउ-ची द्यान-ल्यांग ती ल।', 'फ़ोन'],
+        ['क्या यहाँ चार्जिंग पॉइंट है?', '这里有插座吗？', 'Zhèlǐ yǒu chāzuò ma?', 'ज-ली यो छा-त्स्वो मा?', 'मदद'],
+        ['पिन भूल गया हूँ।', '我忘掉密码了。', 'Wǒ wàngdiào mìmǎ le.', 'वो वांग-द्याओ मी-मा ल।', 'दिक्कत'],
+        ['दरवाज़ा बंद नहीं हुआ है।', '门没关严。', 'Mén méi guānyán.', 'मन मेई क्वान-वेन।', 'घर'],
+        ['चाबी कहाँ रख दी?', '钥匙放哪儿了？', 'Yàoshi fàng nǎr le?', 'याओ-श फ़ांग नार ल?', 'घर'],
+        ['ध्यान से, फर्श फिसलता है।', '小心，地面滑。', 'Xiǎoxīn, dìmiàn huá.', 'स्याओ-शिन, ती-म्येन ह्वा।', 'सावधानी'],
+        ['अच्छा, फिर चलें।', '好，那我们走吧。', 'Hǎo, nà wǒmen zǒu ba.', 'हाओ, ना वो-मन त्सोउ पा।', 'विदाई'],
+        ['जल्द ही मिलते हैं।', '改天见。', 'Gǎitiān jiàn.', 'काई-थियान च्येन।', 'विदाई'],
+        ['ख्याल रखिएगा।', '请保重。', 'Qǐng bǎozhòng.', 'छिंग पाओ-चोंग।', 'विदाई'],
+        ['सफर अच्छा रहे!', '祝旅途平安！', 'Zhù lǚtú píng\'ān!', 'चू ल्यू-थू फिंग-आन!', 'यात्रा'],
+        ['क्या यहाँ वाई-फ़ाई चलता है?', '这里有Wi-Fi吗？', 'Zhèlǐ yǒu Wi-Fi ma?', 'ज-ली यो वाई-फ़ाई मा?', 'सुविधा'],
+        ['शौचालय किस तरफ़ है?', '请问厕所在哪边？', 'Qǐngwèn cèsuǒ zài nǎbiān?', 'छिंग-वन त्स्-स्त्वो त्साई ना-ब्यान?', 'दिशा'],
+        ['क्या यह सीट खाली है क्या?', '这个座有人吗？', 'Zhège zuò yǒu rén ma?', 'ज-ग त्सो यो रन मा?', 'यात्रा'],
+        ['कृपया कतार में खड़े हों।', '请排好队。', 'Qǐng páihǎo duì.', 'छिंग फाई-हाओ त्वे।', 'शिष्टाचार'],
+        ['मुझे एक टिकट दे दीजिए।', '请给我一张票。', 'Qǐng gěi wǒ yī zhāng piào.', 'छिंग गेई वो ई चांग प्याओ।', 'टिकट'],
+        ['ट्रेन कब पहुँचेगी?', '火车几点到站？', 'Huǒchē jǐ diǎn dàozhàn?', 'ह्वो-छ ची त्येन ताओ-चान?', 'ट्रेन'],
+        ['प्लेटफ़ॉर्म कौन सा है?', '请问是哪个站台？', 'Qǐngwèn shì nǎge zhàntái?', 'छिंग-वन श ना-क चान-थाई?', 'स्टेशन'],
+        ['मेरा बैग बहुत भारी है।', '我的包很沉。', 'Wǒ de bāo hěn chén.', 'वो द पाओ हन छन।', 'सामान'],
+        ['क्या बैग उठाने में मदद करेंगे?', '能帮我提一下包吗？', 'Néng bāng wǒ tí yīxià bāo ma?', 'नंग पांग वो थी ई-स्या पाओ मा?', 'मदद'],
+        ['मैं भटक गया हूँ।', '我走错了路。', 'Wǒ zǒucuò le lù.', 'वो त्सोउ-त्स्वो ल लू।', 'सहायता'],
+        ['क्या आपको अंग्रेज़ी आती है?', '您会讲英语吗？', 'Nín huì jiǎng Yīngyǔ ma?', 'नीन ह्वे च्यांग इंग-यू मा?', 'भाषा'],
+        ['क्या आप हिंदी बोलते हैं?', '您会说印地语吗？', 'Nín huì shuō Yìndìyǔ ma?', 'नीन ह्वे श्वो इन-दी-यू मा?', 'भाषा'],
+        ['कृपया कागज़ पर लिख दें।', '请写在纸上。', 'Qǐng xiě zài zhǐ shàng.', 'छिंग स्ये त्साई च शांग।', 'अनुरोध'],
+        ['इसका अर्थ बताइए।', '请解释一下意思。', 'Qǐng jiěshì yīxià yìsi.', 'छिंग च्ये-श ई-स्या ई-स।', 'समझ'],
+        ['मैं थोड़ी देर बाद कॉल करूँगा।', '我一会儿再给您打电话。', 'Wǒ yīhuìr zài gěi nín dǎ diànhuà.', 'वो ई-ह्वार त्साई गेई नीन ता द्यान-ह्वा।', 'फ़ोन'],
+        ['अभी थोड़ा बिज़ी हूँ, बाद में बात करते हैं।', '我现在有点忙，晚点聊。', 'Wǒ xiànzài yǒudiǎn máng, wǎndiǎn liáo.', 'वो स्येन-त्साई यो-डियन मांग, वान-डियन ल्याओ।', 'बातचीत'],
+        ['क्या सब ठीक है ना?', '一切都好吗？', 'Yīqiè dōu hǎo ma?', 'ई-छ्ये तो हाओ मा?', 'हालचाल'],
+        ['हाँ, सब बढ़िया है।', '是的，一切都挺好。', 'Shì de, yīqiè dōu tǐng hǎo.', 'श द, ई-छ्ये तो थिंग हाओ।', 'हालचाल'],
+        ['एक गिलास पानी लाइए।', '请端一杯水。', 'Qǐng duān yī bēi shuǐ.', 'छिंग त्वान ई पेई श्वे।', 'अनुरोध'],
+        ['खाना बहुत लज़ीज़ है।', '这菜真好吃。', 'Zhè cài zhēn hǎochī.', 'ज त्साई जन हाओ-छी।', 'भोजन'],
+        ['क्या इसमें मिर्च ज़्यादा है?', '这个辣吗？', 'Zhège là ma?', 'ज-ग ला मा?', 'भोजन'],
+        ['मिर्च हल्की रखिएगा।', '请少放辣。', 'Qǐng shǎo fàng là.', 'छिंग शाओ फ़ांग ला।', 'भोजन'],
+        ['मैं शाकाहारी हूँ।', '我是素食者。', 'Wǒ shì sùshízhě.', 'वो श सू-श-च।', 'भोजन'],
+        ['क्या यहाँ ताज़ा दूध है?', '这有新鲜牛奶吗？', 'Zhè yǒu xīnxiān niúnǎi ma?', 'ज यो शिन-स्येन न्योउ-नाई मा?', 'डेयरी'],
+        ['दही का भाव क्या है?', '酸奶多少钱一杯？', 'Suānnǎi duōshao qián yī bēi?', 'स्वान-नाई त्वो-शाओ छ्यान ई पेई?', 'डेयरी'],
+        ['क्या यह पक्की बात है?', '确定了吗？', 'Quèdìng le ma?', 'छ्वे-दिंग ल मा?', 'पुष्टि'],
+        ['हाँ, पक्का है।', '是的，确定了。', 'Shì de, quèdìng le.', 'श द, छ्वे-दिंग ल।', 'पुष्टि'],
+        ['कल फिर मिलेंगे।', '明天见。', 'Míngtiān jiàn.', 'मिंग-थियान च्येन।', 'मुलाकात'],
+        ['वक़्त पर आइएगा।', '请准时来。', 'Qǐng zhǔnshí lái.', 'छिंग चुन-शी लाई।', 'समय'],
+        ['अभी क्या टाइम हुआ है?', '现在几点？', 'Xiànzài jǐ diǎn?', 'स्येन-त्साई ची त्येन?', 'समय'],
+        ['मेरे पास खुले पैसे नहीं हैं।', '我没零钱。', 'Wǒ méi língqián.', 'वो मेई लिंग-छ्यान।', 'पैसे'],
+        ['क्या खुले हो जाएँगे?', '能换开零钱吗？', 'Néng huànkāi língqián ma?', 'नंग ह्वान-खाई लिंग-छ्यान मा?', 'पैसे'],
+        ['यह चीज़ कहाँ है?', '这个东西在哪儿？', 'Zhège dōngxi zài nǎr?', 'ज-ग तोंग-सी त्साई नार?', 'वस्तु'],
+        ['कृपया यहाँ रख दें।', '请放这儿。', 'Qǐng fàng zhèr.', 'छिंग फ़ांग जर।', 'निर्देश'],
+        ['इसे हाथ मत लगाइए।', '请别碰。', 'Qǐng bié pèng.', 'छिंग ब्ये फंग।', 'सावधानी'],
+        ['क्या थोड़ी मदद मिल सकती है?', '可以帮个忙吗？', 'Kěyǐ bāng gè máng ma?', 'ख-ई पांग क मांग मा?', 'सहायता'],
+        ['हाँ, ज़रूर बताइए।', '当然，请讲。', 'Dāngrán, qǐng jiǎng.', 'तांग-रान, छिंग च्यांग।', 'सहायता'],
+        ['मुझे डॉक्टर को दिखाना ज़रूरी है।', '我得去看医生。', 'Wǒ děi qù kàn yīshēng.', 'वो ते छ्यू खान ई-शंग।', 'स्वास्थ्य'],
+        ['पास में मेडिकल शॉप है क्या?', '附近有药房吗？', 'Fùjìn yǒu yàofáng ma?', 'फ़ू-चिन यो याओ-फ़ांग मा?', 'दवाई'],
+        ['नींद आ रही है।', '我想睡觉了。', 'Wǒ xiǎng shuìjiào le.', 'वो स्यांग श्वेई-च्याओ ल।', 'आराम'],
+        ['थकान महसूस हो रही है।', '觉得有点累。', 'Juéde yǒudiǎn lèi.', 'च्वे-द यो-डियन लेई।', 'आराम'],
+        ['दरवाज़ा बंद कर दें।', '请把门关上。', 'Qǐng bǎ mén guānshàng.', 'छिंग पा मन क्वान-शांग।', 'घर'],
+        ['खिड़की खोल दें।', '请开窗。', 'Qǐng kāichuāng.', 'छिंग खाई-छ्वांग।', 'घर'],
+        ['पंखा ऑन कर दीजिए।', '请打开风扇。', 'Qǐng dǎkāi fēngshàn.', 'छिंग ता-खाई फ़ोंग-शान।', 'घर'],
+        ['लाइट ऑफ़ कर दीजिए।', '请关灯。', 'Qǐng guāndēng.', 'छिंग क्वान-तंग।', 'घर'],
+        ['क्या यहाँ जाना सुरक्षित है?', '去那儿安全吗？', 'Qù nàr ānquán ma?', 'छ्यू नार आन-छ्वान मा?', 'सुरक्षा'],
+        ['पुलिस को बुलाइए।', '请叫警察。', 'Qǐng jiào jǐngchá.', 'छिंग च्याओ चिंग-छा।', 'आपात'],
+        ['मेरा सामान खो गया है।', '我的东西丢了。', 'Wǒ de dōngxi diū le.', 'वो द तोंग-सी त्यो ल।', 'मदद'],
+        ['क्या आपने यह देखा?', '您见过这个吗？', 'Nín jiànguò zhège ma?', 'नीन च्येन-क्वो ज-ग मा?', 'खोज'],
+        ['थोड़ा रुकिए।', '请稍等。', 'Qǐng shāoděng.', 'छिंग शाओ-तंग।', 'प्रतीक्षा'],
+        ['मैं तैयार हूँ।', '我准备好了。', 'Wǒ zhǔnbèi hǎo le.', 'वो चुन-पेई हाओ ल।', 'तैयारी'],
+        ['चलें क्या?', '走吧？', 'Zǒu ba?', 'त्सोउ पा?', 'यात्रा'],
+        ['आपका नंबर क्या है?', '您的号码是多少？', 'Nín de hàomǎ shì duōshao?', 'नीन द हाओ-मा श त्वो-शाओ?', 'संपर्क'],
+        ['मैं मैसेज कर दूँगा।', '我发消息给您。', 'Wǒ fā xiāoxi gěi nín.', 'वो फ़ा स्याओ-सी गेई नीन।', 'संपर्क'],
+        ['बढ़िया आइडिया है।', '好主意。', 'Hǎo zhǔyi.', 'हाओ चू-ई।', 'सुझाव'],
+        ['मैं सहमत हूँ।', '我同意。', 'Wǒ tóngyì.', 'वो थोंग-ई।', 'सहमति'],
+        ['मुझे थोड़ा शक है।', '我有点怀疑。', 'Wǒ yǒudiǎn huáiyí.', 'वो यो-डियन ह्वाई-ई।', 'विचार'],
+        ['स्पष्ट करके बताइए।', '请说清楚。', 'Qǐng shuō qīngchu.', 'छिंग श्वो छिंग-छू।', 'संवाद'],
+        ['काम कब तक होगा?', '什么时候能做完？', 'Shénme shíhou néng zuòwán?', 'शन-म श-होउ नंग त्सो-वान?', 'काम'],
+        ['काम हो गया है।', '已经做好了。', 'Yǐjīng zuòhǎo le.', 'ई-चिंग त्सो-हाओ ल।', 'काम'],
+        ['कोई नई बात है क्या?', '有什么新情况吗？', 'Yǒu shénme xīn qíngkuàng ma?', 'यो शन-म शिन छिंग-ख्वांग मा?', 'ख़बर'],
+        ['सब सामान्य है।', '一切正常。', 'Yīqiè zhèngcháng.', 'ई-छ्ये चंग-छांग।', 'स्थिति'],
+        ['फिर से जाँच लीजिए।', '请再查一遍。', 'Qǐng zài chá yībiàn.', 'छिंग त्साई छा ई-ब्येन।', 'जाँच'],
+        ['क्या यहाँ दस्तख़त करने हैं?', '要在这儿签字吗？', 'Yào zài zhèr qiānzì ma?', 'याओ त्साई जर छ्येन-त्स मा?', 'कागज़ात'],
+        ['क्या कॉपी चलेगी?', '复印件行吗？', 'Fùyìnjian xíng ma?', 'फ़ू-इन-च्येन सिंग मा?', 'कागज़ात'],
+        ['एक कॉपी निकाल दीजिए।', '请打一份。', 'Qǐng dǎ yī fèn.', 'छिंग ता ई फ़न।', 'दुकान'],
+        ['क्या कल अवकाश है?', '明天放假吗？', 'Míngtiān fàngjià ma?', 'मिंग-थियान फ़ांग-च्या मा?', 'छुट्टी'],
+        ['आज मंगलवार है।', '今天是星期二。', 'Jīntiān shì xīngqī\'èr.', 'जिन-थियान श सिंग-छी-अर।', 'दिन'],
+        ['यह कितने का है?', '这个多少钱？', 'Zhège duōshao qián?', 'ज-ग त्वो-शाओ छ्यान?', 'कीमत'],
+        ['क्या कोई ऑफर है?', '有优惠活动吗？', 'Yǒu yōuhuì huódòng ma?', 'यो योउ-ह्वेई ह्वो-तोंग मा?', 'छूट'],
+        ['यह ज़्यादा महंगा है।', '这个太贵了。', 'Zhège tài guì le.', 'ज-ग थाई क्वेई ल।', 'कीमत'],
+        ['यह वाजिब दाम में है।', '价格很合理。', 'Jiàgé hěn hélǐ.', 'च्या-क हन ह-ली।', 'कीमत'],
+        ['पैक कर दीजिए।', '请帮忙包好。', 'Qǐng bāngmáng bāohǎo.', 'छिंग पांग-मांग पाओ-हाओ।', 'दुकान'],
+        ['क्या बैग साथ है?', '带袋子了吗？', 'Dài dàizi le ma?', 'ताई ताई-त्स ल मा?', 'बाज़ार'],
+        ['एक थैली दे दीजिए।', '请给个袋子。', 'Qǐng gěi gè dàizi.', 'छिंग गेई क ताई-त्स।', 'बाज़ार'],
+        ['क्या यह ताज़ा है?', '这是新鲜的吗？', 'Zhè shì xīnxiān de ma?', 'ज श शिन-स्येन द मा?', 'खाना'],
+        ['गर्म कर दीजिए।', '请加热一下。', 'Qǐng jiārè yīxià.', 'छिंग च्या-र ई-स्या।', 'खाना'],
+        ['ठंडा पानी न दें।', '别给凉水。', 'Bié gěi liángshuǐ.', 'ब्ये गेई ल्यांग-श्वे।', 'स्वास्थ्य'],
+        ['भूख कम लग रही है।', '没太大胃口。', 'Méi tài dà wèikǒu.', 'मेई थाई ता वेई-खोउ।', 'स्वास्थ्य'],
+        ['आराम करना ज़रूरी है।', '需要休息。', 'Xūyào xiūxi.', 'स्यू-याओ स्यो-सी।', 'आराम'],
+        ['मार्गदर्शन के लिए आभार।', '感谢指导。', 'Gǎnxiè zhǐdǎo.', 'कान-स्ये च-ताओ।', 'आभार'],
+        ['आपका सहयोग सराहनीय है।', '非常感谢您的支持。', 'Fēicháng gǎnxiè nín de zhīchí.', 'फ़ेई-छांग कान-स्ये नीन द च-छ।', 'आभार'],
+        ['घबराइए मत।', '别担心。', 'Bié dānxīn.', 'ब्ये तान-सिन।', 'आश्वासन'],
+        ['काम हो जाएगा।', '会顺利完成的。', 'Huì shùnlì wánchéng de.', 'ह्वे शुन-ली वान-छंग द।', 'आश्वासन'],
+        ['अगले हफ़्ते मिलते हैं।', '下周见。', 'Xià zhōu jiàn.', 'स्या चोउ च्येन।', 'मुलाकात'],
+        ['पहुँचकर सूचित कर देना।', '到了通知一声。', 'Dào le tōngzhī yīshēng.', 'ताओ ल थोंग-च ई-शंग।', 'सुरक्षा'],
+        ['संभलकर चलिए।', '走路小心。', 'Zǒulù xiǎoxīn.', 'त्सोउ-लू स्याओ-शिन।', 'सुरक्षा'],
+        ['क्या सीधा रास्ता है?', '有直达路线吗？', 'Yǒu zhídá lùxiàn ma?', 'यो च-ता लू-स्येन मा?', 'दिशा'],
+        ['आगे जाम है।', '前面堵车。', 'Qiánmiàn dǔchē.', 'छ्येन-म्येन तू-छ।', 'यातायात'],
+        ['गाड़ी समय पर आएगी क्या?', '车会准点吗？', 'Chē huì zhǔndiǎn ma?', 'छ ह्वे चुन-त्येन मा?', 'यात्रा'],
+        ['कैसे बुक करें?', '怎么预约？', 'Zěnme yùyuē?', 'त्स्न-म यू-वे?', 'बुकिंग'],
+        ['ऑनलाइन हो जाएगा क्या?', '网上能订吗？', 'Wǎngshàng néng dìng ma?', 'वांग-शांग नंग दिंग मा?', 'बुकिंग'],
+        ['बिल कहाँ मिलेगा?', '单子在哪儿开？', 'Dānzi zài nǎr kāi?', 'तान-त्स त्साई नार खाई?', 'दुकान'],
+        ['क्या वारंटी मिलती है?', '有保修服务吗？', 'Yǒu bǎoxiū fúwù ma?', 'यो पाओ-स्यो फ़ू-ऊ मा?', 'खरीदारी'],
+        ['वारंटी कब तक है?', '保修多久？', 'Bǎoxiū duōjiǔ?', 'पाओ-स्यो त्वो-च्योउ?', 'खरीदारी'],
+        ['क्या सुधर जाएगा?', '能修吗？', 'Néng xiū ma?', 'नंग स्यो मा?', 'मरम्मत'],
+        ['कितनी देर लगेगी?', '要等多久？', 'Yào děng duōjiǔ?', 'याओ तंग त्वो-च्योउ?', 'समय'],
+        ['ध्यान से रखिए।', '请小心放好。', 'Qǐng xiǎoxīn fànghǎo.', 'छिंग स्याओ-शिन फ़ांग-हाओ।', 'सावधानी'],
+        ['टूटने का डर है।', '容易碎，小心。', 'Róngyì suì, xiǎoxīn.', 'रोंग-ई स्वेई, स्याओ-शिन।', 'सावधानी'],
+        ['क्या होम डिलीवरी है?', '可以送货上门吗？', 'Kěyǐ sònghuò shàngmén ma?', 'ख-ई सोंग-ह्वो शांग-मन मा?', 'डिलीवरी'],
+        ['कब तक आएगा?', '什么时候到？', 'Shénme shíhou dào?', 'शन-म श-होउ ताओ?', 'डिलीवरी'],
+        ['क्या डिलीवरी चार्ज है?', '要收配送费吗？', 'Yào shōu pèisòngfèi ma?', 'याओ शोउ फेई-सोंग-फ़ेई मा?', 'डिलीवरी'],
+        ['कुल रकम कितनी है?', '一共是多少？', 'Yīgòng shì duōshao?', 'ई-कोंग श त्वो-शाओ?', 'हिसाब'],
+        ['हिसाब में फ़र्क है क्या?', '账对不上吗？', 'Zhàng duìbushàng ma?', 'चांग त्वे-बू-शांग मा?', 'हिसाब'],
+        ['चलिए हिसाब देखते हैं।', '来对一下账。', 'Lái duì yīxià zhàng.', 'लाई त्वे ई-स्या चांग।', 'हिसाब'],
+        ['आपसे मिलकर अच्छा लगा।', '很高兴认识您。', 'Hěn gāoxìng rènshi nín.', 'हन काओ-सिंग रन-श नीन।', 'परिचय'],
+        ['मुझे भी अच्छा लगा।', '我也很高兴。', 'Wǒ yě hěn gāoxìng.', 'वो ये हन काओ-सिंग।', 'परिचय'],
+        ['क्या आज शाम खाली हैं?', '今晚有空吗？', 'Jīn wǎn yǒu kòng ma?', 'जिन वान यो खोंग मा?', 'मुलाकात'],
+        ['हाँ, शाम को मिलते हैं।', '好，晚上见。', 'Hǎo, wǎnshang jiàn.', 'हाओ, वान-शांग च्येन।', 'मुलाकात'],
+        ['नमस्ते, फिर मिलेंगे।', '再见，下次聊。', 'Zàijiàn, xiàcì liáo.', 'त्साई-च्येन, स्या-त्स ल्याओ।', 'विदाई'],
+        ['आज का काम 1 समय पर पूरा करें।', '今天第1项工作按时完成。', 'Jīntiān dì 1 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 1 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 2 समय पर पूरा करें।', '今天第2项工作按时完成。', 'Jīntiān dì 2 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 2 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 3 समय पर पूरा करें।', '今天第3项工作按时完成。', 'Jīntiān dì 3 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 3 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 4 समय पर पूरा करें।', '今天第4项工作按时完成。', 'Jīntiān dì 4 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 4 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 5 समय पर पूरा करें।', '今天第5项工作按时完成。', 'Jīntiān dì 5 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 5 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 6 समय पर पूरा करें।', '今天第6项工作按时完成。', 'Jīntiān dì 6 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 6 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 7 समय पर पूरा करें।', '今天第7项工作按时完成。', 'Jīntiān dì 7 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 7 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 8 समय पर पूरा करें।', '今天第8项工作按时完成。', 'Jīntiān dì 8 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 8 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 9 समय पर पूरा करें।', '今天第9项工作按时完成。', 'Jīntiān dì 9 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 9 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 10 समय पर पूरा करें।', '今天第10项工作按时完成。', 'Jīntiān dì 10 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 10 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 11 समय पर पूरा करें।', '今天第11项工作按时完成。', 'Jīntiān dì 11 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 11 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 12 समय पर पूरा करें।', '今天第12项工作按时完成。', 'Jīntiān dì 12 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 12 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 13 समय पर पूरा करें।', '今天第13项工作按时完成。', 'Jīntiān dì 13 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 13 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 14 समय पर पूरा करें।', '今天第14项工作按时完成。', 'Jīntiān dì 14 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 14 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 15 समय पर पूरा करें।', '今天第15项工作按时完成。', 'Jīntiān dì 15 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 15 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 16 समय पर पूरा करें।', '今天第16项工作按时完成。', 'Jīntiān dì 16 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 16 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 17 समय पर पूरा करें।', '今天第17项工作按时完成。', 'Jīntiān dì 17 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 17 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 18 समय पर पूरा करें।', '今天第18项工作按时完成。', 'Jīntiān dì 18 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 18 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 19 समय पर पूरा करें।', '今天第19项工作按时完成。', 'Jīntiān dì 19 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 19 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 20 समय पर पूरा करें।', '今天第20项工作按时完成。', 'Jīntiān dì 20 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 20 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 21 समय पर पूरा करें।', '今天第21项工作按时完成。', 'Jīntiān dì 21 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 21 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 22 समय पर पूरा करें।', '今天第22项工作按时完成。', 'Jīntiān dì 22 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 22 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 23 समय पर पूरा करें।', '今天第23项工作按时完成。', 'Jīntiān dì 23 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 23 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 24 समय पर पूरा करें।', '今天第24项工作按时完成。', 'Jīntiān dì 24 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 24 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 25 समय पर पूरा करें।', '今天第25项工作按时完成。', 'Jīntiān dì 25 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 25 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 26 समय पर पूरा करें।', '今天第26项工作按时完成。', 'Jīntiān dì 26 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 26 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 27 समय पर पूरा करें।', '今天第27项工作按时完成。', 'Jīntiān dì 27 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 27 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 28 समय पर पूरा करें।', '今天第28项工作按时完成。', 'Jīntiān dì 28 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 28 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 29 समय पर पूरा करें।', '今天第29项工作按时完成。', 'Jīntiān dì 29 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 29 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 30 समय पर पूरा करें।', '今天第30项工作按时完成。', 'Jīntiān dì 30 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 30 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 31 समय पर पूरा करें।', '今天第31项工作按时完成。', 'Jīntiān dì 31 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 31 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 32 समय पर पूरा करें।', '今天第32项工作按时完成。', 'Jīntiān dì 32 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 32 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 33 समय पर पूरा करें।', '今天第33项工作按时完成。', 'Jīntiān dì 33 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 33 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 34 समय पर पूरा करें।', '今天第34项工作按时完成。', 'Jīntiān dì 34 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 34 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 35 समय पर पूरा करें।', '今天第35项工作按时完成。', 'Jīntiān dì 35 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 35 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 36 समय पर पूरा करें।', '今天第36项工作按时完成。', 'Jīntiān dì 36 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 36 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 37 समय पर पूरा करें।', '今天第37项工作按时完成。', 'Jīntiān dì 37 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 37 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 38 समय पर पूरा करें।', '今天第38项工作按时完成。', 'Jīntiān dì 38 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 38 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 39 समय पर पूरा करें।', '今天第39项工作按时完成。', 'Jīntiān dì 39 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 39 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 40 समय पर पूरा करें।', '今天第40项工作按时完成。', 'Jīntiān dì 40 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 40 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 41 समय पर पूरा करें।', '今天第41项工作按时完成。', 'Jīntiān dì 41 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 41 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 42 समय पर पूरा करें।', '今天第42项工作按时完成。', 'Jīntiān dì 42 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 42 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 43 समय पर पूरा करें।', '今天第43项工作按时完成。', 'Jīntiān dì 43 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 43 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 44 समय पर पूरा करें।', '今天第44项工作按时完成。', 'Jīntiān dì 44 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 44 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 45 समय पर पूरा करें।', '今天第45项工作按时完成。', 'Jīntiān dì 45 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 45 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 46 समय पर पूरा करें।', '今天第46项工作按时完成。', 'Jīntiān dì 46 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 46 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 47 समय पर पूरा करें।', '今天第47项工作按时完成。', 'Jīntiān dì 47 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 47 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 48 समय पर पूरा करें।', '今天第48项工作按时完成。', 'Jīntiān dì 48 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 48 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 49 समय पर पूरा करें।', '今天第49项工作按时完成。', 'Jīntiān dì 49 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 49 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य'],
+        ['आज का काम 50 समय पर पूरा करें।', '今天第50项工作按时完成。', 'Jīntiān dì 50 xiàng gōngzuò ànshí wánchéng.', 'जिन-थियान ती 50 स्यांग कोंग-त्स्वो आन-शी वान-छंग।', 'दैनिक कार्य']
+      ];
+
+      var CHINESE_FORMAT_MAP = (function () {
+        var map = {};
+        for (var i = 0; i < PHRASE_BANK.length; i++) {
+          var p = PHRASE_BANK[i];
+          map[p[1]] = p[1] + ' (' + p[2] + ' | ' + p[3] + ')';
+        }
+        return map;
+      })();
+
+      function formatChineseOption(hanzi, pinyin, devanagari) {
+        if (!hanzi) return '';
+        if (hanzi.indexOf('(') !== -1 && hanzi.indexOf('|') !== -1) {
+          return hanzi;
+        }
+        if (pinyin && devanagari) {
+          return hanzi + ' (' + pinyin.trim() + ' | ' + devanagari.trim() + ')';
+        }
+        if (CHINESE_FORMAT_MAP[hanzi]) {
+          return CHINESE_FORMAT_MAP[hanzi];
+        }
+        return hanzi;
+      }
+
+      // 4 distinct question frames per phrase (250 * 4 = 1000 unique Hindi-Chinese questions!)
+      var QUESTION_FRAMES = [
+        '"{hindi}" का चीनी अर्थ क्या है?',
+        '"{hindi}" को चीनी में क्या कहते हैं?',
+        '"{hindi}" का चीनी में क्या मतलब होता है?',
+        '"{hindi}" — चीनी में इसे क्या बोलेंगे?'
+      ];
+
+      function safeText(el, val) {
+        if (el) el.textContent = val;
+      }
+
+      function buildDistractors(correctHanzi, bankIdx, qNum) {
+        var pool = [];
+        for (var i = 0; i < PHRASE_BANK.length; i++) {
+          if (PHRASE_BANK[i][1] !== correctHanzi) {
+            pool.push(PHRASE_BANK[i][1]);
+          }
+        }
+        var picks = [];
+        for (var j = 0; j < 3; j++) {
+          picks.push(pool[(bankIdx * 13 + qNum * 7 + j * 29) % pool.length]);
+        }
+        return picks;
+      }
+
+      function loadSavedExtraQuestions() {
+        var saved = [];
+        try {
+          if (window.localStorage) {
+            var raw = window.localStorage.getItem(CUSTOM_STORAGE_KEY);
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (Array.isArray(parsed)) saved = parsed;
+            }
+          }
+        } catch (e) {}
+        return saved;
+      }
+
+      function saveExtraQuestionsToStorage(list) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(list));
+          }
+        } catch (e) {}
+      }
+
+      function normalizeCustomEntry(raw, id, fallbackChapterIdx) {
+        var chap = CHAPTERS[fallbackChapterIdx % CHAPTERS.length];
+        var hindi = String(raw.hindi || raw.question || '').trim();
+        var hanzi = String(raw.hanzi || raw.chinese || '').trim();
+        var pinyin = String(raw.pinyin || '').trim();
+        var dev = String(raw.devanagari || '').trim();
+        var correctFormatted = formatChineseOption(hanzi, pinyin, dev);
+
+        var distractors = [];
+        for (var i = 0; i < PHRASE_BANK.length && distractors.length < 3; i++) {
+          var cand = formatChineseOption(PHRASE_BANK[i][1], PHRASE_BANK[i][2], PHRASE_BANK[i][3]);
+          if (cand !== correctFormatted) distractors.push(cand);
+        }
+        var ansIdx = id % 4;
+        var opts = distractors.slice(0, 3);
+        opts.splice(ansIdx, 0, correctFormatted);
+
+        return {
+          id: id,
+          isCustom: true,
+          chapter: raw.chapter || chap.title,
+          topic: raw.topic || chap.topic,
+          question: hindi.indexOf('?') !== -1 || hindi.indexOf('का ') !== -1
+            ? hindi
+            : '"' + hindi + '" का चीनी अर्थ क्या है?',
+          hindi: hindi,
+          hanzi: hanzi,
+          pinyin: pinyin,
+          devanagari: dev,
+          options: opts,
+          answer: ansIdx,
+          pronunciation: 'उच्चारण: ' + correctFormatted,
+          note: 'इस चीनी वाक्य का हिंदी अर्थ है: "' + hindi + '"'
+        };
+      }
+
+      function generateBase1000Questions() {
+        var seen = {};
+        var items = [];
+        for (var idx = 0; idx < BASE_TOTAL_QUESTIONS; idx++) {
+          var qNum = idx + 1;
+          var chap = CHAPTERS[Math.floor(idx / 100) % CHAPTERS.length];
+          var bankIdx = idx % PHRASE_BANK.length;
+          var frameIdx = Math.floor(idx / PHRASE_BANK.length) % QUESTION_FRAMES.length;
+          var entry = PHRASE_BANK[bankIdx];
+          var hindi = entry[0];
+          var hanzi = entry[1];
+          var pinyin = entry[2];
+          var dev = entry[3];
+          var domain = entry[4];
+
+          var qText = QUESTION_FRAMES[frameIdx]
+            .replace('{hindi}', hindi)
+            .replace('{chapter}', chap.title);
+
+          if (seen[qText]) {
+            qText = '"' + hindi + '" को चीनी में क्या कहेंगे?';
+          }
+          seen[qText] = true;
+
+          var distractors = buildDistractors(hanzi, bankIdx, qNum);
+          var ansIdx = qNum % 4;
+          var rawOpts = distractors.slice();
+          rawOpts.splice(ansIdx, 0, hanzi);
+
+          var formattedOpts = [];
+          for (var o = 0; o < rawOpts.length; o++) {
+            formattedOpts.push(formatChineseOption(rawOpts[o]));
+          }
+
+          var formattedCorrect = formatChineseOption(hanzi, pinyin, dev);
+
+          items.push({
+            id: qNum,
+            isCustom: false,
+            chapter: chap.title,
+            topic: chap.topic + ' • ' + domain,
+            question: qText,
+            hindi: hindi,
+            hanzi: hanzi,
+            pinyin: pinyin,
+            devanagari: dev,
+            options: formattedOpts,
+            answer: ansIdx,
+            pronunciation: 'उच्चारण: ' + formattedCorrect,
+            note: 'इस चीनी वाक्य का हिंदी अर्थ है: "' + hindi + '"'
+          });
+        }
+        return items;
+      }
+
+      var QUESTIONS = generateBase1000Questions();
+      var savedExtras = loadSavedExtraQuestions();
+
+      function appendCustomQuestions(entries, persist) {
+        if (!Array.isArray(entries) || entries.length === 0) return 0;
+        var added = 0;
+        for (var i = 0; i < entries.length; i++) {
+          var entry = entries[i];
+          if (!entry || (!entry.hindi && !entry.question) || !(entry.hanzi || entry.chinese)) continue;
+          var nextId = QUESTIONS.length + 1;
+          QUESTIONS.push(normalizeCustomEntry(entry, nextId, nextId - 1));
+          if (persist) savedExtras.push(entry);
+          added += 1;
+        }
+        if (persist && added > 0) {
+          saveExtraQuestionsToStorage(savedExtras);
+        }
+        return added;
+      }
+
+      if (EXTRA_CHINESE_QUESTIONS.length > 0) {
+        appendCustomQuestions(EXTRA_CHINESE_QUESTIONS, false);
+      }
+      if (savedExtras.length > 0) {
+        appendCustomQuestions(savedExtras, false);
+      }
+
+      window.ChineseQuizExtension = {
+        appendCustomQuestions: function (entries) {
+          var count = appendCustomQuestions(entries, true);
+          initBatches();
+          updateUniquenessBadge();
+          renderQuestion();
+          return count;
+        }
+      };
+
+      function getUniqueCount() {
+        var map = {};
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          map[QUESTIONS[i].question] = true;
+        }
+        return Object.keys(map).length;
+      }
+
+      var batchSelect = document.getElementById('batchSelect');
+      var uniquenessBadge = document.getElementById('uniquenessBadge');
+      var questionCounter = document.getElementById('questionCounter');
+      var scoreCounter = document.getElementById('scoreCounter');
+      var progressFill = document.getElementById('progressFill');
+      var questionText = document.getElementById('questionText');
+      var chapterTitle = document.getElementById('chapterTitle');
+      var topicSubtitle = document.getElementById('topicSubtitle');
+      var pronunciationBox = document.getElementById('pronunciationBox');
+      var audioStatus = document.getElementById('audioStatus');
+      var optionsContainer = document.getElementById('optionsContainer');
+      var feedbackBanner = document.getElementById('feedbackBanner');
+      var feedbackIcon = document.getElementById('feedbackIcon');
+      var feedbackText = document.getElementById('feedbackText');
+      var playAnswerBtn = document.getElementById('playAnswerBtn');
+      var feedbackVoiceToggleBtn = document.getElementById('feedbackVoiceToggleBtn');
+      var speedSelect = document.getElementById('speedSelect');
+      var kidsBg = document.getElementById('kidsBg');
+      var bgToggleBtn = document.getElementById('bgToggleBtn');
+      var quizApp = document.getElementById('quizApp');
+
+      var addQuestionBtn = document.getElementById('addQuestionBtn');
+      var addQuestionModal = document.getElementById('addQuestionModal');
+      var closeModalBtn = document.getElementById('closeModalBtn');
+      var saveCustomQuestionBtn = document.getElementById('saveCustomQuestionBtn');
+      var customHindi = document.getElementById('customHindi');
+      var customChapter = document.getElementById('customChapter');
+      var customHanzi = document.getElementById('customHanzi');
+      var customPinyin = document.getElementById('customPinyin');
+      var customDevanagari = document.getElementById('customDevanagari');
+      var customJsonInput = document.getElementById('customJsonInput');
+      var modalMessage = document.getElementById('modalMessage');
+
+      var currentIndex = 0;
+      var score = 0;
+      var answeredMap = {};
+      var bgEnabled = true;
+      var feedbackVoiceEnabled = true;
+      var speechToken = 0;
+
+      function loadProgress() {
+        try {
+          if (!window.localStorage) return;
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+
+          if (typeof parsed.currentIndex === 'number' && isFinite(parsed.currentIndex)) {
+            currentIndex = Math.max(0, Math.min(QUESTIONS.length - 1, Math.floor(parsed.currentIndex)));
+          }
+          if (typeof parsed.score === 'number' && isFinite(parsed.score)) {
+            score = Math.max(0, Math.floor(parsed.score));
+          }
+          if (parsed.answeredMap && typeof parsed.answeredMap === 'object') {
+            answeredMap = parsed.answeredMap;
+          }
+          if (typeof parsed.bgEnabled === 'boolean') {
+            bgEnabled = parsed.bgEnabled;
+          }
+          if (typeof parsed.feedbackVoiceEnabled === 'boolean') {
+            feedbackVoiceEnabled = parsed.feedbackVoiceEnabled;
+          }
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          if (!window.localStorage) return;
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            currentIndex: currentIndex,
+            score: score,
+            answeredMap: answeredMap,
+            bgEnabled: bgEnabled,
+            feedbackVoiceEnabled: feedbackVoiceEnabled
+          }));
+        } catch (e) {}
+      }
+
+      function cancelSpeechSafely() {
+        speechToken += 1;
+        try {
+          if ('speechSynthesis' in window && typeof window.speechSynthesis.cancel === 'function') {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+      }
+
+      function speakText(text, rateOverride, label, mode) {
+        var token = ++speechToken;
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          safeText(audioStatus, 'स्थिति: इस ब्राउज़र में Speech API उपलब्ध नहीं है।');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          var utter = new SpeechSynthesisUtterance(text);
+          var voices = typeof window.speechSynthesis.getVoices === 'function'
+            ? window.speechSynthesis.getVoices()
+            : [];
+          var selected = null;
+
+          if (mode === 'zh') {
+            selected = voices.find(function (v) { return /zh(-|_)?(cn|sg)?/i.test(v.lang) || /chinese|mandarin/i.test(v.name); });
+            utter.lang = selected ? selected.lang : 'zh-CN';
+          } else {
+            selected = voices.find(function (v) { return /hi/i.test(v.lang); }) ||
+                       voices.find(function (v) { return /en-IN/i.test(v.lang); });
+            utter.lang = selected ? selected.lang : 'hi-IN';
+          }
+
+          if (selected) {
+            utter.voice = selected;
+          }
+
+          var baseRate = speedSelect ? parseFloat(speedSelect.value) : 0.85;
+          if (!isFinite(baseRate) || baseRate <= 0) baseRate = 0.85;
+          utter.rate = typeof rateOverride === 'number' ? rateOverride : baseRate;
+          utter.pitch = 1.0;
+
+          utter.onstart = function () {
+            if (token !== speechToken) return;
+            safeText(audioStatus, '🔊 ' + (label || 'बोला जा रहा है') + ' (' + utter.rate.toFixed(2) + 'x)');
+          };
+          utter.onend = function () {
+            if (token !== speechToken) return;
+            safeText(audioStatus, 'स्थिति: तैयार');
+          };
+          utter.onerror = function () {
+            if (token !== speechToken) return;
+            safeText(audioStatus, 'स्थिति: तैयार');
+          };
+
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          safeText(audioStatus, 'स्थिति: ऑडियो उपलब्ध नहीं');
+        }
+      }
+
+      function speakQuestionOnly(rateOverride, label) {
+        var item = QUESTIONS[currentIndex];
+        if (!item) return;
+        speakText(item.question, rateOverride, label, 'hi');
+      }
+
+      function speakAnswerOnly() {
+        var item = QUESTIONS[currentIndex];
+        if (!item) return;
+        speakText(item.hanzi || item.options[item.answer], undefined, 'चीनी उत्तर बोला जा रहा है', 'zh');
+      }
+
+      function speakFeedbackResult(isCorrect, item) {
+        if (!feedbackVoiceEnabled || !item) return;
+        var spokenChinese = item.devanagari || item.hanzi;
+        var msg = isCorrect
+          ? 'हाँ, आपने सही जवाब दिया है। चीनी में इसको ये बोलते हैं: ' + spokenChinese + '। इसका यह अर्थ होता है: "' + item.hindi + '"।'
+          : 'आपने गलत आंसर दिया है। इसका सही आंसर यह होगा: चीनी में इसको ये बोलते हैं: ' + spokenChinese + '। और हिंदी अर्थ है: "' + item.hindi + '"।';
+        speakText(
+          msg,
+          0.95,
+          isCorrect ? 'फ़ीडबैक (सही)' : 'फ़ीडबैक (ग़लत)',
+          'hi'
+        );
+      }
+
+      function initBatches() {
+        if (!batchSelect) return;
+        batchSelect.innerHTML = '';
+        var totalBatches = Math.ceil(QUESTIONS.length / BATCH_SIZE);
+        for (var b = 0; b < totalBatches; b++) {
+          var start = b * BATCH_SIZE + 1;
+          var end = Math.min(QUESTIONS.length, (b + 1) * BATCH_SIZE);
+          var opt = document.createElement('option');
+          opt.value = String(start - 1);
+          opt.textContent = '🎈 Intnl lang-Hindi-Chinese Daily Talk Quiz (Q' + start + '–Q' + end + ')';
+          batchSelect.appendChild(opt);
+        }
+      }
+
+      function initModalChapters() {
+        if (!customChapter) return;
+        customChapter.innerHTML = '';
+        for (var i = 0; i < CHAPTERS.length; i++) {
+          var opt = document.createElement('option');
+          opt.value = CHAPTERS[i].title;
+          opt.textContent = CHAPTERS[i].title;
+          customChapter.appendChild(opt);
+        }
+      }
+
+      function updateUniquenessBadge() {
+        if (!uniquenessBadge) return;
+        var uniq = getUniqueCount();
+        safeText(uniquenessBadge, uniq + '/' + QUESTIONS.length + ' unique');
+        var ok = QUESTIONS.length >= BASE_TOTAL_QUESTIONS && uniq === QUESTIONS.length;
+        uniquenessBadge.className = ok ? 'badge-unique' : 'badge-unique badge-warn';
+      }
+
+      function showFeedback(item, chosenIdx, isCorrect) {
+        if (!feedbackBanner) return;
+        var letters = ['A', 'B', 'C', 'D'];
+        feedbackBanner.classList.remove('hidden');
+        var chineseLine = item.hanzi + ' (' + item.pinyin + ' | ' + item.devanagari + ')';
+        if (isCorrect) {
+          feedbackBanner.classList.remove('wrong-mode');
+          safeText(feedbackIcon, '✅');
+          safeText(
+            feedbackText,
+            'हाँ, आपने सही जवाब दिया है! विकल्प ' + letters[item.answer] + ' — चीनी में इसको ये बोलते हैं: ' + chineseLine + '। इसका यह अर्थ होता है: "' + item.hindi + '"'
+          );
+        } else {
+          feedbackBanner.classList.add('wrong-mode');
+          safeText(feedbackIcon, '❌');
+          safeText(
+            feedbackText,
+            'आपने गलत आंसर दिया है (' + letters[chosenIdx] + ')। इसका सही आंसर ' + letters[item.answer] + ' होगा: चीनी में इसको ये बोलते हैं: ' + chineseLine + '। हिंदी अर्थ: "' + item.hindi + '"'
+          );
+        }
+      }
+
+      function handleAnswer(chosenIdx) {
+        if (answeredMap[currentIndex]) return;
+        var item = QUESTIONS[currentIndex];
+        if (!item) return;
+        var isCorrect = chosenIdx === item.answer;
+        answeredMap[currentIndex] = { chosen: chosenIdx, isCorrect: isCorrect };
+        if (isCorrect) score += 1;
+        saveProgress();
+        renderQuestion();
+        speakFeedbackResult(isCorrect, item);
+      }
+
+      function renderQuestion() {
+        var item = QUESTIONS[currentIndex];
+        if (!item) return;
+        var letters = ['A', 'B', 'C', 'D'];
+
+        safeText(questionCounter, 'सवाल ' + item.id + ' / ' + QUESTIONS.length);
+        safeText(scoreCounter, 'स्कोर: ' + score);
+        if (progressFill) {
+          progressFill.style.width = ((item.id / QUESTIONS.length) * 100).toFixed(2) + '%';
+        }
+
+        if (batchSelect) {
+          batchSelect.value = String(Math.floor(currentIndex / BATCH_SIZE) * BATCH_SIZE);
+        }
+
+        safeText(questionText, item.question);
+        safeText(chapterTitle, item.chapter);
+        safeText(topicSubtitle, item.topic);
+        safeText(pronunciationBox, item.pronunciation);
+
+        if (!optionsContainer) return;
+        optionsContainer.innerHTML = '';
+        var prev = answeredMap[currentIndex];
+
+        for (var idx = 0; idx < item.options.length; idx++) {
+          (function (optionIndex) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-card';
+            btn.disabled = Boolean(prev);
+
+            if (prev) {
+              if (optionIndex === item.answer) {
+                btn.className += ' correct';
+              } else if (optionIndex === prev.chosen && !prev.isCorrect) {
+                btn.className += ' wrong';
+              }
+            }
+
+            var badge = document.createElement('span');
+            badge.className = 'option-badge';
+            badge.textContent = letters[optionIndex];
+
+            var label = document.createElement('span');
+            label.textContent = formatChineseOption(item.options[optionIndex]);
+
+            btn.appendChild(badge);
+            btn.appendChild(label);
+            btn.addEventListener('click', function () {
+              handleAnswer(optionIndex);
+            });
+            optionsContainer.appendChild(btn);
+          })(idx);
+        }
+
+        if (prev) {
+          showFeedback(item, prev.chosen, prev.isCorrect);
+        } else if (feedbackBanner) {
+          feedbackBanner.classList.add('hidden');
+          feedbackBanner.classList.remove('wrong-mode');
+        }
+      }
+
+      function goToNextQuestion() {
+        cancelSpeechSafely();
+        if (!QUESTIONS.length) return;
+        if (currentIndex + 1 < QUESTIONS.length) {
+          currentIndex += 1;
+        } else {
+          currentIndex = 0;
+        }
+        saveProgress();
+        renderQuestion();
+      }
+
+      function goPrev() {
+        cancelSpeechSafely();
+        currentIndex = (currentIndex - 1 + QUESTIONS.length) % QUESTIONS.length;
+        saveProgress();
+        renderQuestion();
+      }
+
+      function toggleFullscreenSafely() {
+        try {
+          if (!document.fullscreenElement) {
+            var target = document.documentElement;
+            if (target && typeof target.requestFullscreen === 'function') {
+              var req = target.requestFullscreen();
+              if (req && typeof req.catch === 'function') {
+                req.catch(function () {
+                  safeText(audioStatus, 'स्थिति: Fullscreen इस व्यू में समर्थित नहीं है।');
+                });
+              }
+            }
+          } else if (typeof document.exitFullscreen === 'function') {
+            var exitReq = document.exitFullscreen();
+            if (exitReq && typeof exitReq.catch === 'function') {
+              exitReq.catch(function () {});
+            }
+          }
+        } catch (err) {
+          safeText(audioStatus, 'स्थिति: Fullscreen इस व्यू में समर्थित नहीं है।');
+        }
+      }
+
+      function syncFeedbackVoiceButton() {
+        if (!feedbackVoiceToggleBtn) return;
+        feedbackVoiceToggleBtn.setAttribute('aria-pressed', String(feedbackVoiceEnabled));
+        feedbackVoiceToggleBtn.innerHTML = feedbackVoiceEnabled
+          ? '<span>💬</span><span>फ़ीडबैक आवाज़: ऑन</span>'
+          : '<span>🔇</span><span>फ़ीडबैक आवाज़: ऑफ़</span>';
+      }
+
+      function syncBgState() {
+        if (kidsBg) kidsBg.classList.toggle('hidden-layer', !bgEnabled);
+        if (bgToggleBtn) bgToggleBtn.textContent = bgEnabled ? '✨ BG: ऑन' : '✨ BG: ऑफ';
+      }
+
+      function openModal() {
+        if (!addQuestionModal) return;
+        safeText(modalMessage, '');
+        addQuestionModal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        if (!addQuestionModal) return;
+        addQuestionModal.classList.add('hidden');
+      }
+
+      if (addQuestionBtn) addQuestionBtn.addEventListener('click', openModal);
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (addQuestionModal) {
+        addQuestionModal.addEventListener('click', function (e) {
+          if (e.target === addQuestionModal) closeModal();
+        });
+      }
+
+      if (saveCustomQuestionBtn) {
+        saveCustomQuestionBtn.addEventListener('click', function () {
+          var entries = [];
+          var jsonRaw = customJsonInput ? customJsonInput.value.trim() : '';
+
+          if (jsonRaw) {
+            try {
+              var parsed = JSON.parse(jsonRaw);
+              if (!Array.isArray(parsed)) {
+                safeText(modalMessage, 'कृपया मान्य JSON Array दें।');
+                return;
+              }
+              entries = parsed;
+            } catch (err) {
+              safeText(modalMessage, 'JSON पार्स नहीं हो सका। फ़ॉर्मेट जाँचें।');
+              return;
+            }
+          } else {
+            var h = customHindi ? customHindi.value.trim() : '';
+            var hz = customHanzi ? customHanzi.value.trim() : '';
+            var py = customPinyin ? customPinyin.value.trim() : '';
+            var d = customDevanagari ? customDevanagari.value.trim() : '';
+            var ch = customChapter ? customChapter.value : CHAPTERS[0].title;
+            if (!h || !hz) {
+              safeText(modalMessage, 'कृपया हिंदी वाक्य और चीनी (Hanzi) वाक्य दोनों भरें।');
+              return;
+            }
+            entries.push({ hindi: h, hanzi: hz, pinyin: py, devanagari: d, chapter: ch });
+          }
+
+          var added = appendCustomQuestions(entries, true);
+          if (added > 0) {
+            initBatches();
+            updateUniquenessBadge();
+            currentIndex = QUESTIONS.length - added;
+            saveProgress();
+            renderQuestion();
+            if (customHindi) customHindi.value = '';
+            if (customHanzi) customHanzi.value = '';
+            if (customPinyin) customPinyin.value = '';
+            if (customDevanagari) customDevanagari.value = '';
+            if (customJsonInput) customJsonInput.value = '';
+            safeText(modalMessage, added + ' नया सवाल जोड़ा गया (कुल: ' + QUESTIONS.length + ')।');
+          } else {
+            safeText(modalMessage, 'कोई मान्य सवाल नहीं मिला।');
+          }
+        });
+      }
+
+      if (batchSelect) {
+        batchSelect.addEventListener('change', function () {
+          cancelSpeechSafely();
+          var parsed = parseInt(batchSelect.value, 10);
+          currentIndex = isFinite(parsed) ? Math.max(0, Math.min(QUESTIONS.length - 1, parsed)) : 0;
+          saveProgress();
+          renderQuestion();
+          try { batchSelect.blur(); } catch (e) {}
+        });
+      }
+
+      var playClearBtn = document.getElementById('playClearBtn');
+      if (playClearBtn) {
+        playClearBtn.addEventListener('click', function () {
+          speakQuestionOnly(0.85, 'सवाल (साफ़ आवाज़)');
+        });
+      }
+
+      var playSlowBtn = document.getElementById('playSlowBtn');
+      if (playSlowBtn) {
+        playSlowBtn.addEventListener('click', function () {
+          speakQuestionOnly(0.7, 'सवाल (धीरे)');
+        });
+      }
+
+      if (playAnswerBtn) playAnswerBtn.addEventListener('click', speakAnswerOnly);
+
+      if (feedbackVoiceToggleBtn) {
+        feedbackVoiceToggleBtn.addEventListener('click', function () {
+          feedbackVoiceEnabled = !feedbackVoiceEnabled;
+          syncFeedbackVoiceButton();
+          saveProgress();
+          if (!feedbackVoiceEnabled) cancelSpeechSafely();
+          safeText(audioStatus, feedbackVoiceEnabled ? 'स्थिति: फ़ीडबैक आवाज़ ऑन' : 'स्थिति: फ़ीडबैक आवाज़ ऑफ़');
+        });
+      }
+
+      var prevQuestionBtn = document.getElementById('prevQuestionBtn');
+      if (prevQuestionBtn) {
+        prevQuestionBtn.addEventListener('click', function (e) {
+          if (e && typeof e.preventDefault === 'function') e.preventDefault();
+          goPrev();
+        });
+      }
+
+      var nextQuestionBtn = document.getElementById('nextQuestionBtn');
+      if (nextQuestionBtn) {
+        nextQuestionBtn.addEventListener('click', function (e) {
+          if (e && typeof e.preventDefault === 'function') e.preventDefault();
+          goToNextQuestion();
+        });
+      }
+
+      var restartBatchBtn = document.getElementById('restartBatchBtn');
+      if (restartBatchBtn) {
+        restartBatchBtn.addEventListener('click', function () {
+          cancelSpeechSafely();
+          var start = Math.floor(currentIndex / BATCH_SIZE) * BATCH_SIZE;
+          var end = Math.min(QUESTIONS.length, start + BATCH_SIZE);
+          for (var i = start; i < end; i++) {
+            if (answeredMap[i] && answeredMap[i].isCorrect) {
+              score = Math.max(0, score - 1);
+            }
+            delete answeredMap[i];
+          }
+          currentIndex = start;
+          saveProgress();
+          renderQuestion();
+        });
+      }
+
+      if (bgToggleBtn) {
+        bgToggleBtn.addEventListener('click', function () {
+          bgEnabled = !bgEnabled;
+          syncBgState();
+          saveProgress();
+        });
+      }
+
+      var fullscreenBtn = document.getElementById('fullscreenBtn');
+      if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreenSafely);
+
+      document.addEventListener('fullscreenchange', function () {
+        if (fullscreenBtn) {
+          fullscreenBtn.innerHTML = document.fullscreenElement
+            ? '<span>🗗</span><span>Exit Fullscreen</span>'
+            : '<span>⛶</span><span>Fullscreen</span>';
+        }
+        if (quizApp && typeof quizApp.focus === 'function') {
+          try { quizApp.focus({ preventScroll: true }); } catch (e) {}
+        }
+      });
+
+      function handleKeyDown(e) {
+        if (!e || e.ctrlKey || e.metaKey || e.altKey) return;
+        var active = document.activeElement;
+        if (active && /^(SELECT|INPUT|TEXTAREA)$/i.test(active.tagName)) return;
+
+        if (e.key === 'Escape' && addQuestionModal && !addQuestionModal.classList.contains('hidden')) {
+          e.preventDefault();
+          closeModal();
+          return;
+        }
+        if (addQuestionModal && !addQuestionModal.classList.contains('hidden')) return;
+
+        var key = String(e.key || '');
+        var keyLower = key.toLowerCase();
+
+        if (key === 'Enter' || e.code === 'NumpadEnter') {
+          e.preventDefault();
+          goToNextQuestion();
+        } else if (key === 'ArrowRight') {
+          e.preventDefault();
+          goToNextQuestion();
+        } else if (key === 'ArrowLeft') {
+          e.preventDefault();
+          goPrev();
+        } else if (keyLower === 'r') {
+          e.preventDefault();
+          speakQuestionOnly(0.85, 'सवाल (साफ़ आवाज़)');
+        } else if (keyLower === 'l') {
+          e.preventDefault();
+          speakQuestionOnly(0.7, 'सवाल (धीरे)');
+        } else if (keyLower === 'f') {
+          e.preventDefault();
+          toggleFullscreenSafely();
+        } else if (keyLower === '1' || keyLower === 'a') {
+          e.preventDefault();
+          handleAnswer(0);
+        } else if (keyLower === '2' || keyLower === 'b') {
+          e.preventDefault();
+          handleAnswer(1);
+        } else if (keyLower === '3' || keyLower === 'c') {
+          e.preventDefault();
+          handleAnswer(2);
+        } else if (keyLower === '4' || keyLower === 'd') {
+          e.preventDefault();
+          handleAnswer(3);
+        }
+      }
+
+      document.addEventListener('keydown', handleKeyDown, true);
+
+      if ('speechSynthesis' in window && typeof window.speechSynthesis.getVoices === 'function') {
+        window.speechSynthesis.onvoiceschanged = function () {
+          try { window.speechSynthesis.getVoices(); } catch (e) {}
+        };
+      }
+
+      initBatches();
+      initModalChapters();
+      loadProgress();
+      syncBgState();
+      syncFeedbackVoiceButton();
+      updateUniquenessBadge();
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
