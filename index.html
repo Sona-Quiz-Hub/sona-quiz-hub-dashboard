@@ -936,6 +936,55 @@
       100% { transform: rotate(38deg); }
     }
 
+  
+    /* v22 Indian & Western Dress Dancers + Golden Era Hook Inspired Instrumentals */
+    .char-dress-indian, .char-dress-western, .char-dupatta, .char-jacket-western { display: none; }
+    .dancer-pod.outfit-indian .char-dress-indian,
+    .dancer-pod.outfit-indian .char-dupatta { display: block; }
+    .dancer-pod.outfit-western .char-dress-western,
+    .dancer-pod.outfit-western .char-jacket-western { display: block; }
+
+    /* Twirl & lehenga flare for Indian outfit */
+    .dancer-pod.outfit-indian.is-dancer .char-body-bounce {
+      animation: indianTwirlBounce 0.44s ease-in-out infinite alternate !important;
+    }
+    .dancer-pod.outfit-indian .char-dupatta {
+      transform-origin: 36px 34px;
+      animation: dupattaFlow 0.52s ease-in-out infinite alternate;
+    }
+    @keyframes indianTwirlBounce {
+      0% { transform: translateY(3px) rotate(-8deg) scaleX(0.95); }
+      50% { transform: translateY(-9px) rotate(0deg) scaleX(1.12); }
+      100% { transform: translateY(2px) rotate(9deg) scaleX(0.96); }
+    }
+    @keyframes dupattaFlow {
+      0% { transform: rotate(-18deg) scaleX(0.9); }
+      100% { transform: rotate(22deg) scaleX(1.22); }
+    }
+
+    /* Western groove, hip-pop & arm-wave */
+    .dancer-pod.outfit-western.is-dancer .char-body-bounce {
+      animation: westernGroove 0.34s ease-in-out infinite alternate !important;
+    }
+    .dancer-pod.outfit-western.is-dancer .char-arm-l {
+      animation: westernWaveL 0.34s ease-in-out infinite alternate !important;
+    }
+    .dancer-pod.outfit-western.is-dancer .char-arm-r {
+      animation: westernWaveR 0.34s ease-in-out infinite alternate !important;
+    }
+    @keyframes westernGroove {
+      0% { transform: translateY(2px) translateX(-6px) rotate(-7deg); }
+      100% { transform: translateY(-9px) translateX(6px) rotate(8deg); }
+    }
+    @keyframes westernWaveL {
+      0% { transform: rotate(35deg); }
+      100% { transform: rotate(-115deg); }
+    }
+    @keyframes westernWaveR {
+      0% { transform: rotate(-105deg); }
+      100% { transform: rotate(42deg); }
+    }
+
   </style>
 </head>
 <body class="vibe-bollywood">
@@ -1542,12 +1591,14 @@
             var re = document.getElementById(rIds[i]);
             if (le) {
               var lRole = cfg.left[i].role || (i % 2 === 1 ? "girl" : "boy");
-              le.className = "dancer-pod role-" + lRole + " " + (cfg.left[i].isDhol ? "is-dhol" : "is-dancer");
+              var lOutfit = cfg.left[i].outfit || (i % 2 === 0 ? "outfit-indian" : "outfit-western");
+              le.className = "dancer-pod role-" + lRole + " " + lOutfit + " " + (cfg.left[i].isDhol ? "is-dhol" : "is-dancer");
               le.innerHTML = makeDancerSVG(cfg.left[i]) + '<span class="dancer-label">' + cfg.left[i].label + '</span>';
             }
             if (re) {
               var rRole = cfg.right[i].role || (i % 2 === 0 ? "girl" : "boy");
-              re.className = "dancer-pod role-" + rRole + " " + (cfg.right[i].isDhol ? "is-dhol" : "is-dancer");
+              var rOutfit = cfg.right[i].outfit || (i % 2 === 1 ? "outfit-indian" : "outfit-western");
+              re.className = "dancer-pod role-" + rRole + " " + rOutfit + " " + (cfg.right[i].isDhol ? "is-dhol" : "is-dancer");
               re.innerHTML = makeDancerSVG(cfg.right[i]) + '<span class="dancer-label">' + cfg.right[i].label + '</span>';
             }
           }
@@ -1699,25 +1750,23 @@
     (function () {
       // Strictly SEPARATE solo tracks — no river mixed into instruments, no drone mixed into beats
       var soloTracks = [
-        // Bollywood Reference Inspired Instrumentals (Lead + Chord Harmony, No River Mix)
+        // Golden Era & 90s Bollywood Hook-Inspired Instrumentals (Original Synth, No River Mix)
+        { id: "kishore_era_hook", group: "instrument", title: "Kishore Kumar Era — Evergreen Hook (Instrumental)", mode: "melody", wave: "triangle", pluck: false, vibrato: 5.0, detune: 3, tempo: 310,
+          notes: [329.63, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00, 0] },
+        { id: "rafi_era_hook", group: "instrument", title: "Mohd. Rafi Era — Classic Mehfil Hook (Instrumental)", mode: "melody", wave: "sine", pluck: false, vibrato: 5.6, detune: 2, tempo: 335,
+          notes: [293.66, 369.99, 440.00, 587.33, 523.25, 440.00, 392.00, 369.99, 440.00, 493.88, 587.33, 523.25, 440.00, 369.99, 293.66, 0] },
+        { id: "sanu_era_hook", group: "instrument", title: "Kumar Sanu Era — 90s Melody Hook (Instrumental)", mode: "melody", wave: "triangle", pluck: true, vibrato: 4.2, detune: 4, tempo: 300,
+          notes: [392.00, 493.88, 587.33, 659.25, 587.33, 523.25, 493.88, 440.00, 493.88, 587.33, 659.25, 783.99, 659.25, 587.33, 493.88, 0] },
+        { id: "udit_era_hook", group: "instrument", title: "Udit Narayan Era — Festive Hook (Instrumental)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 4.5, detune: 5, tempo: 275,
+          notes: [329.63, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 0] },
         { id: "bw_illegal_hook", group: "instrument", title: "Bollywood Hook — Urban Street Riff (Ref #1)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 4.5, detune: 6, tempo: 265,
           notes: [329.63, 392.00, 440.00, 493.88, 440.00, 392.00, 329.63, 293.66, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63, 0] },
-        { id: "bw_sonu_kya_kamaal", group: "instrument", title: "Bollywood Hook — Festive Dhoom Theme (Ref #2)", mode: "melody", wave: "triangle", pluck: false, vibrato: 5.5, detune: 4, tempo: 280,
-          notes: [392.00, 440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 0] },
-        { id: "bw_bansuri_ref", group: "instrument", title: "Bansuri — Bollywood Romantic Hook", mode: "melody", wave: "sine", pluck: false, vibrato: 5.2, detune: 2, tempo: 350,
-          notes: [392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 392.00, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00, 0] },
-        { id: "bw_sitar_ref", group: "instrument", title: "Sitar — Bollywood Festive Dhun", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 3.4, detune: 7, tempo: 320,
-          notes: [293.66, 369.99, 440.00, 587.33, 659.25, 587.33, 440.00, 369.99, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66, 0] },
-
-        // Hollywood Reference Inspired Instrumentals (Billboard Pop & Cinema Hooks, No River Mix)
         { id: "hw_billboard_pop", group: "instrument", title: "Hollywood Pop — Billboard Synth Hook (Ref #3)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 3.2, detune: 5, tempo: 255,
           notes: [440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00, 0] },
+        { id: "bw_bansuri_ref", group: "instrument", title: "Bansuri — Bollywood Romantic Hook", mode: "melody", wave: "sine", pluck: false, vibrato: 5.2, detune: 2, tempo: 350,
+          notes: [392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 392.00, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00, 0] },
         { id: "hw_violin_ref", group: "instrument", title: "Violin — Hollywood Cinema Theme", mode: "melody", wave: "sawtooth", pluck: false, vibrato: 6.0, detune: 5, tempo: 350,
           notes: [329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 440.00, 392.00, 440.00, 493.88, 392.00, 329.63, 293.66, 329.63, 392.00, 0] },
-        { id: "hw_guitar_ref", group: "instrument", title: "Guitar — Hollywood Pop Ballad Riff", mode: "melody", wave: "triangle", pluck: true, vibrato: 1.6, detune: 3, tempo: 315,
-          notes: [261.63, 329.63, 392.00, 493.88, 440.00, 392.00, 329.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63, 293.66, 0] },
-        { id: "hw_harp_ref", group: "instrument", title: "Harp — Hollywood Dreamy Melody", mode: "melody", wave: "sine", pluck: true, vibrato: 1.4, detune: 2, tempo: 300,
-          notes: [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00] },
 
         // Pure River Only (Separate Filter)
         { id: "river_calm", group: "river", title: "River Flow (Calm Stream)", mode: "river", centerFreq: 520, q: 0.65, lfoRate: 0.10, gain: 0.55 },
