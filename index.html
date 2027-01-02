@@ -1931,7 +1931,8 @@ var RIG = {"western_v3":{"W":252,"H":436,"files":{"base":"western_v3_base","p0_h
 
       function rigBeat(d, periodMs) {
         d.n += 1;
-        var S = d.style;
+        var S = {}, M = window.SQH_MOVES || {};
+        Object.keys(d.style).forEach(function (k) { S[k] = d.style[k] * (M[k] === undefined ? 1 : M[k]); });
         var sg = d.n % 2 === 0 ? 1 : -1;       // swing direction alternates each beat
         var acc = d.n % 4 === 0 ? 1.25 : 1;     // accent every 4th beat
         var dur = Math.max(120, periodMs * 0.85) + "ms";
@@ -2792,6 +2793,35 @@ function wav(buf){const d=buf.getChannelData(0),v=new DataView(new ArrayBuffer(4
 window.SQHMusic={SONGS,compose,render,wav};
 
 if(window.SQH_AMBIENT&&window.SQH_AMBIENT.addTracks)window.SQH_AMBIENT.addTracks(SONGS.map((s,i)=>({id:'seed'+i,group:'instrument',mode:'sqh',song:s,title:'🎵 '+(i+1)+'. '+s.title+' — '+(s.style==='b'?'Bollywood':'Hollywood')+' (Instrumental)'})));
+})();
+</script>
+<style>
+#sqhDance{padding:8px 10px;border-radius:999px;background:#1e293b;color:#fff;border:1px solid #f59e0b;font-weight:700}
+@keyframes sqhBolly{0%,100%{translate:-6px 0;rotate:-5deg}50%{translate:6px -6px;rotate:5deg}}
+@keyframes sqhHolly{0%,100%{scale:1 1;rotate:0deg}25%{scale:.8 1;rotate:-6deg}75%{scale:.8 1;rotate:6deg}}
+@keyframes sqhDesi{0%,50%,100%{translate:0 0}25%{translate:-3px -14px;rotate:-4deg}75%{translate:3px -14px;rotate:4deg}}
+@keyframes sqhKathak{0%,100%{scale:1 1}25%,75%{scale:.15 1}50%{scale:-1 1}}
+html[data-dance="bollywood"] .dancer-pod>:not(.dancer-label){animation:sqhBolly 1.2s ease-in-out infinite!important}
+html[data-dance="hollywood"] .dancer-pod>:not(.dancer-label){animation:sqhHolly 2s ease-in-out infinite!important}
+html[data-dance="desi"] .dancer-pod>:not(.dancer-label){animation:sqhDesi 1.1s ease-in-out infinite!important}
+html[data-dance="kathak"] .dancer-pod>:not(.dancer-label){animation:sqhKathak 3.2s ease-in-out infinite!important}
+html[data-dance="off"] .dancer-pod>:not(.dancer-label){animation:none!important}
+</style>
+<script>
+(function(){
+var off=document.querySelector('.vibe-btn[data-vibe="off"]');if(!off)return;
+var ST={bollywood:[560,{arm:1.1,fore:1.2}],hollywood:[500,{arm:.6,leg:1.8,shin:1.8,sway:0}],desi:[460,{arm:1.6,fore:1.3,bob:1.6}],kathak:[700,{arm:1.3,fore:1.6,leg:.3,shin:.3,head:1.8}]};
+var real=window.SQH_BEAT,timer,cur='';
+window.SQH_BEAT=function(p){if(!cur&&real)real(p)};
+var s=document.createElement('select');s.id='sqhDance';s.setAttribute('aria-label','डांस स्टाइल');
+s.innerHTML='<option value="">🕺 डांस: म्यूज़िक के साथ</option><option value="bollywood">🎬 Bollywood</option><option value="hollywood">🪩 Hollywood</option><option value="desi">🥁 देसी भांगड़ा</option><option value="kathak">🪷 कथक</option><option value="off">⏹ डांस बंद</option>';
+off.parentNode.insertBefore(s,off);
+function set(v){cur=v;clearInterval(timer);document.documentElement.setAttribute('data-dance',v);
+ var c=ST[v];window.SQH_MOVES=c?c[1]:null;
+ if(c&&real)timer=setInterval(function(){if(!document.hidden)real(c[0])},c[0]);}
+try{s.value=localStorage.getItem('sqh_dance')||''}catch(e){}
+set(s.value);
+s.addEventListener('change',function(){set(s.value);try{localStorage.setItem('sqh_dance',s.value)}catch(e){}});
 })();
 </script>
 </body>

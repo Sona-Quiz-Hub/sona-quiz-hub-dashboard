@@ -102,6 +102,33 @@
     }
     .dancer-arm-l { transform-origin: 42px 62px; animation: armLeft 0.8s ease-in-out infinite; }
     .dancer-arm-r { transform-origin: 58px 62px; animation: armRight 0.8s ease-in-out infinite; }
+    .dancer-leg-l { transform-origin: 40px 118px; } .dancer-leg-r { transform-origin: 60px 118px; }
+    #sideActivityLayer[data-style="bollywood"] .dancer-svg { animation: sqhBolly 1.4s ease-in-out infinite; }
+    #sideActivityLayer[data-style="bollywood"] .dancer-arm-l { animation: armLeft 1.4s ease-in-out infinite; }
+    #sideActivityLayer[data-style="bollywood"] .dancer-arm-r { animation: armRight 1.4s ease-in-out 0s infinite; }
+    #sideActivityLayer[data-style="bollywood"] .dancer-leg-l, #sideActivityLayer[data-style="bollywood"] .dancer-leg-r { animation: sqhStep 1.4s ease-in-out infinite; }
+    #sideActivityLayer[data-style="bollywood"] .dancer-leg-r { animation-delay: -0.7s; }
+    #sideActivityLayer[data-style="hollywood"] .dancer-svg { animation: sqhHolly 2s ease-in-out infinite; }
+    #sideActivityLayer[data-style="hollywood"] .dancer-arm-l { animation: armLeft 1s ease-in-out infinite; }
+    #sideActivityLayer[data-style="hollywood"] .dancer-arm-r { animation: armRight 1s ease-in-out -0.5s infinite; }
+    #sideActivityLayer[data-style="hollywood"] .dancer-leg-l, #sideActivityLayer[data-style="hollywood"] .dancer-leg-r { animation: sqhKick 1s ease-in-out infinite; }
+    #sideActivityLayer[data-style="hollywood"] .dancer-leg-r { animation-delay: -0.5s; }
+    #sideActivityLayer[data-style="desi"] .dancer-svg { animation: sqhDesi 1s ease-in-out infinite; }
+    #sideActivityLayer[data-style="desi"] .dancer-arm-l { animation: armLeft 0.6s ease-in-out infinite; }
+    #sideActivityLayer[data-style="desi"] .dancer-arm-r { animation: armLeft 0.6s ease-in-out 0s infinite; }
+    #sideActivityLayer[data-style="desi"] .dancer-leg-l, #sideActivityLayer[data-style="desi"] .dancer-leg-r { animation: sqhKick 1s ease-in-out infinite; }
+    #sideActivityLayer[data-style="desi"] .dancer-leg-r { animation-delay: -0.5s; }
+    #sideActivityLayer[data-style="kathak"] .dancer-svg { animation: sqhKathak 3.2s ease-in-out infinite; }
+    #sideActivityLayer[data-style="kathak"] .dancer-arm-l { animation: armLeft 1.6s ease-in-out infinite; }
+    #sideActivityLayer[data-style="kathak"] .dancer-arm-r { animation: armRight 1.6s ease-in-out 0s infinite; }
+    #sideActivityLayer[data-style="kathak"] .dancer-leg-l, #sideActivityLayer[data-style="kathak"] .dancer-leg-r { animation: sqhStep 0.5s ease-in-out infinite; }
+    #sideActivityLayer[data-style="kathak"] .dancer-leg-r { animation-delay: -0.25s; }
+    @keyframes sqhBolly { 0%,100% { transform: translateX(-9px) rotate(-7deg); } 50% { transform: translate(9px,-8px) rotate(7deg); } }
+    @keyframes sqhHolly { 0%,50%,100% { transform: scaleX(1); } 25% { transform: scaleX(.75) rotate(-8deg); } 75% { transform: scaleX(.75) rotate(8deg); } }
+    @keyframes sqhDesi { 0%,50%,100% { transform: translateY(0); } 25% { transform: translateY(-20px) rotate(-4deg); } 75% { transform: translateY(-20px) rotate(4deg); } }
+    @keyframes sqhKathak { 0%,100% { transform: scaleX(1); } 25%,75% { transform: scaleX(.1); } 50% { transform: scaleX(-1); } }
+    @keyframes sqhStep { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
+    @keyframes sqhKick { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(32deg); } }
     .music-note {
       position: absolute; font-size: 20px; color: #fde047;
       animation: noteFloat 2.2s ease-in-out infinite;
@@ -560,6 +587,7 @@
   <main id="quizApp" class="quiz-shell" tabindex="-1">
     <header class="header-row">
       <div class="header-left">
+        <a id="sqhHomeBtn" href="./index.html" title="Home" aria-label="Home" style="display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#f59e0b;border:2px solid #fde047;font-size:20px;text-decoration:none">🏠</a>
         <button id="addQuestionBtn" type="button" class="btn-gold reset-btn" title="नए सीधे सवाल जोड़ें">+</button>
         <div class="top-pill">
           <span aria-hidden="true">📚</span>
@@ -619,6 +647,10 @@
           <option value="stars">✨ तारे व चमक</option>
           <option value="waves">🌊 बादल व लहरें</option>
           <option value="none">🚫 शांत मोड</option>
+          <option value="dancers-bollywood">🎬 Bollywood डांस</option>
+          <option value="dancers-hollywood">🪩 Hollywood डांस</option>
+          <option value="dancers-desi">🥁 देसी भांगड़ा</option>
+          <option value="dancers-kathak">🪷 कथक</option>
         </select>
         <button id="clearCacheBtn" type="button" class="btn-dark-ctrl ctrl-btn" title="पुराने ऑनलाइन सवाल हटाकर ताज़ा सवाल लाएँ">
           🧹 ताज़ा करें
@@ -1383,8 +1415,8 @@
           '<g class="dancer-arm-r"><path d="M58 52 L84 32" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="30" r="4" fill="#fde047"/></g>' +
           '<path d="M38 48 L62 48 L56 88 L44 88 Z" fill="' + shirtColor + '" />' +
           '<path d="M42 84 L58 84 L74 118 L26 118 Z" fill="' + skirtColor + '" />' +
-          '<path d="M40 118 L34 148" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/>' +
-          '<path d="M60 118 L66 148" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/>' +
+          '<g class="dancer-leg-l"><path d="M40 118 L34 148" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/></g>' +
+          '<g class="dancer-leg-r"><path d="M60 118 L66 148" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/></g>' +
           '<rect x="26" y="145" width="14" height="6" rx="3" fill="#fde047"/>' +
           '<rect x="60" y="145" width="14" height="6" rx="3" fill="#fde047"/>' +
           '</svg>'
@@ -1397,7 +1429,7 @@
         if (balloonInterval) { clearInterval(balloonInterval); balloonInterval = null; }
         if (!bgEnabled || sideActivity === "none") return;
 
-        if (sideActivity === "dancers") {
+        if (sideActivity.indexOf("dancers") === 0) {
           sideActivityLayer.innerHTML =
             '<div class="side-wing left">' +
               '<span class="music-note" style="top:10px;right:12px;">♪</span>' +
@@ -1409,6 +1441,7 @@
               '<span class="music-note n2" style="top:46px;left:64px;">♪</span>' +
               dancerSVG("right-dancer", "#0ea5e9", "#ec4899") +
             '</div>';
+          sideActivityLayer.setAttribute("data-style", sideActivity.slice(8));
         } else if (sideActivity === "balloons") {
           spawnSingleSideBalloon();
           balloonInterval = setInterval(spawnSingleSideBalloon, 1400);
