@@ -236,37 +236,37 @@
 
     .char-body-bounce {
       transform-origin: 36px 56px;
-      animation: bodyBounce 0.68s ease-in-out infinite alternate;
+      animation: bodyBounce 1.70s ease-in-out infinite alternate;
     }
 
     .char-arm-l {
       transform-origin: 24px 36px;
-      animation: armSwingL 0.68s ease-in-out infinite alternate;
+      animation: armSwingL 1.70s ease-in-out infinite alternate;
     }
 
     .char-arm-r {
       transform-origin: 48px 36px;
-      animation: armSwingR 0.68s ease-in-out infinite alternate;
+      animation: armSwingR 1.70s ease-in-out infinite alternate;
     }
 
     .char-leg-l {
       transform-origin: 30px 56px;
-      animation: legStepL 0.68s ease-in-out infinite alternate;
+      animation: legStepL 1.70s ease-in-out infinite alternate;
     }
 
     .char-leg-r {
       transform-origin: 42px 56px;
-      animation: legStepR 0.68s ease-in-out infinite alternate;
+      animation: legStepR 1.70s ease-in-out infinite alternate;
     }
 
     .dhol-stick {
       transform-origin: 54px 44px;
-      animation: dholBeatHit 0.24s ease-in-out infinite alternate;
+      animation: dholBeatHit 0.60s ease-in-out infinite alternate;
     }
 
     .dhol-drum-pulse {
       transform-origin: 36px 46px;
-      animation: dholPulse 0.24s ease-in-out infinite alternate;
+      animation: dholPulse 0.60s ease-in-out infinite alternate;
     }
 
     body.beat-active .char-body-bounce,
@@ -274,7 +274,7 @@
     body.beat-active .char-arm-r,
     body.beat-active .char-leg-l,
     body.beat-active .char-leg-r {
-      animation-duration: 0.34s;
+      animation-duration: 0.85s;
     }
 
     @keyframes bodyBounce {
@@ -726,7 +726,7 @@
       border-radius: 50%;
       background: radial-gradient(circle, rgba(253,224,71,0.88), transparent 72%);
       margin-top: -2px;
-      animation: stageFloorPulse 0.6s ease-in-out infinite alternate;
+      animation: stageFloorPulse 1.50s ease-in-out infinite alternate;
     }
     @keyframes stageFloorPulse {
       0% { transform: scaleX(0.75); opacity: 0.45; }
@@ -742,13 +742,13 @@
       transform-origin: center;
     }
     body.sound-playing .dancer-pod.is-dhol .sound-wave-ring {
-      animation: waveRipple 0.7s ease-out infinite;
+      animation: waveRipple 1.75s ease-out infinite;
     }
     body.sound-playing .dancer-pod.is-dhol .dhol-stick {
-      animation: dholBeatHit 0.18s ease-in-out infinite alternate;
+      animation: dholBeatHit 0.45s ease-in-out infinite alternate;
     }
     body.sound-playing .dancer-pod.is-dhol .dhol-drum-pulse {
-      animation: dholPulse 0.18s ease-in-out infinite alternate;
+      animation: dholPulse 0.45s ease-in-out infinite alternate;
     }
     @keyframes waveRipple {
       0% { transform: scale(0.55); opacity: 0.95; }
@@ -761,9 +761,9 @@
     .dancer-pod.role-joker .char-smile-joker { display: block; }
 
     /* Bollywood: hip bounce + filmy arm wave */
-    body.vibe-bollywood .dancer-pod.is-dancer .char-body-bounce { animation: bwHipBounce 0.44s ease-in-out infinite alternate; }
-    body.vibe-bollywood .dancer-pod.is-dancer .char-arm-l { animation: bwArmL 0.44s ease-in-out infinite alternate; }
-    body.vibe-bollywood .dancer-pod.is-dancer .char-arm-r { animation: bwArmR 0.44s ease-in-out infinite alternate; }
+    body.vibe-bollywood .dancer-pod.is-dancer .char-body-bounce { animation: bwHipBounce 1.10s ease-in-out infinite alternate; }
+    body.vibe-bollywood .dancer-pod.is-dancer .char-arm-l { animation: bwArmL 1.10s ease-in-out infinite alternate; }
+    body.vibe-bollywood .dancer-pod.is-dancer .char-arm-r { animation: bwArmR 1.10s ease-in-out infinite alternate; }
     @keyframes bwHipBounce {
       0% { transform: translateY(3px) translateX(-5px) rotate(-6deg); }
       100% { transform: translateY(-8px) translateX(5px) rotate(7deg); }
@@ -772,9 +772,9 @@
     @keyframes bwArmR { 0% { transform: rotate(-24deg); } 100% { transform: rotate(80deg); } }
 
     /* Hollywood: crisp pop-lock / groove */
-    body.vibe-hollywood .dancer-pod.is-dancer .char-body-bounce { animation: hwGroove 0.36s steps(2, end) infinite; }
-    body.vibe-hollywood .dancer-pod.is-dancer .char-arm-l { animation: hwArmL 0.36s ease-in-out infinite alternate; }
-    body.vibe-hollywood .dancer-pod.is-dancer .char-arm-r { animation: hwArmR 0.36s ease-in-out infinite alternate; }
+    body.vibe-hollywood .dancer-pod.is-dancer .char-body-bounce { animation: hwGroove 0.90s steps(2, end) infinite; }
+    body.vibe-hollywood .dancer-pod.is-dancer .char-arm-l { animation: hwArmL 0.90s ease-in-out infinite alternate; }
+    body.vibe-hollywood .dancer-pod.is-dancer .char-arm-r { animation: hwArmR 0.90s ease-in-out infinite alternate; }
     @keyframes hwGroove {
       0% { transform: translateY(0px) skewX(-6deg); }
       50% { transform: translateY(-6px) skewX(7deg); }
@@ -784,11 +784,11 @@
     @keyframes hwArmR { 0% { transform: rotate(-90deg); } 100% { transform: rotate(30deg); } }
 
     /* Joker: playful tilt, high-kick, wild arm spin */
-    .dancer-pod.role-joker .char-body-bounce { animation: jokerTilt 0.4s ease-in-out infinite alternate; }
-    .dancer-pod.role-joker .char-arm-l { animation: jokerArmL 0.32s ease-in-out infinite alternate; }
-    .dancer-pod.role-joker .char-arm-r { animation: jokerArmR 0.32s ease-in-out infinite alternate; }
-    .dancer-pod.role-joker .char-leg-l { animation: jokerKickL 0.44s ease-in-out infinite alternate; }
-    .dancer-pod.role-joker .char-leg-r { animation: jokerKickR 0.44s ease-in-out infinite alternate; }
+    .dancer-pod.role-joker .char-body-bounce { animation: jokerTilt 1.00s ease-in-out infinite alternate; }
+    .dancer-pod.role-joker .char-arm-l { animation: jokerArmL 0.80s ease-in-out infinite alternate; }
+    .dancer-pod.role-joker .char-arm-r { animation: jokerArmR 0.80s ease-in-out infinite alternate; }
+    .dancer-pod.role-joker .char-leg-l { animation: jokerKickL 1.10s ease-in-out infinite alternate; }
+    .dancer-pod.role-joker .char-leg-r { animation: jokerKickR 1.10s ease-in-out infinite alternate; }
     @keyframes jokerTilt { 0% { transform: translateY(2px) rotate(-12deg); } 100% { transform: translateY(-10px) rotate(13deg); } }
     @keyframes jokerArmL { 0% { transform: rotate(45deg); } 100% { transform: rotate(-108deg); } }
     @keyframes jokerArmR { 0% { transform: rotate(-45deg); } 100% { transform: rotate(108deg); } }
@@ -818,28 +818,28 @@
       filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.72));
     }
     body.beat-active .dancer-pod.is-dancer .char-body-bounce {
-      animation: djBodyDrop 0.34s ease-in-out infinite alternate !important;
+      animation: djBodyDrop 0.85s ease-in-out infinite alternate !important;
     }
     body.beat-active .dancer-pod.is-dancer .char-arm-l {
-      animation: djArmPumpL 0.34s ease-in-out infinite alternate !important;
+      animation: djArmPumpL 0.85s ease-in-out infinite alternate !important;
     }
     body.beat-active .dancer-pod.is-dancer .char-arm-r {
-      animation: djArmPumpR 0.34s ease-in-out infinite alternate !important;
+      animation: djArmPumpR 0.85s ease-in-out infinite alternate !important;
     }
     body.beat-active .dancer-pod.is-dancer .char-leg-l {
-      animation: djShuffleL 0.34s ease-in-out infinite alternate !important;
+      animation: djShuffleL 0.85s ease-in-out infinite alternate !important;
     }
     body.beat-active .dancer-pod.is-dancer .char-leg-r {
-      animation: djShuffleR 0.34s ease-in-out infinite alternate !important;
+      animation: djShuffleR 0.85s ease-in-out infinite alternate !important;
     }
     body.beat-active .side-rail .dancer-pod:nth-child(1) {
-      animation: djSlideA 0.68s ease-in-out infinite alternate !important;
+      animation: djSlideA 1.70s ease-in-out infinite alternate !important;
     }
     body.beat-active .side-rail .dancer-pod:nth-child(2) {
-      animation: djSlideB 0.76s ease-in-out infinite alternate !important;
+      animation: djSlideB 1.90s ease-in-out infinite alternate !important;
     }
     body.beat-active .side-rail .dancer-pod:nth-child(3) {
-      animation: djSlideC 0.64s ease-in-out infinite alternate !important;
+      animation: djSlideC 1.60s ease-in-out infinite alternate !important;
     }
 
     @keyframes djBodyDrop {
@@ -879,28 +879,28 @@
   
     /* v21 YouTube Reference Choreography: Street Dancer Hook, Bollywood Hook & Billboard Pop DJ */
     body.yt-dance-active .dancer-pod.is-dancer .char-body-bounce {
-      animation: ytHookBounce 0.31s ease-in-out infinite alternate !important;
+      animation: ytHookBounce 0.78s ease-in-out infinite alternate !important;
     }
     body.yt-dance-active .dancer-pod.is-dancer .char-arm-l {
-      animation: ytHookArmL 0.31s ease-in-out infinite alternate !important;
+      animation: ytHookArmL 0.78s ease-in-out infinite alternate !important;
     }
     body.yt-dance-active .dancer-pod.is-dancer .char-arm-r {
-      animation: ytHookArmR 0.31s ease-in-out infinite alternate !important;
+      animation: ytHookArmR 0.78s ease-in-out infinite alternate !important;
     }
     body.yt-dance-active .dancer-pod.is-dancer .char-leg-l {
-      animation: ytHookStepL 0.31s ease-in-out infinite alternate !important;
+      animation: ytHookStepL 0.78s ease-in-out infinite alternate !important;
     }
     body.yt-dance-active .dancer-pod.is-dancer .char-leg-r {
-      animation: ytHookStepR 0.31s ease-in-out infinite alternate !important;
+      animation: ytHookStepR 0.78s ease-in-out infinite alternate !important;
     }
     body.yt-dance-active .side-rail .dancer-pod:nth-child(odd) {
-      animation: ytFloorGlideL 0.62s ease-in-out infinite alternate !important;
+      animation: ytFloorGlideL 1.55s ease-in-out infinite alternate !important;
     }
     body.yt-dance-active .side-rail .dancer-pod:nth-child(even) {
-      animation: ytFloorGlideR 0.68s ease-in-out infinite alternate !important;
+      animation: ytFloorGlideR 1.70s ease-in-out infinite alternate !important;
     }
     body.yt-dance-active .dancer-pod.is-dhol .dhol-stick {
-      animation: ytDholStrike 0.16s ease-in-out infinite alternate !important;
+      animation: ytDholStrike 0.40s ease-in-out infinite alternate !important;
     }
     @keyframes ytHookBounce {
       0% { transform: translateY(5px) scale(0.95, 1.05) rotate(-8deg); }
@@ -946,11 +946,11 @@
 
     /* Twirl & lehenga flare for Indian outfit */
     .dancer-pod.outfit-indian.is-dancer .char-body-bounce {
-      animation: indianTwirlBounce 0.44s ease-in-out infinite alternate !important;
+      animation: indianTwirlBounce 1.10s ease-in-out infinite alternate !important;
     }
     .dancer-pod.outfit-indian .char-dupatta {
       transform-origin: 36px 34px;
-      animation: dupattaFlow 0.52s ease-in-out infinite alternate;
+      animation: dupattaFlow 1.30s ease-in-out infinite alternate;
     }
     @keyframes indianTwirlBounce {
       0% { transform: translateY(3px) rotate(-8deg) scaleX(0.95); }
@@ -964,13 +964,13 @@
 
     /* Western groove, hip-pop & arm-wave */
     .dancer-pod.outfit-western.is-dancer .char-body-bounce {
-      animation: westernGroove 0.34s ease-in-out infinite alternate !important;
+      animation: westernGroove 0.85s ease-in-out infinite alternate !important;
     }
     .dancer-pod.outfit-western.is-dancer .char-arm-l {
-      animation: westernWaveL 0.34s ease-in-out infinite alternate !important;
+      animation: westernWaveL 0.85s ease-in-out infinite alternate !important;
     }
     .dancer-pod.outfit-western.is-dancer .char-arm-r {
-      animation: westernWaveR 0.34s ease-in-out infinite alternate !important;
+      animation: westernWaveR 0.85s ease-in-out infinite alternate !important;
     }
     @keyframes westernGroove {
       0% { transform: translateY(2px) translateX(-6px) rotate(-7deg); }
@@ -1031,44 +1031,44 @@
     body.sound-playing .dancer-pod.is-dancer .char-head-group,
     body.beat-active .dancer-pod.is-dancer .char-head-group,
     body.yt-dance-active .dancer-pod.is-dancer .char-head-group {
-      animation: v25HeadDance 0.48s ease-in-out infinite alternate !important;
+      animation: v25HeadDance 1.20s ease-in-out infinite alternate !important;
     }
     body.sound-playing .dancer-pod.is-dancer .char-arm-l,
     body.beat-active .dancer-pod.is-dancer .char-arm-l,
     body.yt-dance-active .dancer-pod.is-dancer .char-arm-l {
-      animation: v25ArmLDance 0.42s ease-in-out infinite alternate !important;
+      animation: v25ArmLDance 1.05s ease-in-out infinite alternate !important;
     }
     body.sound-playing .dancer-pod.is-dancer .char-arm-r,
     body.beat-active .dancer-pod.is-dancer .char-arm-r,
     body.yt-dance-active .dancer-pod.is-dancer .char-arm-r {
-      animation: v25ArmRDance 0.42s ease-in-out infinite alternate !important;
+      animation: v25ArmRDance 1.05s ease-in-out infinite alternate !important;
     }
     body.sound-playing .dancer-pod.is-dancer .char-leg-l,
     body.beat-active .dancer-pod.is-dancer .char-leg-l,
     body.yt-dance-active .dancer-pod.is-dancer .char-leg-l {
-      animation: v25LegLDance 0.42s ease-in-out infinite alternate !important;
+      animation: v25LegLDance 1.05s ease-in-out infinite alternate !important;
     }
     body.sound-playing .dancer-pod.is-dancer .char-leg-r,
     body.beat-active .dancer-pod.is-dancer .char-leg-r,
     body.yt-dance-active .dancer-pod.is-dancer .char-leg-r {
-      animation: v25LegRDance 0.42s ease-in-out infinite alternate !important;
+      animation: v25LegRDance 1.05s ease-in-out infinite alternate !important;
     }
     body.sound-playing .dancer-pod.is-dancer .char-body-bounce,
     body.beat-active .dancer-pod.is-dancer .char-body-bounce,
     body.yt-dance-active .dancer-pod.is-dancer .char-body-bounce {
-      animation: v25TorsoDance 0.42s ease-in-out infinite alternate !important;
+      animation: v25TorsoDance 1.05s ease-in-out infinite alternate !important;
     }
 
     /* Indian Lehenga & Western Outfit extra flair */
     .dancer-pod.outfit-indian .char-dress-indian {
       transform-box: fill-box;
       transform-origin: 50% 10%;
-      animation: v25LehengaSwirl 0.84s ease-in-out infinite alternate;
+      animation: v25LehengaSwirl 2.10s ease-in-out infinite alternate;
     }
     .dancer-pod.outfit-western .char-dress-western {
       transform-box: fill-box;
       transform-origin: 50% 10%;
-      animation: v25WesternHip 0.42s ease-in-out infinite alternate;
+      animation: v25WesternHip 1.05s ease-in-out infinite alternate;
     }
 
     @keyframes v25HeadGroove {
@@ -1145,7 +1145,7 @@
     body.sound-playing .dancer-pod img.dancer-photo,
     body.beat-active .dancer-pod img.dancer-photo,
     body.yt-dance-active .dancer-pod img.dancer-photo {
-      animation: imgDanceActive 0.42s ease-in-out infinite alternate !important;
+      animation: imgDanceActive 1.05s ease-in-out infinite alternate !important;
     }
     @keyframes imgDanceIdle {
       0% { transform: translateY(0px) rotate(-4deg) scale(1); }
@@ -2286,7 +2286,9 @@ var RIG = {"western_v3":{"W":252,"H":436,"files":{"base":"western_v3_base","p0_h
         riverGain = null;
       }
 
+      var songJob = 0;
       function stopActiveNodes() {
+        songJob++;
         while (activeNodes.length) {
           var n = activeNodes.pop();
           try { n.stop(0); } catch (e) {}
@@ -2432,6 +2434,26 @@ var RIG = {"western_v3":{"W":252,"H":436,"files":{"base":"western_v3_base","p0_h
         var t = soloTracks[trackIdx] || soloTracks[0];
         stepIdx = 0;
 
+        var job = ++songJob;
+        if (t.mode === "sqh") {
+          if (labelEl) labelEl.textContent = "⏳ " + t.title;
+          window.SQHMusic.render(t.song).then(function (r) {
+            if (job !== songJob || !isPlaying) return;
+            var data = r.getChannelData(0), buf = ctx.createBuffer(1, data.length, 24000);
+            buf.getChannelData(0).set(data);
+            var src = ctx.createBufferSource(), boost = ctx.createGain();
+            src.buffer = buf;
+            src.loop = !(autoRotateChk && autoRotateChk.checked);
+            boost.gain.value = 2.2;
+            src.connect(boost); boost.connect(masterGain);
+            src.onended = function () { if (job === songJob && isPlaying) stepTrack(1, true); };
+            src.start();
+            activeNodes.push(src);
+            updateLabel();
+          }).catch(function () { if (job === songJob && labelEl) labelEl.textContent = "गाना नहीं बन पाया, दूसरा चुनें"; });
+          return;
+        }
+
         if (t.mode === "river") {
           startRiverOnly(t);
           return;
@@ -2531,7 +2553,7 @@ var RIG = {"western_v3":{"W":252,"H":436,"files":{"base":"western_v3_base","p0_h
 
       document.addEventListener("click", function (e) {
         var el = e.target.closest(".card, .level-btn, .topic-item a, #levelDropdown");
-        if (el) stepTrack(1, true);
+        if (el && soloTracks[trackIdx].mode !== "sqh") stepTrack(1, true);
       });
 
       window.addEventListener("message", function (event) {
@@ -2541,6 +2563,7 @@ var RIG = {"western_v3":{"W":252,"H":436,"files":{"base":"western_v3_base","p0_h
       });
 
       window.SQH_AMBIENT = {
+        addTracks: function (list) { soloTracks.push.apply(soloTracks, list); rebuildSelect(); },
         stop: stopAmbient,
         start: startAmbient,
         isPlaying: function () { return isPlaying; }
@@ -2768,20 +2791,7 @@ function wav(buf){const d=buf.getChannelData(0),v=new DataView(new ArrayBuffer(4
  return new Blob([v],{type:'audio/wav'})}
 window.SQHMusic={SONGS,compose,render,wav};
 
-const el=document.createElement('div');el.id='sqhMusic';
-el.innerHTML=`<style>#sqhMusic{font:14px system-ui;color:#fff}#sqhMBtn{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99999;border:0;border-radius:99px;padding:10px 14px;background:#f59e0b;color:#0f172a;font-weight:800}#sqhMPanel{position:fixed;left:8px;bottom:64px;width:min(340px,calc(100vw - 16px));max-height:70vh;display:flex;flex-direction:column;gap:8px;z-index:99999;background:#0f172a;border:1px solid #f59e0b;border-radius:14px;padding:10px}#sqhMPanel[hidden]{display:none}#sqhMPanel button{background:#1e293b;color:#fff;border:0;border-radius:8px;padding:8px;text-align:left}#sqhMList{overflow:auto;display:flex;flex-direction:column;gap:4px}#sqhMPanel audio{width:100%}#sqhMusic .on{outline:2px solid #f59e0b}</style>
-<button id="sqhMBtn">🎵 Music</button><div id="sqhMPanel" hidden><div><button data-f="">सभी</button> <button data-f="b">Bollywood</button> <button data-f="h">Hollywood</button> <button id="sqhPrev">⏮</button> <button id="sqhNext">⏭</button></div><div id="sqhMStat">कोई धुन चुनें</div><audio controls></audio><div id="sqhMList"></div></div>`;
-document.body.appendChild(el);
-const $=q=>el.querySelector(q),au=$('audio'),st=$('#sqhMStat');let filt='',cur=-1,job=0,url;
-const vis=()=>SONGS.map((s,i)=>i).filter(i=>!filt||SONGS[i].style===filt);
-function list(){$('#sqhMList').innerHTML='';vis().forEach(i=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+SONGS[i].title;if(i===cur)b.className='on';b.onclick=()=>play(i);$('#sqhMList').appendChild(b)})}
-async function play(i){const me=++job;cur=i;list();au.pause();st.textContent='⏳ धुन बन रही है: '+SONGS[i].title;
- try{const b=await render(SONGS[i]);if(me!==job)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(wav(b));au.src=url;st.textContent='🎶 '+SONGS[i].title;
-  au.play().catch(()=>st.textContent='▶ दबाएँ: '+SONGS[i].title)}catch(e){if(me===job)st.textContent='यह धुन नहीं बन पाई, दोबारा कोशिश करें'}}
-const step=n=>{const v=vis();let k=v.indexOf(cur);k=k<0?0:(k+n+v.length)%v.length;play(v[k])};
-au.onended=()=>step(1);$('#sqhNext').onclick=()=>step(1);$('#sqhPrev').onclick=()=>step(-1);
-$('#sqhMBtn').onclick=()=>$('#sqhMPanel').hidden=!$('#sqhMPanel').hidden;
-el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;list()});list();
+if(window.SQH_AMBIENT&&window.SQH_AMBIENT.addTracks)window.SQH_AMBIENT.addTracks(SONGS.map((s,i)=>({id:'seed'+i,group:'instrument',mode:'sqh',song:s,title:'🎵 '+(i+1)+'. '+s.title+' — '+(s.style==='b'?'Bollywood':'Hollywood')+' (Instrumental)'})));
 })();
 </script>
 </body>
