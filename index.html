@@ -811,6 +811,131 @@
       100% { transform: translateY(-28vh) scaleY(1.2); opacity: 0; }
     }
 
+  
+    /* v20 DJ Dance Steps: High-energy club/DJ bounce, arm pump, leg shuffle & stage glow */
+    body.beat-active .dancer-pod,
+    body.dhol-playing .dancer-pod {
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.72));
+    }
+    body.beat-active .dancer-pod.is-dancer .char-body-bounce {
+      animation: djBodyDrop 0.34s ease-in-out infinite alternate !important;
+    }
+    body.beat-active .dancer-pod.is-dancer .char-arm-l {
+      animation: djArmPumpL 0.34s ease-in-out infinite alternate !important;
+    }
+    body.beat-active .dancer-pod.is-dancer .char-arm-r {
+      animation: djArmPumpR 0.34s ease-in-out infinite alternate !important;
+    }
+    body.beat-active .dancer-pod.is-dancer .char-leg-l {
+      animation: djShuffleL 0.34s ease-in-out infinite alternate !important;
+    }
+    body.beat-active .dancer-pod.is-dancer .char-leg-r {
+      animation: djShuffleR 0.34s ease-in-out infinite alternate !important;
+    }
+    body.beat-active .side-rail .dancer-pod:nth-child(1) {
+      animation: djSlideA 0.68s ease-in-out infinite alternate !important;
+    }
+    body.beat-active .side-rail .dancer-pod:nth-child(2) {
+      animation: djSlideB 0.76s ease-in-out infinite alternate !important;
+    }
+    body.beat-active .side-rail .dancer-pod:nth-child(3) {
+      animation: djSlideC 0.64s ease-in-out infinite alternate !important;
+    }
+
+    @keyframes djBodyDrop {
+      0% { transform: translateY(4px) scale(0.96, 1.04) rotate(-6deg); }
+      50% { transform: translateY(-9px) scale(1.04, 0.96) rotate(5deg); }
+      100% { transform: translateY(2px) scale(0.98, 1.02) rotate(8deg); }
+    }
+    @keyframes djArmPumpL {
+      0% { transform: rotate(28deg); }
+      100% { transform: rotate(-112deg); }
+    }
+    @keyframes djArmPumpR {
+      0% { transform: rotate(-108deg); }
+      100% { transform: rotate(36deg); }
+    }
+    @keyframes djShuffleL {
+      0% { transform: rotate(-34deg) translateX(-3px); }
+      100% { transform: rotate(42deg) translateX(4px); }
+    }
+    @keyframes djShuffleR {
+      0% { transform: rotate(36deg) translateX(4px); }
+      100% { transform: rotate(-38deg) translateX(-3px); }
+    }
+    @keyframes djSlideA {
+      0% { transform: translateX(-4px) translateY(0px); }
+      100% { transform: translateX(10px) translateY(-10px); }
+    }
+    @keyframes djSlideB {
+      0% { transform: translateX(8px) translateY(6px); }
+      100% { transform: translateX(-8px) translateY(-12px); }
+    }
+    @keyframes djSlideC {
+      0% { transform: translateX(-5px) translateY(8px); }
+      100% { transform: translateX(9px) translateY(-8px); }
+    }
+
+  
+    /* v21 YouTube Reference Choreography: Street Dancer Hook, Bollywood Hook & Billboard Pop DJ */
+    body.yt-dance-active .dancer-pod.is-dancer .char-body-bounce {
+      animation: ytHookBounce 0.31s ease-in-out infinite alternate !important;
+    }
+    body.yt-dance-active .dancer-pod.is-dancer .char-arm-l {
+      animation: ytHookArmL 0.31s ease-in-out infinite alternate !important;
+    }
+    body.yt-dance-active .dancer-pod.is-dancer .char-arm-r {
+      animation: ytHookArmR 0.31s ease-in-out infinite alternate !important;
+    }
+    body.yt-dance-active .dancer-pod.is-dancer .char-leg-l {
+      animation: ytHookStepL 0.31s ease-in-out infinite alternate !important;
+    }
+    body.yt-dance-active .dancer-pod.is-dancer .char-leg-r {
+      animation: ytHookStepR 0.31s ease-in-out infinite alternate !important;
+    }
+    body.yt-dance-active .side-rail .dancer-pod:nth-child(odd) {
+      animation: ytFloorGlideL 0.62s ease-in-out infinite alternate !important;
+    }
+    body.yt-dance-active .side-rail .dancer-pod:nth-child(even) {
+      animation: ytFloorGlideR 0.68s ease-in-out infinite alternate !important;
+    }
+    body.yt-dance-active .dancer-pod.is-dhol .dhol-stick {
+      animation: ytDholStrike 0.16s ease-in-out infinite alternate !important;
+    }
+    @keyframes ytHookBounce {
+      0% { transform: translateY(5px) scale(0.95, 1.05) rotate(-8deg); }
+      50% { transform: translateY(-11px) scale(1.06, 0.94) rotate(6deg); }
+      100% { transform: translateY(3px) scale(0.97, 1.03) rotate(9deg); }
+    }
+    @keyframes ytHookArmL {
+      0% { transform: rotate(34deg); }
+      100% { transform: rotate(-118deg); }
+    }
+    @keyframes ytHookArmR {
+      0% { transform: rotate(-114deg); }
+      100% { transform: rotate(42deg); }
+    }
+    @keyframes ytHookStepL {
+      0% { transform: rotate(-42deg) translateX(-4px); }
+      100% { transform: rotate(48deg) translateX(5px); }
+    }
+    @keyframes ytHookStepR {
+      0% { transform: rotate(44deg) translateX(5px); }
+      100% { transform: rotate(-46deg) translateX(-4px); }
+    }
+    @keyframes ytFloorGlideL {
+      0% { transform: translateX(-6px) translateY(0px); }
+      100% { transform: translateX(12px) translateY(-14px); }
+    }
+    @keyframes ytFloorGlideR {
+      0% { transform: translateX(10px) translateY(8px); }
+      100% { transform: translateX(-10px) translateY(-14px); }
+    }
+    @keyframes ytDholStrike {
+      0% { transform: rotate(-28deg); }
+      100% { transform: rotate(38deg); }
+    }
+
   </style>
 </head>
 <body class="vibe-bollywood">
@@ -893,6 +1018,9 @@
         </button>
         <button type="button" class="vibe-btn" id="djLightBeatToggle" style="background:#38bdf8;color:#0f172a;border-color:#bae6fd;">
           ✨ Play Light DJ Beat
+        </button>
+        <button type="button" class="vibe-btn" id="djYtRemixToggle" style="background:#ec4899;color:#ffffff;border-color:#fbcfe8;">
+          🎧 Play YT Ref DJ Remix
         </button>
       </div>
     </section>
@@ -1518,6 +1646,7 @@
           }, 210);
         } else {
           if (lightBtn) lightBtn.textContent = "⏸ Stop Light DJ Beat";
+          document.body.classList.add("beat-active");
           beatTimer = setInterval(function () {
             var s = step % 8;
             if (s === 0 || s === 4) playKick(105, 0.14, 0.08);
@@ -1538,12 +1667,12 @@
       var allowReload = false;
       navigator.serviceWorker.addEventListener("controllerchange", function () {
         if (!hadCtrl || !allowReload) return;
-        if (sessionStorage.getItem("sqh_sw_reloaded_v19") === "1") return;
-        sessionStorage.setItem("sqh_sw_reloaded_v19", "1");
+        if (sessionStorage.getItem("sqh_sw_reloaded_v21") === "1") return;
+        sessionStorage.setItem("sqh_sw_reloaded_v21", "1");
         window.location.reload();
       });
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=19", { updateViaCache: "none" })
+        navigator.serviceWorker.register("./sw.js?v=21", { updateViaCache: "none" })
           .then(function (reg) {
             if (!reg) return;
             if (reg.waiting) {
@@ -1570,30 +1699,32 @@
     (function () {
       // Strictly SEPARATE solo tracks — no river mixed into instruments, no drone mixed into beats
       var soloTracks = [
-        // Bollywood & Hollywood Style Instrumental Tunes (Original Royalty-Free, No River Mix)
-        { id: "bw_bansuri", group: "instrument", title: "Bansuri — Bollywood Romantic Tune", mode: "melody", wave: "sine", pluck: false, vibrato: 5.2, detune: 2, tempo: 380,
+        // Bollywood Reference Inspired Instrumentals (Lead + Chord Harmony, No River Mix)
+        { id: "bw_illegal_hook", group: "instrument", title: "Bollywood Hook — Urban Street Riff (Ref #1)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 4.5, detune: 6, tempo: 265,
+          notes: [329.63, 392.00, 440.00, 493.88, 440.00, 392.00, 329.63, 293.66, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63, 0] },
+        { id: "bw_sonu_kya_kamaal", group: "instrument", title: "Bollywood Hook — Festive Dhoom Theme (Ref #2)", mode: "melody", wave: "triangle", pluck: false, vibrato: 5.5, detune: 4, tempo: 280,
+          notes: [392.00, 440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 0] },
+        { id: "bw_bansuri_ref", group: "instrument", title: "Bansuri — Bollywood Romantic Hook", mode: "melody", wave: "sine", pluck: false, vibrato: 5.2, detune: 2, tempo: 350,
           notes: [392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 392.00, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00, 0] },
-        { id: "hw_violin", group: "instrument", title: "Violin — Hollywood Cinema Theme", mode: "melody", wave: "sawtooth", pluck: false, vibrato: 6.0, detune: 5, tempo: 360,
-          notes: [329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 440.00, 392.00, 440.00, 493.88, 392.00, 329.63, 293.66, 329.63, 392.00, 0] },
-        { id: "bw_veena", group: "instrument", title: "Veena — Bollywood Classical Hook", mode: "melody", wave: "triangle", pluck: true, vibrato: 4.0, detune: 4, tempo: 350,
-          notes: [293.66, 329.63, 392.00, 440.00, 587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66, 261.63, 0] },
-        { id: "hw_guitar", group: "instrument", title: "Guitar — Hollywood Pop Ballad Riff", mode: "melody", wave: "triangle", pluck: true, vibrato: 1.6, detune: 3, tempo: 320,
-          notes: [261.63, 329.63, 392.00, 493.88, 440.00, 392.00, 329.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63, 293.66, 0] },
-        { id: "bw_sitar", group: "instrument", title: "Sitar — Bollywood Festive Dhun", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 3.4, detune: 7, tempo: 330,
+        { id: "bw_sitar_ref", group: "instrument", title: "Sitar — Bollywood Festive Dhun", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 3.4, detune: 7, tempo: 320,
           notes: [293.66, 369.99, 440.00, 587.33, 659.25, 587.33, 440.00, 369.99, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66, 0] },
-        { id: "bw_santoor", group: "instrument", title: "Santoor — Bollywood Melodic Theme", mode: "melody", wave: "triangle", pluck: true, vibrato: 2.2, detune: 2, tempo: 310,
-          notes: [392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 440.00, 493.88, 587.33, 659.25, 587.33, 493.88, 392.00, 440.00, 0] },
-        { id: "hw_harp", group: "instrument", title: "Harp — Hollywood Dreamy Melody", mode: "melody", wave: "sine", pluck: true, vibrato: 1.4, detune: 2, tempo: 300,
-          notes: [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00] },
-        { id: "hw_cello", group: "instrument", title: "Cello — Hollywood Emotional Score", mode: "melody", wave: "triangle", pluck: false, vibrato: 3.2, detune: 4, tempo: 430,
-          notes: [196.00, 220.00, 261.63, 293.66, 261.63, 220.00, 196.00, 164.81, 196.00, 246.94, 293.66, 329.63, 293.66, 246.94, 196.00, 0] },
 
-        // Pure River Only (Separate)
+        // Hollywood Reference Inspired Instrumentals (Billboard Pop & Cinema Hooks, No River Mix)
+        { id: "hw_billboard_pop", group: "instrument", title: "Hollywood Pop — Billboard Synth Hook (Ref #3)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 3.2, detune: 5, tempo: 255,
+          notes: [440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00, 0] },
+        { id: "hw_violin_ref", group: "instrument", title: "Violin — Hollywood Cinema Theme", mode: "melody", wave: "sawtooth", pluck: false, vibrato: 6.0, detune: 5, tempo: 350,
+          notes: [329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 440.00, 392.00, 440.00, 493.88, 392.00, 329.63, 293.66, 329.63, 392.00, 0] },
+        { id: "hw_guitar_ref", group: "instrument", title: "Guitar — Hollywood Pop Ballad Riff", mode: "melody", wave: "triangle", pluck: true, vibrato: 1.6, detune: 3, tempo: 315,
+          notes: [261.63, 329.63, 392.00, 493.88, 440.00, 392.00, 329.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63, 293.66, 0] },
+        { id: "hw_harp_ref", group: "instrument", title: "Harp — Hollywood Dreamy Melody", mode: "melody", wave: "sine", pluck: true, vibrato: 1.4, detune: 2, tempo: 300,
+          notes: [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00] },
+
+        // Pure River Only (Separate Filter)
         { id: "river_calm", group: "river", title: "River Flow (Calm Stream)", mode: "river", centerFreq: 520, q: 0.65, lfoRate: 0.10, gain: 0.55 },
         { id: "river_brook", group: "river", title: "Mountain Brook (Crystal Water)", mode: "river", centerFreq: 960, q: 0.9, lfoRate: 0.18, gain: 0.48 },
         { id: "river_deep", group: "river", title: "Deep River (Wide Current)", mode: "river", centerFreq: 340, q: 0.5, lfoRate: 0.07, gain: 0.62 },
 
-        // Pure Beats Only (Separate)
+        // Pure Beats Only (Separate Filter)
         { id: "dhol_solo", group: "beat", title: "Dhol Beat (Solo Punjabi)", mode: "beat", pattern: "dhol", tempo: 240 },
         { id: "tabla_solo", group: "beat", title: "Tabla Taal (Solo Teentaal)", mode: "beat", pattern: "tabla", tempo: 260 },
         { id: "dj_kick", group: "beat", title: "DJ Bass Beat (Solo Club)", mode: "beat", pattern: "dj", tempo: 220 }
@@ -1982,5 +2113,69 @@
       setBtnVisual();
     })();
   </script>
+
+  <script>
+    (function () {
+      var remixBtn = document.getElementById("djYtRemixToggle");
+      var dholBtn = document.getElementById("djBeatToggle");
+      var lightBtn = document.getElementById("djLightBeatToggle");
+      var timer = null;
+      var step = 0;
+      var ctx = null;
+
+      var hookNotes = [329.63, 392.00, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00,
+                       440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 329.63];
+
+      function stopRemix() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.body.classList.remove("yt-dance-active");
+        if (remixBtn) remixBtn.textContent = "🎧 Play YT Ref DJ Remix";
+      }
+
+      function hitTone(freq, type, dur, vol) {
+        if (!ctx) return;
+        var now = ctx.currentTime;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      if (remixBtn) {
+        remixBtn.addEventListener("click", function () {
+          if (timer) { stopRemix(); return; }
+          if (dholBtn && dholBtn.textContent.indexOf("Stop") !== -1) dholBtn.click();
+          if (lightBtn && lightBtn.textContent.indexOf("Stop") !== -1) lightBtn.click();
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!ctx) ctx = new AC();
+          if (ctx.state === "suspended") ctx.resume();
+          document.body.classList.add("beat-active", "yt-dance-active", "sound-playing");
+          remixBtn.textContent = "⏸ Stop YT Ref DJ Remix";
+          timer = setInterval(function () {
+            var s = step % 16;
+            if (s % 4 === 0) hitTone(110, "sine", 0.16, 0.22);
+            if (s % 2 === 1) hitTone(240, "triangle", 0.09, 0.11);
+            hitTone(hookNotes[s], "sawtooth", 0.18, 0.07);
+            step++;
+          }, 220);
+        });
+      }
+
+      document.addEventListener("click", function (e) {
+        if (e.target && e.target.closest("#masterSoundBtn, #djBeatToggle, #djLightBeatToggle")) {
+          if (e.target.closest("#masterSoundBtn")) stopRemix();
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>
