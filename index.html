@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sona Quiz Hub — Classes, Subjects & Quiz Requests</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -425,7 +431,7 @@
       font-size: 0.88rem;
       color: #475569;
     }
-  
+
     /* TV Focus Ring for Remote Navigation */
     button:focus-visible,
     a:focus-visible,
@@ -435,63 +441,6 @@
       outline: 3px solid #f59e0b;
       outline-offset: 2px;
       box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.28);
-    }
-
-    /* TV & Mobile QR Share Box */
-    .tv-qr-box {
-      background: var(--surface);
-      border: 1px solid #cbd5e1;
-      border-radius: 18px;
-      padding: 22px 24px;
-      margin-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-    }
-
-    .tv-qr-info {
-      flex: 1 1 280px;
-    }
-
-    .tv-qr-info h2 {
-      font-size: 1.25rem;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .tv-qr-info p {
-      color: #475569;
-      font-size: 0.92rem;
-      margin-bottom: 10px;
-    }
-
-    .tv-qr-link {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--brand);
-      word-break: break-all;
-    }
-
-    .tv-qr-frame {
-      padding: 12px;
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    }
-
-    .tv-qr-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
     }
 
     .btn-tv-fs {
@@ -504,7 +453,6 @@
       border: none;
       cursor: pointer;
     }
-
 
     .hero-qr-compact {
       background: #ffffff;
@@ -529,7 +477,6 @@
     .btn-tv-fs:hover {
       background: #1e293b;
     }
-
   </style>
 </head>
 <body>
@@ -602,59 +549,24 @@
         <span class="note-text" id="formStatusNote">Apna Google Form link add karke commit karein.</span>
       </div>
     </section>
-
   </div>
 
   <script>
-    // Apne Google Form ka viewform link yahan quotes ke andar daalein:
     const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScxg-lyvtBG4BirejPD3PvIF4S1Q207kDzuwwVDTdI1AcIbxg/viewform?usp=header";
 
     const LEVEL_HUB_DATA = [
       { level: "LKG", desc: "LKG Foundation Quiz", topics: [] },
       { level: "UKG", desc: "UKG Foundation Quiz", topics: [
-          {
-            name: "UKG English Quiz",
-            desc: "Interactive HTML practice quiz",
-            ready: true,
-            url: "./quiz-class-ukg-english.html"
-          },  {
-            name: "UKG EVS Quiz",
-            desc: "117 practice questions",
-            ready: true,
-            url: "./quiz-class-ukg-EVS.html"
-          },{
-              name: "UKG Hindi Quiz",
-              desc: "111 practice questions",
-              ready: true,
-              url: "./quiz-class-ukg-hindi.html"
-            },{
-        name: "UKG Hindi Grammar Quiz",
-        desc: "125 practice questions",
-        ready: true,
-        url: "./Quiz-class-UKG-hindi grammar.html"
-    }, {
-      name: "UKG Hindi & English Rhyme Quiz",
-      desc: "134 practice questions",
-      ready: true,
-      url: "./quiz-class-ukg-hindi&english Rhyme.html"
-      }, {
-          name: "UKG Math Quiz",
-          desc: "139 practice questions",
-          ready: true,
-          url: "./quiz-class-ukg-Math.html"
-       }, {
-          name: "UKG Art & Picture Quiz",
-          desc: "110 mixed picture practice questions (UKG Art)",
-          ready: true,
-          url: "./quiz-class-ukg-Art-Picture.html"
-        }, {
-          name: "UKG-Cursive & Picture Match Quiz",
-          desc: "348 mixed practice questions from the Cursive Writing book (picture-letter match, capital & small letters, vowels, words, sentences, days, months, numbers, colours)",
-          ready: true,
-          url: "./UKG-Cursive-Picture-Match-Quiz.html"
-        }
-      ]
-    },
+          { name: "UKG English Quiz", desc: "Interactive HTML practice quiz", ready: true, url: "./quiz-class-ukg-english.html" },
+          { name: "UKG EVS Quiz", desc: "117 practice questions", ready: true, url: "./quiz-class-ukg-EVS.html" },
+          { name: "UKG Hindi Quiz", desc: "111 practice questions", ready: true, url: "./quiz-class-ukg-hindi.html" },
+          { name: "UKG Hindi Grammar Quiz", desc: "125 practice questions", ready: true, url: "./Quiz-class-UKG-hindi grammar.html" },
+          { name: "UKG Hindi & English Rhyme Quiz", desc: "134 practice questions", ready: true, url: "./quiz-class-ukg-hindi&english Rhyme.html" },
+          { name: "UKG Math Quiz", desc: "139 practice questions", ready: true, url: "./quiz-class-ukg-Math.html" },
+          { name: "UKG Art & Picture Quiz", desc: "110 mixed picture practice questions (UKG Art)", ready: true, url: "./quiz-class-ukg-Art-Picture.html" },
+          { name: "UKG-Cursive & Picture Match Quiz", desc: "348 mixed practice questions from the Cursive Writing book", ready: true, url: "./UKG-Cursive-Picture-Match-Quiz.html" }
+        ]
+      },
       { level: "1", desc: "Class 1 Quiz", topics: [] },
       { level: "2", desc: "Class 2 Quiz", topics: [] },
       { level: "3", desc: "Class 3 Quiz", topics: [] },
@@ -676,24 +588,9 @@
         level: "International Language",
         desc: "International Language Quiz",
         topics: [
-          {
-            name: "Intnl lang-Romantic Chinese Talk Quiz",
-            desc: "Romantic Chinese talk practice (Hindi meaning ke saath)",
-            ready: true,
-            url: "./Intnl_lang-Romantic_Chinese_Talk_Quiz.html"
-          },
-          {
-            name: "Intnl lang-Hindi-Chinese Daily Talk Quiz",
-            desc: "Daily Chinese talk practice (Hindi meaning ke saath)",
-            ready: true,
-            url: "./Intnl_lang-Hindi-Chinese_Daily_Talk_Quiz.html"
-          },
-          {
-            name: "OmniQuiz — Global Multi-Lang",
-            desc: "500+ offline + unlimited online auto-update quiz in Hindi, English, German, Chinese, French, Russian, Japanese & more",
-            ready: true,
-            url: "./OmniQuiz-Multilang.html"
-          }
+          { name: "Intnl lang-Romantic Chinese Talk Quiz", desc: "Romantic Chinese talk practice (Hindi meaning ke saath)", ready: true, url: "./Intnl_lang-Romantic_Chinese_Talk_Quiz.html" },
+          { name: "Intnl lang-Hindi-Chinese Daily Talk Quiz", desc: "Daily Chinese talk practice (Hindi meaning ke saath)", ready: true, url: "./Intnl_lang-Hindi-Chinese_Daily_Talk_Quiz.html" },
+          { name: "OmniQuiz — Global Multi-Lang", desc: "500+ offline + unlimited online auto-update quiz", ready: true, url: "./OmniQuiz-Multilang.html" }
         ]
       }
     ];
@@ -879,6 +776,13 @@
         });
       }
     })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>
