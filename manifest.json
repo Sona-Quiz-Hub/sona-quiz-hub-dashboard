@@ -2,5 +2,7 @@
   "name": "Sona Quiz Hub",
   "short_name": "Sona Quiz",
   "start_url": "./",
-  "display": "standalone"
+  "display": "standalone",
+  "background_color": "#070e23",
+  "theme_color": "#0f172a"
 }

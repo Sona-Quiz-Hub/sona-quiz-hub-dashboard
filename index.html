@@ -701,6 +701,116 @@
       .container { padding: 14px; }
       .hero-strip { padding: 16px; }
     }
+  
+    /* v19 Unified: Live Virtual Dancers (Bollywood, Hollywood, Joker) + Gliding Stage + Burning Crackers */
+    .side-rail .dancer-pod:nth-child(1) { animation: podGlideA 4.4s ease-in-out infinite alternate; }
+    .side-rail .dancer-pod:nth-child(2) { animation: podGlideB 5.2s ease-in-out infinite alternate; }
+    .side-rail .dancer-pod:nth-child(3) { animation: podGlideC 4.7s ease-in-out infinite alternate; }
+    @keyframes podGlideA {
+      0% { transform: translateY(0px) translateX(0px); }
+      100% { transform: translateY(18px) translateX(6px); }
+    }
+    @keyframes podGlideB {
+      0% { transform: translateY(10px) translateX(5px); }
+      100% { transform: translateY(-16px) translateX(-4px); }
+    }
+    @keyframes podGlideC {
+      0% { transform: translateY(-8px) translateX(0px); }
+      100% { transform: translateY(16px) translateX(6px); }
+    }
+
+    .dancer-pod::after {
+      content: "";
+      width: 54px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253,224,71,0.88), transparent 72%);
+      margin-top: -2px;
+      animation: stageFloorPulse 0.6s ease-in-out infinite alternate;
+    }
+    @keyframes stageFloorPulse {
+      0% { transform: scaleX(0.75); opacity: 0.45; }
+      100% { transform: scaleX(1.24); opacity: 0.95; }
+    }
+
+    .sound-wave-ring {
+      fill: none;
+      stroke: #fde047;
+      stroke-width: 2.2;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    body.sound-playing .dancer-pod.is-dhol .sound-wave-ring {
+      animation: waveRipple 0.7s ease-out infinite;
+    }
+    body.sound-playing .dancer-pod.is-dhol .dhol-stick {
+      animation: dholBeatHit 0.18s ease-in-out infinite alternate;
+    }
+    body.sound-playing .dancer-pod.is-dhol .dhol-drum-pulse {
+      animation: dholPulse 0.18s ease-in-out infinite alternate;
+    }
+    @keyframes waveRipple {
+      0% { transform: scale(0.55); opacity: 0.95; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .char-hair-girl, .char-hat-joker, .char-smile-joker { display: none; }
+    .dancer-pod.role-girl .char-hair-girl { display: block; }
+    .dancer-pod.role-joker .char-hat-joker { display: block; }
+    .dancer-pod.role-joker .char-smile-joker { display: block; }
+
+    /* Bollywood: hip bounce + filmy arm wave */
+    body.vibe-bollywood .dancer-pod.is-dancer .char-body-bounce { animation: bwHipBounce 0.44s ease-in-out infinite alternate; }
+    body.vibe-bollywood .dancer-pod.is-dancer .char-arm-l { animation: bwArmL 0.44s ease-in-out infinite alternate; }
+    body.vibe-bollywood .dancer-pod.is-dancer .char-arm-r { animation: bwArmR 0.44s ease-in-out infinite alternate; }
+    @keyframes bwHipBounce {
+      0% { transform: translateY(3px) translateX(-5px) rotate(-6deg); }
+      100% { transform: translateY(-8px) translateX(5px) rotate(7deg); }
+    }
+    @keyframes bwArmL { 0% { transform: rotate(24deg); } 100% { transform: rotate(-80deg); } }
+    @keyframes bwArmR { 0% { transform: rotate(-24deg); } 100% { transform: rotate(80deg); } }
+
+    /* Hollywood: crisp pop-lock / groove */
+    body.vibe-hollywood .dancer-pod.is-dancer .char-body-bounce { animation: hwGroove 0.36s steps(2, end) infinite; }
+    body.vibe-hollywood .dancer-pod.is-dancer .char-arm-l { animation: hwArmL 0.36s ease-in-out infinite alternate; }
+    body.vibe-hollywood .dancer-pod.is-dancer .char-arm-r { animation: hwArmR 0.36s ease-in-out infinite alternate; }
+    @keyframes hwGroove {
+      0% { transform: translateY(0px) skewX(-6deg); }
+      50% { transform: translateY(-6px) skewX(7deg); }
+      100% { transform: translateY(2px) skewX(-4deg); }
+    }
+    @keyframes hwArmL { 0% { transform: rotate(10deg); } 100% { transform: rotate(-94deg); } }
+    @keyframes hwArmR { 0% { transform: rotate(-90deg); } 100% { transform: rotate(30deg); } }
+
+    /* Joker: playful tilt, high-kick, wild arm spin */
+    .dancer-pod.role-joker .char-body-bounce { animation: jokerTilt 0.4s ease-in-out infinite alternate; }
+    .dancer-pod.role-joker .char-arm-l { animation: jokerArmL 0.32s ease-in-out infinite alternate; }
+    .dancer-pod.role-joker .char-arm-r { animation: jokerArmR 0.32s ease-in-out infinite alternate; }
+    .dancer-pod.role-joker .char-leg-l { animation: jokerKickL 0.44s ease-in-out infinite alternate; }
+    .dancer-pod.role-joker .char-leg-r { animation: jokerKickR 0.44s ease-in-out infinite alternate; }
+    @keyframes jokerTilt { 0% { transform: translateY(2px) rotate(-12deg); } 100% { transform: translateY(-10px) rotate(13deg); } }
+    @keyframes jokerArmL { 0% { transform: rotate(45deg); } 100% { transform: rotate(-108deg); } }
+    @keyframes jokerArmR { 0% { transform: rotate(-45deg); } 100% { transform: rotate(108deg); } }
+    @keyframes jokerKickL { 0% { transform: rotate(-16deg); } 100% { transform: rotate(54deg); } }
+    @keyframes jokerKickR { 0% { transform: rotate(16deg); } 100% { transform: rotate(-54deg); } }
+
+    /* Burning Cracker Trails */
+    .cracker-trail {
+      position: absolute;
+      bottom: -24px;
+      width: 4px;
+      height: 75px;
+      border-radius: 999px;
+      background: linear-gradient(to top, rgba(251,146,60,0), #fde047, #ffffff);
+      animation: sparkRise 1.6s ease-out infinite;
+    }
+    @keyframes sparkRise {
+      0% { transform: translateY(45vh) scaleY(0.4); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(-28vh) scaleY(1.2); opacity: 0; }
+    }
+
   </style>
 </head>
 <body class="vibe-bollywood">
@@ -773,13 +883,17 @@
           <button type="button" class="vibe-btn" data-vibe="ballet">🩰 Ballet Dream</button>
           <button type="button" class="vibe-btn" data-vibe="garba">🪔 Garba Festive</button>
           <button type="button" class="vibe-btn" data-vibe="joker">🃏 Joker Dance</button>
+          <button type="button" class="vibe-btn" data-vibe="soft">🌿 Soft &amp; Calm</button>
           <button type="button" class="vibe-btn" data-vibe="off">Off</button>
         </div>
       </div>
-      <button type="button" class="vibe-btn" id="djBeatToggle" style="background:#f59e0b;color:#0f172a;border-color:#fde047;">
-        ▶ Play Dhol DJ Beat
-      </button>
-        <button type="button" class="vibe-btn" id="djLightBeatToggle" style="background:#38bdf8;color:#0f172a;border-color:#bae6fd;">✨ Play Light DJ Beat</button>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="vibe-btn" id="djBeatToggle" style="background:#f59e0b;color:#0f172a;border-color:#fde047;">
+          ▶ Play Dhol DJ Beat
+        </button>
+        <button type="button" class="vibe-btn" id="djLightBeatToggle" style="background:#38bdf8;color:#0f172a;border-color:#bae6fd;">
+          ✨ Play Light DJ Beat
+        </button>
       </div>
     </section>
 
@@ -1103,6 +1217,7 @@
         var extra = "";
         if (isDhol) {
           extra =
+            '<ellipse class="sound-wave-ring" cx="36" cy="48" rx="20" ry="14"/>' +
             '<g class="dhol-drum-pulse">' +
               '<ellipse cx="36" cy="48" rx="16" ry="11" fill="#dc2626" stroke="#fde047" stroke-width="2"/>' +
               '<line x1="26" y1="39" x2="26" y2="57" stroke="#fef08a" stroke-width="1.5"/>' +
@@ -1125,10 +1240,10 @@
             '<g class="char-body-bounce">' +
               '<path d="M23 33 Q36 28 49 33 L46 56 L26 56 Z" fill="' + shirt + '"/>' +
               '<circle cx="36" cy="21" r="10.5" fill="' + skin + '"/>' +
-              '<path d="M25 19 Q36 8 47 19" fill="#1e1b4b"/>' +
+              '<path d="M25 19 Q36 8 47 19" fill="#1e1b4b"/><g class="char-hair-girl"><circle cx="24" cy="24" r="5" fill="#311042"/><circle cx="48" cy="24" r="5" fill="#311042"/><path d="M26 28 Q36 42 46 28" fill="none" stroke="#311042" stroke-width="4" stroke-linecap="round"/></g><g class="char-hat-joker"><path d="M23 17 L28 4 L36 13 L44 3 L49 17 Z" fill="#a855f7" stroke="#fde047" stroke-width="1.5"/><circle cx="28" cy="4" r="3" fill="#ef4444"/><circle cx="44" cy="3" r="3" fill="#22c55e"/></g>' +
               '<circle cx="32.5" cy="21" r="1.6" fill="#0f172a"/>' +
               '<circle cx="39.5" cy="21" r="1.6" fill="#0f172a"/>' +
-              '<path d="M32.5 25.5 Q36 29 39.5 25.5" stroke="#9f1239" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+              '<path d="M32.5 25.5 Q36 29 39.5 25.5" stroke="#9f1239" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="char-smile-joker" d="M30 25 Q36 32 42 25" stroke="#ef4444" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
               extra +
             '</g>' +
           '</svg>'
@@ -1234,6 +1349,34 @@
           ],
           balloons: ["#f59e0b", "#ef4444", "#ec4899", "#a855f7", "#eab308", "#fb923c"]
         },
+        joker: {
+          cls: "vibe-bollywood",
+          left: [
+            { label: "Joker Boy", role: "joker", shirt: "#9333ea", pants: "#facc15", skin: "#fef08a" },
+            { label: "Dhol Joker", role: "joker", shirt: "#dc2626", pants: "#22c55e", skin: "#fef08a", isDhol: true },
+            { label: "Joker Girl", role: "joker", shirt: "#ec4899", pants: "#38bdf8", skin: "#fef08a" }
+          ],
+          right: [
+            { label: "Pop Joker", role: "joker", shirt: "#0ea5e9", pants: "#facc15", skin: "#fef08a" },
+            { label: "Kick Joker", role: "joker", shirt: "#f97316", pants: "#a855f7", skin: "#fef08a" },
+            { label: "Beat Joker", role: "joker", shirt: "#16a34a", pants: "#fde047", skin: "#fef08a", isDhol: true }
+          ],
+          balloons: ["#a855f7", "#ef4444", "#22c55e", "#facc15", "#38bdf8", "#ec4899"]
+        },
+        soft: {
+          cls: "vibe-hollywood",
+          left: [
+            { label: "Calm 1", shirt: "#38bdf8", pants: "#bae6fd", skin: "#fde68a" },
+            { label: "Breeze", shirt: "#2dd4bf", pants: "#ccfbf1", skin: "#fde68a" },
+            { label: "Peace", shirt: "#a5b4fc", pants: "#e0e7ff", skin: "#fde68a" }
+          ],
+          right: [
+            { label: "Soft 2", shirt: "#67e8f9", pants: "#cffafe", skin: "#fde68a" },
+            { label: "Flow", shirt: "#6ee7b7", pants: "#d1fae5", skin: "#fde68a" },
+            { label: "Cloud", shirt: "#c4b5fd", pants: "#ede9fe", skin: "#fde68a" }
+          ],
+          balloons: ["#38bdf8", "#2dd4bf", "#a5b4fc", "#67e8f9", "#6ee7b7"]
+        },
         off: { cls: "vibe-off" }
       };
 
@@ -1269,8 +1412,16 @@
           for (var i = 0; i < 3; i++) {
             var le = document.getElementById(lIds[i]);
             var re = document.getElementById(rIds[i]);
-            if (le) le.innerHTML = makeDancerSVG(cfg.left[i]) + '<span class="dancer-label">' + cfg.left[i].label + '</span>';
-            if (re) re.innerHTML = makeDancerSVG(cfg.right[i]) + '<span class="dancer-label">' + cfg.right[i].label + '</span>';
+            if (le) {
+              var lRole = cfg.left[i].role || (i % 2 === 1 ? "girl" : "boy");
+              le.className = "dancer-pod role-" + lRole + " " + (cfg.left[i].isDhol ? "is-dhol" : "is-dancer");
+              le.innerHTML = makeDancerSVG(cfg.left[i]) + '<span class="dancer-label">' + cfg.left[i].label + '</span>';
+            }
+            if (re) {
+              var rRole = cfg.right[i].role || (i % 2 === 0 ? "girl" : "boy");
+              re.className = "dancer-pod role-" + rRole + " " + (cfg.right[i].isDhol ? "is-dhol" : "is-dancer");
+              re.innerHTML = makeDancerSVG(cfg.right[i]) + '<span class="dancer-label">' + cfg.right[i].label + '</span>';
+            }
           }
           buildBalloons(cfg.balloons);
         }
@@ -1324,35 +1475,93 @@
         osc.stop(audioCtx.currentTime + 0.16);
       }
 
+      var lightBtn = document.getElementById("djLightBeatToggle");
+      var activeBeatMode = null;
+
+      function syncSoundStage() {
+        var soloOn = !!(window.SQH_AMBIENT && window.SQH_AMBIENT.isPlaying && window.SQH_AMBIENT.isPlaying());
+        document.body.classList.toggle("sound-playing", soloOn || !!activeBeatMode);
+        document.body.classList.toggle("dhol-playing", activeBeatMode === "dhol");
+      }
+      window.SQH_SYNC_STAGE = syncSoundStage;
+
       function stopBeat() {
         if (beatTimer) { clearInterval(beatTimer); beatTimer = null; }
-        eqEl.classList.add("paused"); document.body.classList.remove("beat-active");
+        activeBeatMode = null;
+        eqEl.classList.add("paused");
+        document.body.classList.remove("beat-active");
         beatBtn.textContent = "▶ Play Dhol DJ Beat";
+        if (lightBtn) lightBtn.textContent = "✨ Play Light DJ Beat";
+        syncSoundStage();
       }
 
-      beatBtn.addEventListener("click", function () {
-        if (beatTimer) { stopBeat(); return; }
+      function startBeatMode(mode) {
+        var wasSame = (activeBeatMode === mode && beatTimer);
+        stopBeat();
+        if (wasSame) return;
         var AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
         if (!audioCtx) audioCtx = new AudioContextClass();
         if (audioCtx.state === "suspended") audioCtx.resume();
 
-        eqEl.classList.remove("paused"); document.body.classList.add("beat-active");
-        beatBtn.textContent = "⏸ Stop Dhol DJ Beat";
-        beatTimer = setInterval(function () {
-          var s = step % 8;
-          if (s === 0 || s === 4) playKick(130, 0.18, 0.25);
-          if (s === 2 || s === 6) playDholHit(210, 0.18);
-          if (s === 3 || s === 7) playDholHit(280, 0.14);
-          step++;
-        }, 210);
-      });
+        activeBeatMode = mode;
+        eqEl.classList.remove("paused");
+        if (mode === "dhol") {
+          document.body.classList.add("beat-active");
+          beatBtn.textContent = "⏸ Stop Dhol DJ Beat";
+          beatTimer = setInterval(function () {
+            var s = step % 8;
+            if (s === 0 || s === 4) playKick(130, 0.18, 0.25);
+            if (s === 2 || s === 6) playDholHit(210, 0.18);
+            if (s === 3 || s === 7) playDholHit(280, 0.14);
+            step++;
+          }, 210);
+        } else {
+          if (lightBtn) lightBtn.textContent = "⏸ Stop Light DJ Beat";
+          beatTimer = setInterval(function () {
+            var s = step % 8;
+            if (s === 0 || s === 4) playKick(105, 0.14, 0.08);
+            if (s === 2 || s === 6) playDholHit(390, 0.045);
+            step++;
+          }, 340);
+        }
+        syncSoundStage();
+      }
+
+      beatBtn.addEventListener("click", function () { startBeatMode("dhol"); });
+      if (lightBtn) lightBtn.addEventListener("click", function () { startBeatMode("light"); });
     })();
   </script>
   <script>
     if ("serviceWorker" in navigator) {
+      var hadCtrl = !!navigator.serviceWorker.controller;
+      var allowReload = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadCtrl || !allowReload) return;
+        if (sessionStorage.getItem("sqh_sw_reloaded_v19") === "1") return;
+        sessionStorage.setItem("sqh_sw_reloaded_v19", "1");
+        window.location.reload();
+      });
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=19", { updateViaCache: "none" })
+          .then(function (reg) {
+            if (!reg) return;
+            if (reg.waiting) {
+              allowReload = true;
+              reg.waiting.postMessage({ type: "SKIP_WAITING" });
+            }
+            reg.addEventListener("updatefound", function () {
+              var nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener("statechange", function () {
+                if (nw.state === "installed" && navigator.serviceWorker.controller) {
+                  allowReload = true;
+                  nw.postMessage({ type: "SKIP_WAITING" });
+                }
+              });
+            });
+          })
+          .catch(function () {});
       });
     }
   </script>
@@ -1361,22 +1570,30 @@
     (function () {
       // Strictly SEPARATE solo tracks — no river mixed into instruments, no drone mixed into beats
       var soloTracks = [
-        // Pure Solo Instruments (No River, No Drone)
-        { id: "bansuri", group: "instrument", title: "Bansuri (Solo Flute)", mode: "melody", wave: "sine", pluck: false, vibrato: 5.0, detune: 2, tempo: 720, notes: [293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63] },
-        { id: "violin", group: "instrument", title: "Violin (Solo Strings)", mode: "melody", wave: "sawtooth", pluck: false, vibrato: 5.8, detune: 6, tempo: 780, notes: [293.66, 369.99, 440.00, 587.33, 523.25, 440.00, 369.99, 329.63] },
-        { id: "veena", group: "instrument", title: "Veena (Solo Classical)", mode: "melody", wave: "triangle", pluck: true, vibrato: 3.8, detune: 4, tempo: 640, notes: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 329.63] },
-        { id: "guitar", group: "instrument", title: "Acoustic Guitar (Solo)", mode: "melody", wave: "triangle", pluck: true, vibrato: 1.5, detune: 3, tempo: 520, notes: [196.00, 246.94, 293.66, 392.00, 329.63, 293.66, 246.94, 196.00] },
-        { id: "sitar", group: "instrument", title: "Sitar (Solo Pluck)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 3.2, detune: 8, tempo: 610, notes: [220.00, 246.94, 293.66, 329.63, 392.00, 440.00, 392.00, 293.66] },
-        { id: "santoor", group: "instrument", title: "Santoor (Solo Hammer)", mode: "melody", wave: "triangle", pluck: true, vibrato: 2.0, detune: 2, tempo: 460, notes: [261.63, 329.63, 392.00, 523.25, 659.25, 523.25, 392.00, 329.63] },
-        { id: "harp", group: "instrument", title: "Harp (Solo Arpeggio)", mode: "melody", wave: "sine", pluck: true, vibrato: 1.2, detune: 2, tempo: 490, notes: [261.63, 329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 329.63] },
-        { id: "cello", group: "instrument", title: "Cello (Solo Low Bow)", mode: "melody", wave: "triangle", pluck: false, vibrato: 3.0, detune: 4, tempo: 920, notes: [130.81, 146.83, 174.61, 196.00, 174.61, 146.83, 130.81, 98.00] },
+        // Bollywood & Hollywood Style Instrumental Tunes (Original Royalty-Free, No River Mix)
+        { id: "bw_bansuri", group: "instrument", title: "Bansuri — Bollywood Romantic Tune", mode: "melody", wave: "sine", pluck: false, vibrato: 5.2, detune: 2, tempo: 380,
+          notes: [392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 392.00, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00, 0] },
+        { id: "hw_violin", group: "instrument", title: "Violin — Hollywood Cinema Theme", mode: "melody", wave: "sawtooth", pluck: false, vibrato: 6.0, detune: 5, tempo: 360,
+          notes: [329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 440.00, 392.00, 440.00, 493.88, 392.00, 329.63, 293.66, 329.63, 392.00, 0] },
+        { id: "bw_veena", group: "instrument", title: "Veena — Bollywood Classical Hook", mode: "melody", wave: "triangle", pluck: true, vibrato: 4.0, detune: 4, tempo: 350,
+          notes: [293.66, 329.63, 392.00, 440.00, 587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66, 261.63, 0] },
+        { id: "hw_guitar", group: "instrument", title: "Guitar — Hollywood Pop Ballad Riff", mode: "melody", wave: "triangle", pluck: true, vibrato: 1.6, detune: 3, tempo: 320,
+          notes: [261.63, 329.63, 392.00, 493.88, 440.00, 392.00, 329.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63, 293.66, 0] },
+        { id: "bw_sitar", group: "instrument", title: "Sitar — Bollywood Festive Dhun", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 3.4, detune: 7, tempo: 330,
+          notes: [293.66, 369.99, 440.00, 587.33, 659.25, 587.33, 440.00, 369.99, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66, 0] },
+        { id: "bw_santoor", group: "instrument", title: "Santoor — Bollywood Melodic Theme", mode: "melody", wave: "triangle", pluck: true, vibrato: 2.2, detune: 2, tempo: 310,
+          notes: [392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 440.00, 493.88, 587.33, 659.25, 587.33, 493.88, 392.00, 440.00, 0] },
+        { id: "hw_harp", group: "instrument", title: "Harp — Hollywood Dreamy Melody", mode: "melody", wave: "sine", pluck: true, vibrato: 1.4, detune: 2, tempo: 300,
+          notes: [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00] },
+        { id: "hw_cello", group: "instrument", title: "Cello — Hollywood Emotional Score", mode: "melody", wave: "triangle", pluck: false, vibrato: 3.2, detune: 4, tempo: 430,
+          notes: [196.00, 220.00, 261.63, 293.66, 261.63, 220.00, 196.00, 164.81, 196.00, 246.94, 293.66, 329.63, 293.66, 246.94, 196.00, 0] },
 
-        // Pure River Only (No Instruments)
+        // Pure River Only (Separate)
         { id: "river_calm", group: "river", title: "River Flow (Calm Stream)", mode: "river", centerFreq: 520, q: 0.65, lfoRate: 0.10, gain: 0.55 },
         { id: "river_brook", group: "river", title: "Mountain Brook (Crystal Water)", mode: "river", centerFreq: 960, q: 0.9, lfoRate: 0.18, gain: 0.48 },
         { id: "river_deep", group: "river", title: "Deep River (Wide Current)", mode: "river", centerFreq: 340, q: 0.5, lfoRate: 0.07, gain: 0.62 },
 
-        // Pure Beats Only (No Melody, No River)
+        // Pure Beats Only (Separate)
         { id: "dhol_solo", group: "beat", title: "Dhol Beat (Solo Punjabi)", mode: "beat", pattern: "dhol", tempo: 240 },
         { id: "tabla_solo", group: "beat", title: "Tabla Taal (Solo Teentaal)", mode: "beat", pattern: "tabla", tempo: 260 },
         { id: "dj_kick", group: "beat", title: "DJ Bass Beat (Solo Club)", mode: "beat", pattern: "dj", tempo: 220 }
@@ -1596,11 +1813,11 @@
         }
 
         if (t.mode === "melody") {
-          playSoloNote(t.notes[0], t);
+          if (t.notes[0] > 0) playSoloNote(t.notes[0], t);
           loopTimer = setInterval(function () {
             if (!isPlaying) return;
             stepIdx = (stepIdx + 1) % t.notes.length;
-            playSoloNote(t.notes[stepIdx], t);
+            if (t.notes[stepIdx] > 0) playSoloNote(t.notes[stepIdx], t);
           }, t.tempo);
         } else if (t.mode === "beat") {
           playSoloBeat(t.pattern, 0);
@@ -1620,6 +1837,7 @@
           try { masterGain.gain.cancelScheduledValues(ctx.currentTime); masterGain.gain.setValueAtTime(v, ctx.currentTime); } catch (e) {}
         }
         if (toggleBtn) toggleBtn.textContent = "⏸ Pause Solo Sound";
+        if (window.SQH_SYNC_STAGE) window.SQH_SYNC_STAGE();
         updateLabel();
         startCurrentTrack();
       }
@@ -1636,6 +1854,7 @@
           ctx.suspend().catch(function () {});
         }
         if (toggleBtn) toggleBtn.textContent = "▶ Play Solo Sound";
+        if (window.SQH_SYNC_STAGE) window.SQH_SYNC_STAGE();
       }
 
       function stepTrack(delta, autoOnlyIfPlaying) {
@@ -1729,10 +1948,12 @@
         }
         var ambBtn = document.getElementById("ambientToggleBtn");
         if (ambBtn) ambBtn.textContent = "▶ Play Study Music";
-        var djBtn = document.getElementById("djBeatToggle");
-        if (djBtn && djBtn.textContent.indexOf("Stop") !== -1) {
-          djBtn.click();
-        }
+        ["djBeatToggle", "djLightBeatToggle"].forEach(function (id) {
+          var djBtn = document.getElementById(id);
+          if (djBtn && djBtn.textContent.indexOf("Stop") !== -1) {
+            djBtn.click();
+          }
+        });
       }
 
       if (masterBtn) {
