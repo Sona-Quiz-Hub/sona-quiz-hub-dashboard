@@ -38,48 +38,48 @@
       overflow-x: hidden;
     }
 
-    /* Animated Stage Background (Visible on BOTH Mobile & Big Screen/TV) */
+    /* Vivid Colorful Stage Background (No blur, No dull opacity) */
     .stage-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      opacity: 0.42;
+      opacity: 0.92;
     }
 
     .stars-layer {
       position: absolute;
       inset: 0;
       background-image:
-        radial-gradient(2px 2px at 12% 18%, #fff, transparent),
-        radial-gradient(2.5px 2.5px at 28% 64%, #fde68a, transparent),
-        radial-gradient(1.8px 1.8px at 45% 22%, #fff, transparent),
-        radial-gradient(2.5px 2.5px at 67% 42%, #f472b6, transparent),
-        radial-gradient(2px 2px at 82% 16%, #fff, transparent),
-        radial-gradient(2.2px 2.2px at 90% 72%, #38bdf8, transparent),
-        radial-gradient(1.6px 1.6px at 35% 84%, #fff, transparent),
-        radial-gradient(2px 2px at 56% 78%, #fde047, transparent);
+        radial-gradient(2.6px 2.6px at 12% 18%, #fff, transparent),
+        radial-gradient(3px 3px at 28% 64%, #fde047, transparent),
+        radial-gradient(2.2px 2.2px at 45% 22%, #fff, transparent),
+        radial-gradient(3px 3px at 67% 42%, #f472b6, transparent),
+        radial-gradient(2.6px 2.6px at 82% 16%, #fff, transparent),
+        radial-gradient(2.8px 2.8px at 90% 72%, #38bdf8, transparent),
+        radial-gradient(2px 2px at 35% 84%, #a7f3d0, transparent),
+        radial-gradient(2.8px 2.8px at 56% 78%, #fb923c, transparent);
       background-size: 260px 260px;
-      animation: twinkle 4.5s ease-in-out infinite alternate;
+      animation: twinkle 3.6s ease-in-out infinite alternate;
     }
 
     @keyframes twinkle {
-      0% { opacity: 0.45; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1.04); }
+      0% { opacity: 0.65; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.05); }
     }
 
     .cloud-layer {
       position: absolute;
-      top: 6%;
+      top: 5%;
       left: -25%;
       width: 150%;
       height: 120px;
       background:
-        radial-gradient(ellipse 140px 45px at 15% 55%, rgba(255,255,255,0.22), transparent 70%),
-        radial-gradient(ellipse 180px 55px at 45% 45%, rgba(251,191,36,0.14), transparent 70%),
-        radial-gradient(ellipse 160px 50px at 78% 60%, rgba(255,255,255,0.18), transparent 70%);
-      animation: driftClouds 26s linear infinite;
+        radial-gradient(ellipse 140px 45px at 15% 55%, rgba(255,255,255,0.28), transparent 70%),
+        radial-gradient(ellipse 180px 55px at 45% 45%, rgba(251,191,36,0.22), transparent 70%),
+        radial-gradient(ellipse 160px 50px at 78% 60%, rgba(244,114,182,0.22), transparent 70%);
+      animation: driftClouds 24s linear infinite;
     }
 
     @keyframes driftClouds {
@@ -87,7 +87,8 @@
       100% { transform: translateX(18%); }
     }
 
-    .side-stage {
+    /* Nonstop Rising Balloons Layer */
+    .balloon-stream {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -95,83 +96,247 @@
       overflow: hidden;
     }
 
+    .rising-balloon {
+      position: absolute;
+      bottom: -90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: riseNonstop linear infinite;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+    }
+
+    .balloon-bulb {
+      width: 34px;
+      height: 42px;
+      border-radius: 50% 50% 46% 46%;
+      position: relative;
+      box-shadow: inset -6px -8px 12px rgba(0,0,0,0.22), inset 6px 6px 10px rgba(255,255,255,0.55);
+    }
+
+    .balloon-bulb::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 7px solid inherit;
+    }
+
+    .balloon-string {
+      width: 1.5px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    @keyframes riseNonstop {
+      0% { transform: translate3d(0, 8vh, 0) rotate(-8deg) scale(0.92); opacity: 0; }
+      12% { opacity: 0.96; }
+      50% { transform: translate3d(26px, -56vh, 0) rotate(9deg) scale(1.04); opacity: 0.98; }
+      88% { opacity: 0.92; }
+      100% { transform: translate3d(-22px, -124vh, 0) rotate(-7deg) scale(0.96); opacity: 0; }
+    }
+
+    /* Real Animated Crackers / Fireworks Bursts */
+    .cracker-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .cracker-burst {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      animation: crackerBlast 2.0s ease-out infinite;
+      box-shadow: 0 0 28px rgba(253, 224, 71, 0.55), 0 0 56px rgba(236, 72, 153, 0.38);
+    }
+    .cracker-trail {
+      position: absolute;
+      bottom: -24px;
+      width: 4px;
+      height: 75px;
+      border-radius: 999px;
+      background: linear-gradient(to top, rgba(251, 146, 60, 0), #fde047, #ffffff);
+      animation: sparkRise 1.6s ease-out infinite;
+    }
+    @keyframes sparkRise {
+      0% { transform: translateY(45vh) scaleY(0.4); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(-28vh) scaleY(1.2); opacity: 0; }
+    }
+
+    .cracker-burst::before,
+    .cracker-burst::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        #fde047 0deg 10deg,
+        transparent 10deg 26deg,
+        #ec4899 26deg 36deg,
+        transparent 36deg 52deg,
+        #38bdf8 52deg 62deg,
+        transparent 62deg 78deg,
+        #22c55e 78deg 88deg,
+        transparent 88deg 104deg,
+        #fb923c 104deg 114deg,
+        transparent 114deg 360deg
+      );
+      -webkit-mask: radial-gradient(circle, transparent 10%, #000 14%, #000 66%, transparent 72%);
+      mask: radial-gradient(circle, transparent 10%, #000 14%, #000 66%, transparent 72%);
+    }
+
+    @keyframes crackerBlast {
+      0% { transform: scale(0.12) rotate(0deg); opacity: 0; }
+      18% { opacity: 1; }
+      75% { transform: scale(1.18) rotate(38deg); opacity: 0.95; }
+      100% { transform: scale(1.45) rotate(55deg); opacity: 0; }
+    }
+
+    /* Vivid Left & Right Character Dance Rails */
     .side-rail {
       position: fixed;
-      top: 112px;
-      bottom: 16px;
-      width: 74px;
+      top: 108px;
+      bottom: 14px;
+      width: 96px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 4px;
-      gap: 10px;
-      z-index: 1;
+      padding: 6px 4px;
+      gap: 8px;
+      z-index: 2;
       pointer-events: none;
     }
 
-    .side-rail.left { left: 4px; }
-    .side-rail.right { right: 4px; }
+    .side-rail.left { left: 6px; }
+    .side-rail.right { right: 6px; }
 
-    .side-card {
-      width: 64px;
+    .dancer-pod {
+      width: 88px;
       padding: 6px 4px;
       border-radius: 18px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(30, 41, 59, 0.48));
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      backdrop-filter: blur(4px);
+      background: linear-gradient(160deg, rgba(24, 16, 56, 0.92), rgba(88, 28, 135, 0.85));
+      border: 1.5px solid rgba(253, 224, 71, 0.82);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 18px rgba(236, 72, 153, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-      animation: sideFloat 3.2s ease-in-out infinite alternate;
+      overflow: visible;
     }
 
-    .side-rail.right .side-card:nth-child(even) { animation-delay: 0.7s; }
-    .side-rail.left .side-card:nth-child(even) { animation-delay: 1.2s; }
-
-    .side-emoji {
-      font-size: 2rem;
-      line-height: 1.05;
-      filter: drop-shadow(0 0 10px rgba(244, 114, 182, 0.55));
-      animation: sideDance 1.25s ease-in-out infinite alternate;
-    }
-
-    .side-caption {
+    .dancer-label {
       margin-top: 2px;
-      font-size: 0.58rem;
+      font-size: 0.64rem;
       font-weight: 800;
-      color: #fde68a;
-      text-align: center;
+      color: #fef08a;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
       letter-spacing: 0.2px;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
     }
 
-    .balloon-item {
-      font-size: 1.85rem;
-      line-height: 1;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.28));
-      animation: balloonRise 4.2s ease-in-out infinite alternate;
+    /* Articulated SVG Character Animations */
+    .char-svg {
+      width: 72px;
+      height: 82px;
+      overflow: visible;
     }
 
-    @keyframes sideFloat {
-      0% { transform: translateY(0px); }
-      100% { transform: translateY(-10px); }
+    .char-body-bounce {
+      transform-origin: 36px 56px;
+      animation: bodyBounce 0.56s ease-in-out infinite alternate;
+    }
+    .dancer-pod::after {
+      content: "";
+      width: 54px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253,224,71,0.85), transparent 72%);
+      margin-top: -2px;
+      animation: stageFloorPulse 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes stageFloorPulse {
+      0% { transform: scaleX(0.75); opacity: 0.45; }
+      100% { transform: scaleX(1.22); opacity: 0.95; }
     }
 
-    @keyframes sideDance {
-      0% { transform: rotate(-7deg) scale(0.98); }
-      100% { transform: rotate(7deg) scale(1.07); }
+    .char-arm-l {
+      transform-origin: 24px 36px;
+      animation: armSwingL 0.68s ease-in-out infinite alternate;
     }
 
-    @keyframes balloonRise {
-      0% { transform: translateY(6px) rotate(-5deg); }
-      100% { transform: translateY(-12px) rotate(5deg); }
+    .char-arm-r {
+      transform-origin: 48px 36px;
+      animation: armSwingR 0.68s ease-in-out infinite alternate;
     }
 
-    @media (min-width: 780px) {
+    .char-leg-l {
+      transform-origin: 30px 56px;
+      animation: legStepL 0.68s ease-in-out infinite alternate;
+    }
+
+    .char-leg-r {
+      transform-origin: 42px 56px;
+      animation: legStepR 0.68s ease-in-out infinite alternate;
+    }
+
+    .dhol-stick {
+      transform-origin: 54px 44px;
+      animation: dholBeatHit 0.24s ease-in-out infinite alternate;
+    }
+
+    .dhol-drum-pulse {
+      transform-origin: 36px 46px;
+      animation: dholPulse 0.24s ease-in-out infinite alternate;
+    }
+
+    body.beat-active .char-body-bounce,
+    body.beat-active .char-arm-l,
+    body.beat-active .char-arm-r,
+    body.beat-active .char-leg-l,
+    body.beat-active .char-leg-r {
+      animation-duration: 0.34s;
+    }
+
+    @keyframes bodyBounce {
+      0% { transform: translateY(2px) rotate(-4deg); }
+      100% { transform: translateY(-6px) rotate(4deg); }
+    }
+    @keyframes armSwingL {
+      0% { transform: rotate(26deg); }
+      100% { transform: rotate(-58deg); }
+    }
+    @keyframes armSwingR {
+      0% { transform: rotate(-26deg); }
+      100% { transform: rotate(58deg); }
+    }
+    @keyframes legStepL {
+      0% { transform: rotate(-20deg); }
+      100% { transform: rotate(26deg); }
+    }
+    @keyframes legStepR {
+      0% { transform: rotate(22deg); }
+      100% { transform: rotate(-24deg); }
+    }
+    @keyframes dholBeatHit {
+      0% { transform: rotate(-28deg); }
+      100% { transform: rotate(24deg); }
+    }
+    @keyframes dholPulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.11); }
+    }
+
+    @media (min-width: 820px) {
       .topbar-inner, .container {
-        max-width: calc(100% - 176px);
+        max-width: calc(100% - 216px);
       }
     }
 
@@ -179,34 +344,35 @@
       .side-rail {
         top: 96px;
         bottom: 10px;
-        width: 48px;
+        width: 56px;
         gap: 6px;
       }
-      .side-card {
-        width: 44px;
+      .dancer-pod {
+        width: 52px;
         padding: 4px 2px;
         border-radius: 14px;
       }
-      .side-emoji { font-size: 1.38rem; }
-      .balloon-item { font-size: 1.25rem; }
-      .side-caption { display: none; }
+      .char-svg { width: 46px; height: 56px; }
+      .dancer-label { display: none; }
+      .balloon-bulb { width: 24px; height: 30px; }
       .container {
-        padding-left: 56px;
-        padding-right: 56px;
+        padding-left: 66px;
+        padding-right: 66px;
       }
-      .hero-strip { padding: 14px; }
     }
 
-    body.vibe-off .side-stage { display: none; }
+    body.vibe-off .side-rail,
+    body.vibe-off .balloon-stream,
+    body.vibe-off .cracker-layer,
+    body.vibe-off .stage-bg { display: none; }
 
-    body.vibe-hollywood .stage-bg {
-      filter: hue-rotate(195deg) saturate(1.3);
+    body.vibe-hollywood .dancer-pod {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(3, 105, 161, 0.88));
+      border-color: #38bdf8;
     }
-    body.vibe-dhol .stage-bg {
-      filter: hue-rotate(-18deg) saturate(1.45);
-    }
-    body.vibe-off .stage-bg {
-      display: none;
+    body.vibe-dhol .dancer-pod {
+      background: linear-gradient(160deg, rgba(124, 45, 18, 0.94), rgba(190, 24, 93, 0.88));
+      border-color: #fb923c;
     }
 
     /* Keep UI above background on ALL screens */
@@ -570,22 +736,31 @@
   <div class="stage-bg" aria-hidden="true">
     <div class="stars-layer"></div>
     <div class="cloud-layer"></div>
-    <div class="side-stage">
-      <div class="side-rail left" id="leftSideRail" aria-hidden="true">
-        <div class="balloon-item">🎈</div>
-        <div class="side-card" id="leftDancer1"><span class="side-emoji">💃</span><span class="side-caption">Kathak</span></div>
-        <div class="side-card" id="leftDancer2"><span class="side-emoji">🪷</span><span class="side-caption">Grace</span></div>
-        <div class="side-card" id="leftDancer3"><span class="side-emoji">🩰</span><span class="side-caption">Ballet</span></div>
-        <div class="balloon-item">🎊</div>
-      </div>
-      <div class="side-rail right" id="rightSideRail" aria-hidden="true">
-        <div class="balloon-item">🎈</div>
-        <div class="side-card" id="rightDancer1"><span class="side-emoji">🕺</span><span class="side-caption">Bhangra</span></div>
-        <div class="side-card" id="rightDancer2"><span class="side-emoji">🪩</span><span class="side-caption">Disco</span></div>
-        <div class="side-card" id="rightDancer3"><span class="side-emoji">✨</span><span class="side-caption">Sparkle</span></div>
-        <div class="balloon-item">🎉</div>
-      </div>
-    </div>
+  </div>
+
+  <!-- Nonstop Rising Balloons Stream -->
+  <div class="balloon-stream" id="balloonStream" aria-hidden="true"></div>
+
+  <!-- Real Animated Crackers / Fireworks Bursts -->
+  <div class="cracker-layer" aria-hidden="true">
+    <div class="cracker-burst" style="left:12%;top:16%;animation-delay:0s;"></div>
+    <div class="cracker-trail" style="left:15%;bottom:18%;animation-delay:0.1s;"></div>
+    <div class="cracker-burst" style="right:13%;top:20%;animation-delay:0.7s;"></div>
+    <div class="cracker-trail" style="right:16%;bottom:22%;animation-delay:0.8s;"></div>
+    <div class="cracker-burst" style="left:20%;bottom:16%;animation-delay:1.3s;"></div>
+    <div class="cracker-burst" style="right:19%;bottom:18%;animation-delay:1.8s;"></div>
+  </div>
+
+  <!-- Left & Right Articulated Animated Dancers + Dhol Beater -->
+  <div class="side-rail left" id="leftSideRail" aria-hidden="true">
+    <div class="dancer-pod" id="leftPod1"></div>
+    <div class="dancer-pod" id="leftPod2"></div>
+    <div class="dancer-pod" id="leftPod3"></div>
+  </div>
+  <div class="side-rail right" id="rightSideRail" aria-hidden="true">
+    <div class="dancer-pod" id="rightPod1"></div>
+    <div class="dancer-pod" id="rightPod2"></div>
+    <div class="dancer-pod" id="rightPod3"></div>
   </div>
 
   <header class="topbar">
@@ -635,26 +810,32 @@
       </button>
     </section>
 
-    <!-- Soothing Study & River Ambient Player (48 Auto-Rotating Instrumental Tracks) -->
-    <section class="vibe-bar" id="studyAmbientBar" aria-label="Soothing Study and River Ambience">
+    <!-- Separate Solo Sound Studio: Pure Instruments, River Only, Guitar, Beats -->
+    <section class="vibe-bar" id="studyAmbientBar" aria-label="Separate Solo Sound Studio">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 320px;">
         <span style="font-size:1.15rem;">🎼</span>
         <div>
-          <strong style="font-size:0.9rem;">Study Ambience (48 Unique):</strong>
-          <span id="ambientTrackLabel" style="font-size:0.84rem;color:#fde68a;margin-left:6px;">#1 — Veena + River Flow</span>
+          <strong style="font-size:0.9rem;">Solo Sound Studio (No Mix):</strong>
+          <span id="ambientTrackLabel" style="font-size:0.84rem;color:#fde68a;margin-left:6px;">Bansuri (Solo)</span>
         </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" id="soundGroupBtns">
+        <button type="button" class="vibe-btn active" data-sgroup="all">All Solo</button>
+        <button type="button" class="vibe-btn" data-sgroup="instrument">🎻 Instruments</button>
+        <button type="button" class="vibe-btn" data-sgroup="river">🌊 River Only</button>
+        <button type="button" class="vibe-btn" data-sgroup="beat">🥁 Beats Only</button>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button type="button" class="vibe-btn" id="ambientToggleBtn" style="background:#10b981;color:#0f172a;border-color:#a7f3d0;">
-          ▶ Play Study Music
+          ▶ Play Solo Sound
         </button>
         <button type="button" class="vibe-btn" id="ambientPrevBtn">⏮ Prev</button>
         <button type="button" class="vibe-btn" id="ambientNextBtn">⏭ Next</button>
-        <select id="ambientTrackSelect" aria-label="Select soothing track" style="min-width:170px;padding:6px 10px;border-radius:999px;font-size:0.8rem;background:#0f172a;color:#f8fafc;border:1px solid rgba(255,255,255,0.25);">
+        <select id="ambientTrackSelect" aria-label="Select separate track" style="min-width:210px;padding:6px 10px;border-radius:999px;font-size:0.8rem;background:#0f172a;color:#f8fafc;border:1px solid rgba(255,255,255,0.25);">
         </select>
         <label style="display:flex;align-items:center;gap:5px;font-size:0.8rem;color:#e2e8f0;">
           Vol
-          <input type="range" id="ambientVolSlider" min="0" max="100" value="30" style="width:72px;accent-color:#10b981;" />
+          <input type="range" id="ambientVolSlider" min="0" max="100" value="35" style="width:72px;accent-color:#10b981;" />
         </label>
         <label style="display:flex;align-items:center;gap:4px;font-size:0.8rem;color:#cbd5e1;cursor:pointer;">
           <input type="checkbox" id="ambientAutoRotate" checked style="accent-color:#f59e0b;" />
@@ -940,57 +1121,185 @@
         });
       }
 
-      // Expanded Left/Right Side Dancer & Balloon Vibe Switcher (8 Options)
-      var vibes = {
+      // Real Articulated SVG Dancers + Dhol Beater + Nonstop Balloons Engine
+      function makeDancerSVG(opts) {
+        var shirt = opts.shirt || "#ec4899";
+        var pants = opts.pants || "#f59e0b";
+        var skin = opts.skin || "#fbbf24";
+        var isDhol = !!opts.isDhol;
+        var extra = "";
+        if (isDhol) {
+          extra =
+            '<g class="dhol-drum-pulse">' +
+              '<ellipse cx="36" cy="48" rx="16" ry="11" fill="#dc2626" stroke="#fde047" stroke-width="2"/>' +
+              '<line x1="26" y1="39" x2="26" y2="57" stroke="#fef08a" stroke-width="1.5"/>' +
+              '<line x1="36" y1="37" x2="36" y2="59" stroke="#fef08a" stroke-width="1.5"/>' +
+              '<line x1="46" y1="39" x2="46" y2="57" stroke="#fef08a" stroke-width="1.5"/>' +
+            '</g>' +
+            '<g class="dhol-stick">' +
+              '<line x1="46" y1="42" x2="64" y2="24" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round"/>' +
+              '<circle cx="65" cy="23" r="4" fill="#ef4444"/>' +
+            '</g>';
+        } else {
+          extra =
+            '<g class="char-arm-l"><path d="M24 35 Q12 24 8 14" stroke="' + skin + '" stroke-width="5" stroke-linecap="round" fill="none"/></g>' +
+            '<g class="char-arm-r"><path d="M48 35 Q60 24 64 14" stroke="' + skin + '" stroke-width="5" stroke-linecap="round" fill="none"/></g>';
+        }
+        return (
+          '<svg class="char-svg" viewBox="0 0 72 82">' +
+            '<g class="char-leg-l"><path d="M31 54 L23 76" stroke="' + pants + '" stroke-width="6" stroke-linecap="round"/></g>' +
+            '<g class="char-leg-r"><path d="M41 54 L50 76" stroke="' + pants + '" stroke-width="6" stroke-linecap="round"/></g>' +
+            '<g class="char-body-bounce">' +
+              '<path d="M23 33 Q36 28 49 33 L46 56 L26 56 Z" fill="' + shirt + '"/>' +
+              '<circle cx="36" cy="21" r="10.5" fill="' + skin + '"/>' +
+              '<path d="M25 19 Q36 8 47 19" fill="#1e1b4b"/>' +
+              '<circle cx="32.5" cy="21" r="1.6" fill="#0f172a"/>' +
+              '<circle cx="39.5" cy="21" r="1.6" fill="#0f172a"/>' +
+              '<path d="M32.5 25.5 Q36 29 39.5 25.5" stroke="#9f1239" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+              extra +
+            '</g>' +
+          '</svg>'
+        );
+      }
+
+      var vibeConfigs = {
         bollywood: {
           cls: "vibe-bollywood",
-          left: [["💃", "Bollywood"], ["🌺", "Rang"], ["🎶", "Sur"]],
-          right: [["🕺", "Filmy"], ["✨", "Glow"], ["🎧", "Beat"]],
-          bLeft: ["🎈", "🎊"], bRight: ["🎈", "🎉"]
+          left: [
+            { label: "Filmy Dance", shirt: "#ec4899", pants: "#facc15", skin: "#fcd34d" },
+            { label: "Dhol Beat", shirt: "#ef4444", pants: "#fde047", skin: "#fdba74", isDhol: true },
+            { label: "Rang Stage", shirt: "#a855f7", pants: "#38bdf8", skin: "#fcd34d" }
+          ],
+          right: [
+            { label: "Dhol Master", shirt: "#f97316", pants: "#fef08a", skin: "#fdba74", isDhol: true },
+            { label: "Disco Move", shirt: "#06b6d4", pants: "#f472b6", skin: "#fcd34d" },
+            { label: "Garba Step", shirt: "#eab308", pants: "#e11d48", skin: "#fcd34d" }
+          ],
+          balloons: ["#ef4444", "#ec4899", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7"]
         },
         kathak: {
           cls: "vibe-bollywood",
-          left: [["🪷", "Lotus"], ["💃", "Kathak"], ["🔔", "Ghunghroo"]],
-          right: [["🦢", "Grace"], ["🙏", "Shanti"], ["🌸", "Bloom"]],
-          bLeft: ["🏮", "🌸"], bRight: ["🏮", "✨"]
+          left: [
+            { label: "Kathak", shirt: "#f43f5e", pants: "#fde047", skin: "#fed7aa" },
+            { label: "Tabla/Dhol", shirt: "#d97706", pants: "#fef3c7", skin: "#fed7aa", isDhol: true },
+            { label: "Grace", shirt: "#c084fc", pants: "#fbcfe8", skin: "#fed7aa" }
+          ],
+          right: [
+            { label: "Ghunghroo", shirt: "#e11d48", pants: "#fde047", skin: "#fed7aa" },
+            { label: "Lotus Spin", shirt: "#ec4899", pants: "#a7f3d0", skin: "#fed7aa" },
+            { label: "Dholak", shirt: "#ea580c", pants: "#fde68a", skin: "#fed7aa", isDhol: true }
+          ],
+          balloons: ["#f43f5e", "#fb7185", "#f59e0b", "#f472b6", "#c084fc", "#fda4af"]
         },
         bhangra: {
           cls: "vibe-dhol",
-          left: [["🥁", "Dhol 1"], ["🕺", "Bhangra"], ["🔥", "Josh"]],
-          right: [["🥁", "Dhol 2"], ["💃", "Giddha"], ["🔊", "Bass"]],
-          bLeft: ["🎊", "🟡"], bRight: ["🎉", "🟠"]
+          left: [
+            { label: "Dhol 1", shirt: "#ea580c", pants: "#facc15", skin: "#fdba74", isDhol: true },
+            { label: "Bhangra", shirt: "#16a34a", pants: "#fde047", skin: "#fdba74" },
+            { label: "Josh", shirt: "#dc2626", pants: "#fef08a", skin: "#fdba74" }
+          ],
+          right: [
+            { label: "Dhol 2", shirt: "#e11d48", pants: "#facc15", skin: "#fdba74", isDhol: true },
+            { label: "Giddha", shirt: "#db2777", pants: "#fde047", skin: "#fdba74" },
+            { label: "Bass DJ", shirt: "#f59e0b", pants: "#38bdf8", skin: "#fdba74" }
+          ],
+          balloons: ["#f97316", "#facc15", "#ef4444", "#22c55e", "#ec4899", "#fb923c"]
         },
         balloons: {
           cls: "vibe-hollywood",
-          left: [["🎈", "Red"], ["🎈", "Pink"], ["🎈", "Sky"]],
-          right: [["🎈", "Gold"], ["🎈", "Mint"], ["🎈", "Violet"]],
-          bLeft: ["🎀", "🎁"], bRight: ["🎀", "🥳"]
+          left: [
+            { label: "Party 1", shirt: "#38bdf8", pants: "#f472b6", skin: "#fde68a" },
+            { label: "Mela Beat", shirt: "#f59e0b", pants: "#22c55e", skin: "#fde68a", isDhol: true },
+            { label: "Joy", shirt: "#a855f7", pants: "#fde047", skin: "#fde68a" }
+          ],
+          right: [
+            { label: "Festive", shirt: "#ec4899", pants: "#38bdf8", skin: "#fde68a" },
+            { label: "Drum Pop", shirt: "#22c55e", pants: "#facc15", skin: "#fde68a", isDhol: true },
+            { label: "Cheers", shirt: "#ef4444", pants: "#fde047", skin: "#fde68a" }
+          ],
+          balloons: ["#ff3b30", "#ff9500", "#ffcc00", "#34c759", "#007aff", "#af52de", "#ff2d55"]
         },
         hollywood: {
           cls: "vibe-hollywood",
-          left: [["🪩", "Disco"], ["🕺", "Groove"], ["⚡", "Neon"]],
-          right: [["💃", "Stage"], ["🎛️", "Club"], ["🌟", "Star"]],
-          bLeft: ["💜", "💎"], bRight: ["💙", "🪩"]
+          left: [
+            { label: "Disco", shirt: "#06b6d4", pants: "#e879f9", skin: "#fde68a" },
+            { label: "Beat Box", shirt: "#3b82f6", pants: "#22d3ee", skin: "#fde68a", isDhol: true },
+            { label: "Neon", shirt: "#8b5cf6", pants: "#f472b6", skin: "#fde68a" }
+          ],
+          right: [
+            { label: "Club DJ", shirt: "#0ea5e9", pants: "#fde047", skin: "#fde68a", isDhol: true },
+            { label: "Groove", shirt: "#ec4899", pants: "#38bdf8", skin: "#fde68a" },
+            { label: "Star", shirt: "#22c55e", pants: "#fde047", skin: "#fde68a" }
+          ],
+          balloons: ["#06b6d4", "#3b82f6", "#a855f7", "#ec4899", "#22d3ee", "#fde047"]
         },
         ballet: {
           cls: "vibe-hollywood",
-          left: [["🩰", "Ballet"], ["☁️", "Cloud"], ["🌙", "Dream"]],
-          right: [["🦢", "Swan"], ["💫", "Soft"], ["🎼", "Waltz"]],
-          bLeft: ["🫧", "🤍"], bRight: ["🫧", "🩷"]
+          left: [
+            { label: "Ballet", shirt: "#f472b6", pants: "#fbcfe8", skin: "#fed7aa" },
+            { label: "Chimes", shirt: "#c084fc", pants: "#e9d5ff", skin: "#fed7aa" },
+            { label: "Cloud", shirt: "#38bdf8", pants: "#bae6fd", skin: "#fed7aa" }
+          ],
+          right: [
+            { label: "Swan", shirt: "#fb7185", pants: "#ffe4e6", skin: "#fed7aa" },
+            { label: "Waltz", shirt: "#a855f7", pants: "#f3e8ff", skin: "#fed7aa" },
+            { label: "Dream", shirt: "#2dd4bf", pants: "#ccfbf1", skin: "#fed7aa" }
+          ],
+          balloons: ["#f472b6", "#c084fc", "#38bdf8", "#fda4af", "#a5f3fc", "#f9a8d4"]
         },
         garba: {
           cls: "vibe-dhol",
-          left: [["🪔", "Deep"], ["💃", "Garba"], ["🏵️", "Navratri"]],
-          right: [["🕺", "Dandiya"], ["✨", "Raas"], ["🎆", "Utsav"]],
-          bLeft: ["🪔", "🌼"], bRight: ["🪔", "🌺"]
+          left: [
+            { label: "Garba", shirt: "#eab308", pants: "#dc2626", skin: "#fdba74" },
+            { label: "Navratri", shirt: "#f97316", pants: "#9333ea", skin: "#fdba74", isDhol: true },
+            { label: "Utsav", shirt: "#ec4899", pants: "#facc15", skin: "#fdba74" }
+          ],
+          right: [
+            { label: "Dandiya", shirt: "#dc2626", pants: "#facc15", skin: "#fdba74", isDhol: true },
+            { label: "Raas", shirt: "#9333ea", pants: "#fde047", skin: "#fdba74" },
+            { label: "Deep", shirt: "#f59e0b", pants: "#e11d48", skin: "#fdba74" }
+          ],
+          balloons: ["#f59e0b", "#ef4444", "#ec4899", "#a855f7", "#eab308", "#fb923c"]
         },
         off: { cls: "vibe-off" }
       };
 
-      function setCard(id, pair) {
-        var el = document.getElementById(id);
-        if (el && pair) {
-          el.innerHTML = '<span class="side-emoji">' + pair[0] + '</span><span class="side-caption">' + pair[1] + '</span>';
+      function buildBalloons(colors) {
+        var stream = document.getElementById("balloonStream");
+        if (!stream) return;
+        stream.innerHTML = "";
+        var cols = colors || ["#ef4444", "#ec4899", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7"];
+        for (var i = 0; i < 14; i++) {
+          var b = document.createElement("div");
+          b.className = "rising-balloon";
+          var leftPct = (i * 7.2 + (i % 2 === 0 ? 1.5 : 3.5)) % 96;
+          var dur = 6.5 + (i % 5) * 1.4;
+          var delay = -(i * 0.9);
+          var c = cols[i % cols.length];
+          b.style.left = leftPct + "%";
+          b.style.animationDuration = dur + "s";
+          b.style.animationDelay = delay + "s";
+          b.innerHTML =
+            '<div class="balloon-bulb" style="background:' + c + ';border-bottom-color:' + c + ';"></div>' +
+            '<div class="balloon-string"></div>';
+          stream.appendChild(b);
+        }
+      }
+
+      function applyVibe(key) {
+        var cfg = vibeConfigs[key] || vibeConfigs.bollywood;
+        var beatOn = document.body.classList.contains("beat-active");
+        document.body.className = cfg.cls + (beatOn ? " beat-active" : "");
+        if (cfg.left && cfg.right) {
+          var lIds = ["leftPod1", "leftPod2", "leftPod3"];
+          var rIds = ["rightPod1", "rightPod2", "rightPod3"];
+          for (var i = 0; i < 3; i++) {
+            var le = document.getElementById(lIds[i]);
+            var re = document.getElementById(rIds[i]);
+            if (le) le.innerHTML = makeDancerSVG(cfg.left[i]) + '<span class="dancer-label">' + cfg.left[i].label + '</span>';
+            if (re) re.innerHTML = makeDancerSVG(cfg.right[i]) + '<span class="dancer-label">' + cfg.right[i].label + '</span>';
+          }
+          buildBalloons(cfg.balloons);
         }
       }
 
@@ -998,31 +1307,12 @@
       vibeBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
           var key = btn.getAttribute("data-vibe");
-          var cfg = vibes[key] || vibes.bollywood;
-          document.body.className = cfg.cls;
           vibeBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
-          if (cfg.left && cfg.right) {
-            setCard("leftDancer1", cfg.left[0]);
-            setCard("leftDancer2", cfg.left[1]);
-            setCard("leftDancer3", cfg.left[2]);
-            setCard("rightDancer1", cfg.right[0]);
-            setCard("rightDancer2", cfg.right[1]);
-            setCard("rightDancer3", cfg.right[2]);
-            var lRail = document.getElementById("leftSideRail");
-            var rRail = document.getElementById("rightSideRail");
-            if (lRail) {
-              var lb = lRail.querySelectorAll(".balloon-item");
-              if (lb[0]) lb[0].textContent = cfg.bLeft[0];
-              if (lb[1]) lb[1].textContent = cfg.bLeft[1];
-            }
-            if (rRail) {
-              var rb = rRail.querySelectorAll(".balloon-item");
-              if (rb[0]) rb[0].textContent = cfg.bRight[0];
-              if (rb[1]) rb[1].textContent = cfg.bRight[1];
-            }
-          }
+          applyVibe(key);
         });
       });
+
+      applyVibe("bollywood");
 
       // Lightweight Web Audio API Dhol + DJ Beat Synth (No external MP3 needed)
       var audioCtx = null;
@@ -1063,7 +1353,7 @@
 
       function stopBeat() {
         if (beatTimer) { clearInterval(beatTimer); beatTimer = null; }
-        eqEl.classList.add("paused");
+        eqEl.classList.add("paused"); document.body.classList.remove("beat-active");
         beatBtn.textContent = "▶ Play Dhol DJ Beat";
       }
 
@@ -1074,7 +1364,7 @@
         if (!audioCtx) audioCtx = new AudioContextClass();
         if (audioCtx.state === "suspended") audioCtx.resume();
 
-        eqEl.classList.remove("paused");
+        eqEl.classList.remove("paused"); document.body.classList.add("beat-active");
         beatBtn.textContent = "⏸ Stop Dhol DJ Beat";
         beatTimer = setInterval(function () {
           var s = step % 8;
@@ -1096,49 +1386,41 @@
 
   <script>
     (function () {
-      var instruments = [
-        { id: "veena", label: "Veena", wave: "triangle", pluck: true, vibrato: 4.2, detune: 6, tempo: 2550, river: 0.42 },
-        { id: "violin", label: "Violin", wave: "sawtooth", pluck: false, vibrato: 5.4, detune: 9, tempo: 2700, river: 0.34 },
-        { id: "sitar", label: "Sitar", wave: "sawtooth", pluck: true, vibrato: 3.6, detune: 11, tempo: 2400, river: 0.40 },
-        { id: "flute", label: "Bansuri Flute", wave: "sine", pluck: false, vibrato: 4.8, detune: 3, tempo: 2650, river: 0.52 },
-        { id: "santoor", label: "Santoor", wave: "triangle", pluck: true, vibrato: 2.5, detune: 5, tempo: 2150, river: 0.38 },
-        { id: "harp", label: "Harp", wave: "sine", pluck: true, vibrato: 2.0, detune: 4, tempo: 2250, river: 0.48 },
-        { id: "cello", label: "Cello Pad", wave: "triangle", pluck: false, vibrato: 3.2, detune: 7, tempo: 3000, river: 0.35 },
-        { id: "kalimba", label: "Kalimba", wave: "sine", pluck: true, vibrato: 3.8, detune: 2, tempo: 2050, river: 0.46 }
+      // Strictly SEPARATE solo tracks — no river mixed into instruments, no drone mixed into beats
+      var soloTracks = [
+        // Pure Solo Instruments (No River, No Drone)
+        { id: "bansuri", group: "instrument", title: "Bansuri (Solo Flute)", mode: "melody", wave: "sine", pluck: false, vibrato: 5.0, detune: 2, tempo: 720, notes: [293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63] },
+        { id: "violin", group: "instrument", title: "Violin (Solo Strings)", mode: "melody", wave: "sawtooth", pluck: false, vibrato: 5.8, detune: 6, tempo: 780, notes: [293.66, 369.99, 440.00, 587.33, 523.25, 440.00, 369.99, 329.63] },
+        { id: "veena", group: "instrument", title: "Veena (Solo Classical)", mode: "melody", wave: "triangle", pluck: true, vibrato: 3.8, detune: 4, tempo: 640, notes: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 329.63] },
+        { id: "guitar", group: "instrument", title: "Acoustic Guitar (Solo)", mode: "melody", wave: "triangle", pluck: true, vibrato: 1.5, detune: 3, tempo: 520, notes: [196.00, 246.94, 293.66, 392.00, 329.63, 293.66, 246.94, 196.00] },
+        { id: "sitar", group: "instrument", title: "Sitar (Solo Pluck)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 3.2, detune: 8, tempo: 610, notes: [220.00, 246.94, 293.66, 329.63, 392.00, 440.00, 392.00, 293.66] },
+        { id: "santoor", group: "instrument", title: "Santoor (Solo Hammer)", mode: "melody", wave: "triangle", pluck: true, vibrato: 2.0, detune: 2, tempo: 460, notes: [261.63, 329.63, 392.00, 523.25, 659.25, 523.25, 392.00, 329.63] },
+        { id: "harp", group: "instrument", title: "Harp (Solo Arpeggio)", mode: "melody", wave: "sine", pluck: true, vibrato: 1.2, detune: 2, tempo: 490, notes: [261.63, 329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 329.63] },
+        { id: "cello", group: "instrument", title: "Cello (Solo Low Bow)", mode: "melody", wave: "triangle", pluck: false, vibrato: 3.0, detune: 4, tempo: 920, notes: [130.81, 146.83, 174.61, 196.00, 174.61, 146.83, 130.81, 98.00] },
+
+        // Pure River Only (No Instruments)
+        { id: "river_calm", group: "river", title: "River Flow (Calm Stream)", mode: "river", centerFreq: 520, q: 0.65, lfoRate: 0.10, gain: 0.55 },
+        { id: "river_brook", group: "river", title: "Mountain Brook (Crystal Water)", mode: "river", centerFreq: 960, q: 0.9, lfoRate: 0.18, gain: 0.48 },
+        { id: "river_deep", group: "river", title: "Deep River (Wide Current)", mode: "river", centerFreq: 340, q: 0.5, lfoRate: 0.07, gain: 0.62 },
+
+        // Pure Beats Only (No Melody, No River)
+        { id: "dhol_solo", group: "beat", title: "Dhol Beat (Solo Punjabi)", mode: "beat", pattern: "dhol", tempo: 240 },
+        { id: "tabla_solo", group: "beat", title: "Tabla Taal (Solo Teentaal)", mode: "beat", pattern: "tabla", tempo: 260 },
+        { id: "dj_kick", group: "beat", title: "DJ Bass Beat (Solo Club)", mode: "beat", pattern: "dj", tempo: 220 }
       ];
 
-      var ragasAndScales = [
-        { name: "Yaman (Peaceful)", notes: [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25] },
-        { name: "Bhupali (Morning Calm)", notes: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25] },
-        { name: "Malkauns (Deep Focus)", notes: [220.00, 261.63, 293.66, 349.23, 392.00, 440.00, 523.25, 587.33] },
-        { name: "Desh (Rain & River)", notes: [293.66, 329.63, 392.00, 440.00, 493.88, 587.33, 659.25, 783.99] },
-        { name: "Lydian Breeze", notes: [174.61, 220.00, 261.63, 329.63, 349.23, 440.00, 523.25, 659.25] },
-        { name: "Dorian Study", notes: [196.00, 220.00, 233.08, 293.66, 329.63, 392.00, 440.00, 587.33] }
-      ];
-
-      var tracks = [];
-      for (var s = 0; s < ragasAndScales.length; s++) {
-        for (var i = 0; i < instruments.length; i++) {
-          var inst = instruments[i];
-          var sc = ragasAndScales[s];
-          tracks.push({
-            idx: tracks.length,
-            title: "#" + (tracks.length + 1) + " — " + inst.label + " • " + sc.name + " + River",
-            inst: inst,
-            notes: sc.notes
-          });
-        }
-      }
+      var activeGroup = "all";
+      var filteredIndices = soloTracks.map(function (_, i) { return i; });
+      var trackIdx = 0;
+      var stepIdx = 0;
+      var isPlaying = false;
+      var loopTimer = null;
+      var lastAutoChangeAt = 0;
 
       var ctx = null;
       var masterGain = null;
+      var riverSrc = null;
       var riverGain = null;
-      var musicGain = null;
-      var noteTimer = null;
-      var isPlaying = false;
-      var trackIdx = 0;
-      var stepIdx = 0;
-      var lastAutoChangeAt = 0;
       var activeNodes = [];
 
       var toggleBtn = document.getElementById("ambientToggleBtn");
@@ -1148,175 +1430,63 @@
       var volSlider = document.getElementById("ambientVolSlider");
       var autoRotateChk = document.getElementById("ambientAutoRotate");
       var labelEl = document.getElementById("ambientTrackLabel");
+      var groupBtns = document.querySelectorAll("#soundGroupBtns .vibe-btn[data-sgroup]");
 
-      if (selectEl) {
-        tracks.forEach(function (t, idx) {
+      function rebuildSelect() {
+        if (!selectEl) return;
+        filteredIndices = [];
+        soloTracks.forEach(function (t, i) {
+          if (activeGroup === "all" || t.group === activeGroup) filteredIndices.push(i);
+        });
+        if (filteredIndices.indexOf(trackIdx) === -1 && filteredIndices.length) {
+          trackIdx = filteredIndices[0];
+        }
+        selectEl.innerHTML = "";
+        filteredIndices.forEach(function (realIdx) {
           var opt = document.createElement("option");
-          opt.value = String(idx);
-          opt.textContent = t.title;
+          opt.value = String(realIdx);
+          opt.textContent = soloTracks[realIdx].title;
+          if (realIdx === trackIdx) opt.selected = true;
           selectEl.appendChild(opt);
         });
-        selectEl.addEventListener("change", function () {
-          trackIdx = parseInt(selectEl.value, 10) || 0;
-          updateLabel();
-          if (isPlaying && ctx) startTrackLoop();
-        });
+        updateLabel();
       }
 
       function updateLabel() {
-        var t = tracks[trackIdx];
+        var t = soloTracks[trackIdx] || soloTracks[0];
         if (labelEl) labelEl.textContent = t.title;
         if (selectEl) selectEl.value = String(trackIdx);
       }
 
-      function clearTimers() {
-        if (noteTimer) {
-          clearInterval(noteTimer);
-          noteTimer = null;
+      function clearLoop() {
+        if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+      }
+
+      function stopRiverNode() {
+        if (riverSrc) {
+          try { riverSrc.stop(0); } catch (e) {}
+          try { riverSrc.disconnect(); } catch (e) {}
+          riverSrc = null;
         }
+        riverGain = null;
       }
 
       function stopActiveNodes() {
         while (activeNodes.length) {
-          var item = activeNodes.pop();
-          try { item.stop(0); } catch (e) {}
-          try { item.disconnect(); } catch (e) {}
+          var n = activeNodes.pop();
+          try { n.stop(0); } catch (e) {}
+          try { n.disconnect(); } catch (e) {}
         }
       }
 
-      function createRiverNoise(audioCtx) {
-        var bufferSize = audioCtx.sampleRate * 3;
-        var buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        var data = buffer.getChannelData(0);
-        var lastOut = 0.0;
-        for (var i = 0; i < bufferSize; i++) {
-          var white = Math.random() * 2 - 1;
-          data[i] = (lastOut + 0.035 * white) / 1.035;
-          lastOut = data[i];
-          data[i] *= 2.2;
-        }
-        var src = audioCtx.createBufferSource();
-        src.buffer = buffer;
-        src.loop = true;
-
-        var bandpass = audioCtx.createBiquadFilter();
-        bandpass.type = "bandpass";
-        bandpass.frequency.value = 590;
-        bandpass.Q.value = 0.6;
-
-        var lfo = audioCtx.createOscillator();
-        var lfoGain = audioCtx.createGain();
-        lfo.frequency.value = 0.12;
-        lfoGain.gain.value = 210;
-        lfo.connect(lfoGain);
-        lfoGain.connect(bandpass.frequency);
-
-        riverGain = audioCtx.createGain();
-        riverGain.gain.value = tracks[trackIdx].inst.river;
-
-        src.connect(bandpass);
-        bandpass.connect(riverGain);
-        riverGain.connect(musicGain);
-
-        src.start();
-        lfo.start();
-        return src;
-      }
-
-      function playInstrumentNote(freq, inst, stepNum) {
-        if (!ctx || !musicGain || !isPlaying || ctx.state === "suspended") return;
-        var now = ctx.currentTime;
-
-        var osc = ctx.createOscillator();
-        var filter = ctx.createBiquadFilter();
-        var env = ctx.createGain();
-
-        osc.type = inst.wave;
-        osc.frequency.setValueAtTime(freq, now);
-        osc.detune.setValueAtTime((Math.random() - 0.5) * inst.detune, now);
-
-        var lfo = ctx.createOscillator();
-        var lfoGain = audioCtxSafeGain(ctx, inst.pluck ? 2.2 : 5.5);
-        lfo.frequency.value = inst.vibrato;
-        lfo.connect(lfoGain);
-        lfoGain.connect(osc.frequency);
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(inst.pluck ? 1900 : 1150, now);
-        filter.Q.value = 0.9;
-
-        var attack = inst.pluck ? 0.06 : 0.55;
-        var dur = inst.pluck ? 2.5 : 3.6;
-        var peak = inst.pluck ? 0.15 : 0.11;
-
-        env.gain.setValueAtTime(0.0001, now);
-        env.gain.exponentialRampToValueAtTime(peak, now + attack);
-        env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-        osc.connect(filter);
-        filter.connect(env);
-        env.connect(musicGain);
-
-        osc.start(now);
-        lfo.start(now);
-        osc.stop(now + dur + 0.08);
-        lfo.stop(now + dur + 0.08);
-        activeNodes.push(osc, lfo);
-
-        if (stepNum % 4 === 0) {
-          var drone = ctx.createOscillator();
-          var dGain = ctx.createGain();
-          drone.type = "sine";
-          drone.frequency.setValueAtTime(tracks[trackIdx].notes[0] * 0.5, now);
-          dGain.gain.setValueAtTime(0.0001, now);
-          dGain.gain.exponentialRampToValueAtTime(0.045, now + 0.8);
-          dGain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.6);
-          drone.connect(dGain);
-          dGain.connect(musicGain);
-          drone.start(now);
-          drone.stop(now + dur + 0.7);
-          activeNodes.push(drone);
-        }
-      }
-
-      function audioCtxSafeGain(audioCtx, val) {
-        var g = audioCtx.createGain();
-        g.gain.value = val;
-        return g;
-      }
-
-      function startTrackLoop() {
-        clearTimers();
-        var t = tracks[trackIdx];
-        if (riverGain && ctx) {
-          riverGain.gain.cancelScheduledValues(ctx.currentTime);
-          riverGain.gain.setValueAtTime(t.inst.river, ctx.currentTime);
-        }
-        stepIdx = 0;
-        playInstrumentNote(t.notes[0], t.inst, 0);
-        noteTimer = setInterval(function () {
-          if (!isPlaying || !ctx || ctx.state === "suspended") return;
-          var tr = tracks[trackIdx];
-          stepIdx = (stepIdx + 1) % tr.notes.length;
-          var notePos = (stepIdx * 2 + (Math.random() > 0.65 ? 1 : 0)) % tr.notes.length;
-          playInstrumentNote(tr.notes[notePos], tr.inst, stepIdx);
-        }, t.inst.tempo);
-      }
-
-      function ensureAudio() {
+      function ensureCtx() {
         var AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return false;
         if (!ctx) {
           ctx = new AudioCtx();
           masterGain = ctx.createGain();
-          masterGain.gain.value = (parseInt(volSlider ? volSlider.value : "30", 10) || 30) / 100 * 0.42;
+          masterGain.gain.value = (parseInt(volSlider ? volSlider.value : "35", 10) || 35) / 100 * 0.65;
           masterGain.connect(ctx.destination);
-
-          musicGain = ctx.createGain();
-          musicGain.gain.value = 0.85;
-          musicGain.connect(masterGain);
-
-          createRiverNoise(ctx);
         }
         if (ctx.state === "suspended") {
           ctx.resume().catch(function () {});
@@ -1324,28 +1494,175 @@
         return true;
       }
 
+      function startRiverOnly(t) {
+        stopRiverNode();
+        var bufferSize = ctx.sampleRate * 3;
+        var buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        var data = buffer.getChannelData(0);
+        var lastOut = 0.0;
+        for (var i = 0; i < bufferSize; i++) {
+          var white = Math.random() * 2 - 1;
+          data[i] = (lastOut + 0.04 * white) / 1.04;
+          lastOut = data[i];
+          data[i] *= 2.4;
+        }
+        var src = ctx.createBufferSource();
+        src.buffer = buffer;
+        src.loop = true;
+
+        var bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = t.centerFreq || 520;
+        bp.Q.value = t.q || 0.65;
+
+        var lfo = ctx.createOscillator();
+        var lfoGain = ctx.createGain();
+        lfo.frequency.value = t.lfoRate || 0.1;
+        lfoGain.gain.value = 180;
+        lfo.connect(lfoGain);
+        lfoGain.connect(bp.frequency);
+
+        riverGain = ctx.createGain();
+        riverGain.gain.value = t.gain || 0.55;
+
+        src.connect(bp);
+        bp.connect(riverGain);
+        riverGain.connect(masterGain);
+
+        src.start();
+        lfo.start();
+        riverSrc = src;
+        activeNodes.push(lfo);
+      }
+
+      function playSoloNote(freq, t) {
+        if (!ctx || !masterGain || !isPlaying || ctx.state === "suspended") return;
+        var now = ctx.currentTime;
+        var osc = ctx.createOscillator();
+        var filter = ctx.createBiquadFilter();
+        var env = ctx.createGain();
+
+        osc.type = t.wave;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.detune.setValueAtTime((Math.random() - 0.5) * (t.detune || 3), now);
+
+        var lfo = ctx.createOscillator();
+        var lfoGain = ctx.createGain();
+        lfo.frequency.value = t.vibrato || 3;
+        lfoGain.gain.value = t.pluck ? 1.5 : 4.2;
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(t.pluck ? 2100 : 1200, now);
+
+        var attack = t.pluck ? 0.025 : 0.16;
+        var dur = t.pluck ? 1.15 : 1.35;
+        var peak = t.pluck ? 0.34 : 0.26;
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.exponentialRampToValueAtTime(peak, now + attack);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(filter);
+        filter.connect(env);
+        env.connect(masterGain);
+
+        osc.start(now);
+        lfo.start(now);
+        osc.stop(now + dur + 0.05);
+        lfo.stop(now + dur + 0.05);
+        activeNodes.push(osc, lfo);
+      }
+
+      function playSoloBeat(pattern, s) {
+        if (!ctx || !masterGain || !isPlaying || ctx.state === "suspended") return;
+        var now = ctx.currentTime;
+        var step = s % 8;
+        var freq = 120;
+        var type = "triangle";
+        var dur = 0.16;
+        var gainVal = 0.35;
+
+        if (pattern === "dhol") {
+          if (step === 0 || step === 4) { freq = 115; type = "sine"; dur = 0.22; gainVal = 0.45; }
+          else if (step === 2 || step === 6) { freq = 205; type = "triangle"; dur = 0.15; gainVal = 0.35; }
+          else { freq = 290; type = "triangle"; dur = 0.1; gainVal = 0.22; }
+        } else if (pattern === "tabla") {
+          if (step === 0 || step === 5) { freq = 140; type = "sine"; dur = 0.2; gainVal = 0.38; }
+          else { freq = 340; type = "triangle"; dur = 0.12; gainVal = 0.28; }
+        } else {
+          if (step % 2 === 0) { freq = 128; type = "sine"; dur = 0.18; gainVal = 0.46; }
+          else { freq = 85; type = "triangle"; dur = 0.09; gainVal = 0.18; }
+        }
+
+        var osc = ctx.createOscillator();
+        var env = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + dur);
+        env.gain.setValueAtTime(gainVal, now);
+        env.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(env);
+        env.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.03);
+        activeNodes.push(osc);
+      }
+
+      function startCurrentTrack() {
+        clearLoop();
+        stopActiveNodes();
+        stopRiverNode();
+        var t = soloTracks[trackIdx] || soloTracks[0];
+        stepIdx = 0;
+
+        if (t.mode === "river") {
+          startRiverOnly(t);
+          return;
+        }
+
+        if (t.mode === "melody") {
+          playSoloNote(t.notes[0], t);
+          loopTimer = setInterval(function () {
+            if (!isPlaying) return;
+            stepIdx = (stepIdx + 1) % t.notes.length;
+            playSoloNote(t.notes[stepIdx], t);
+          }, t.tempo);
+        } else if (t.mode === "beat") {
+          playSoloBeat(t.pattern, 0);
+          loopTimer = setInterval(function () {
+            if (!isPlaying) return;
+            stepIdx++;
+            playSoloBeat(t.pattern, stepIdx);
+          }, t.tempo);
+        }
+      }
+
       function startAmbient() {
-        if (!ensureAudio()) return;
+        if (!ensureCtx()) return;
         isPlaying = true;
-        if (toggleBtn) toggleBtn.textContent = "⏸ Pause Study Music";
+        if (masterGain && ctx) {
+          var v = (parseInt(volSlider ? volSlider.value : "35", 10) || 35) / 100 * 0.65;
+          try { masterGain.gain.cancelScheduledValues(ctx.currentTime); masterGain.gain.setValueAtTime(v, ctx.currentTime); } catch (e) {}
+        }
+        if (toggleBtn) toggleBtn.textContent = "⏸ Pause Solo Sound";
         updateLabel();
-        startTrackLoop();
+        startCurrentTrack();
       }
 
       function stopAmbient() {
         isPlaying = false;
-        clearTimers();
+        clearLoop();
         stopActiveNodes();
+        stopRiverNode();
         if (masterGain && ctx) {
-          try {
-            masterGain.gain.cancelScheduledValues(ctx.currentTime);
-            masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-          } catch (e) {}
+          try { masterGain.gain.cancelScheduledValues(ctx.currentTime); masterGain.gain.setValueAtTime(0.0001, ctx.currentTime); } catch (e) {}
         }
         if (ctx && ctx.state === "running") {
           ctx.suspend().catch(function () {});
         }
-        if (toggleBtn) toggleBtn.textContent = "▶ Play Study Music";
+        if (toggleBtn) toggleBtn.textContent = "▶ Play Solo Sound";
       }
 
       function stepTrack(delta, autoOnlyIfPlaying) {
@@ -1355,34 +1672,39 @@
           if (nowMs - lastAutoChangeAt < 700) return;
         }
         lastAutoChangeAt = nowMs;
-        trackIdx = (trackIdx + delta + tracks.length) % tracks.length;
+        var pos = filteredIndices.indexOf(trackIdx);
+        if (pos === -1) pos = 0;
+        pos = (pos + delta + filteredIndices.length) % filteredIndices.length;
+        trackIdx = filteredIndices[pos];
         updateLabel();
-        if (isPlaying && ctx) startTrackLoop();
+        if (isPlaying && ctx) startCurrentTrack();
       }
 
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", function () {
-          if (isPlaying) {
-            stopAmbient();
-          } else {
-            if (masterGain && ctx) {
-              var v = (parseInt(volSlider ? volSlider.value : "30", 10) || 30) / 100 * 0.42;
-              try {
-                masterGain.gain.cancelScheduledValues(ctx.currentTime);
-                masterGain.gain.setValueAtTime(v, ctx.currentTime);
-              } catch (e) {}
-            }
-            startAmbient();
-          }
+      groupBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeGroup = btn.getAttribute("data-sgroup") || "all";
+          groupBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          rebuildSelect();
+          if (isPlaying && ctx) startCurrentTrack();
+        });
+      });
+
+      if (selectEl) {
+        selectEl.addEventListener("change", function () {
+          trackIdx = parseInt(selectEl.value, 10) || 0;
+          updateLabel();
+          if (isPlaying && ctx) startCurrentTrack();
         });
       }
+
+      if (toggleBtn) toggleBtn.addEventListener("click", function () { isPlaying ? stopAmbient() : startAmbient(); });
       if (prevBtn) prevBtn.addEventListener("click", function () { stepTrack(-1, false); });
       if (nextBtn) nextBtn.addEventListener("click", function () { stepTrack(1, false); });
 
       if (volSlider) {
         volSlider.addEventListener("input", function () {
           if (masterGain && ctx) {
-            var v = (parseInt(volSlider.value, 10) || 0) / 100 * 0.42;
+            var v = (parseInt(volSlider.value, 10) || 0) / 100 * 0.65;
             masterGain.gain.setTargetAtTime(v, ctx.currentTime, 0.08);
           }
         });
@@ -1405,7 +1727,7 @@
         isPlaying: function () { return isPlaying; }
       };
 
-      updateLabel();
+      rebuildSelect();
     })();
   </script>
 
