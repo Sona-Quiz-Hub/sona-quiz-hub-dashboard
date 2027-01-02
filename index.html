@@ -132,11 +132,11 @@
     }
 
     @keyframes riseNonstop {
-      0% { transform: translate3d(0, 8vh, 0) rotate(-8deg) scale(0.92); opacity: 0; }
-      12% { opacity: 0.96; }
-      50% { transform: translate3d(26px, -56vh, 0) rotate(9deg) scale(1.04); opacity: 0.98; }
-      88% { opacity: 0.92; }
-      100% { transform: translate3d(-22px, -124vh, 0) rotate(-7deg) scale(0.96); opacity: 0; }
+      0% { transform: translateY(0) translateX(0) rotate(-6deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateY(-55vh) translateX(14px) rotate(6deg); }
+      90% { opacity: 1; }
+      100% { transform: translateY(-115vh) translateX(-10px) rotate(-5deg); opacity: 0; }
     }
 
     /* Real Animated Crackers / Fireworks Bursts */
@@ -150,25 +150,10 @@
 
     .cracker-burst {
       position: absolute;
-      width: 140px;
-      height: 140px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
-      animation: crackerBlast 2.0s ease-out infinite;
-      box-shadow: 0 0 28px rgba(253, 224, 71, 0.55), 0 0 56px rgba(236, 72, 153, 0.38);
-    }
-    .cracker-trail {
-      position: absolute;
-      bottom: -24px;
-      width: 4px;
-      height: 75px;
-      border-radius: 999px;
-      background: linear-gradient(to top, rgba(251, 146, 60, 0), #fde047, #ffffff);
-      animation: sparkRise 1.6s ease-out infinite;
-    }
-    @keyframes sparkRise {
-      0% { transform: translateY(45vh) scaleY(0.4); opacity: 0; }
-      25% { opacity: 1; }
-      100% { transform: translateY(-28vh) scaleY(1.2); opacity: 0; }
+      animation: crackerBlast 2.2s ease-out infinite;
     }
 
     .cracker-burst::before,
@@ -251,20 +236,7 @@
 
     .char-body-bounce {
       transform-origin: 36px 56px;
-      animation: bodyBounce 0.56s ease-in-out infinite alternate;
-    }
-    .dancer-pod::after {
-      content: "";
-      width: 54px;
-      height: 8px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(253,224,71,0.85), transparent 72%);
-      margin-top: -2px;
-      animation: stageFloorPulse 0.65s ease-in-out infinite alternate;
-    }
-    @keyframes stageFloorPulse {
-      0% { transform: scaleX(0.75); opacity: 0.45; }
-      100% { transform: scaleX(1.22); opacity: 0.95; }
+      animation: bodyBounce 0.68s ease-in-out infinite alternate;
     }
 
     .char-arm-l {
@@ -743,12 +715,10 @@
 
   <!-- Real Animated Crackers / Fireworks Bursts -->
   <div class="cracker-layer" aria-hidden="true">
-    <div class="cracker-burst" style="left:12%;top:16%;animation-delay:0s;"></div>
-    <div class="cracker-trail" style="left:15%;bottom:18%;animation-delay:0.1s;"></div>
-    <div class="cracker-burst" style="right:13%;top:20%;animation-delay:0.7s;"></div>
-    <div class="cracker-trail" style="right:16%;bottom:22%;animation-delay:0.8s;"></div>
-    <div class="cracker-burst" style="left:20%;bottom:16%;animation-delay:1.3s;"></div>
-    <div class="cracker-burst" style="right:19%;bottom:18%;animation-delay:1.8s;"></div>
+    <div class="cracker-burst" style="left:14%;top:18%;animation-delay:0s;"></div>
+    <div class="cracker-burst" style="right:15%;top:22%;animation-delay:0.8s;"></div>
+    <div class="cracker-burst" style="left:22%;bottom:18%;animation-delay:1.4s;"></div>
+    <div class="cracker-burst" style="right:20%;bottom:20%;animation-delay:1.9s;"></div>
   </div>
 
   <!-- Left & Right Articulated Animated Dancers + Dhol Beater -->
@@ -1786,6 +1756,22 @@
 
       if (isMuted) muteAllNow();
       setBtnVisual();
+    })();
+  </script>
+  <script>
+    (function () {
+      if (!("serviceWorker" in navigator)) return;
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (reloaded) return;
+        reloaded = true;
+        window.location.reload();
+      });
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js?v=17", { updateViaCache: "none" })
+          .then(function (reg) { if (reg && reg.update) reg.update(); })
+          .catch(function () {});
+      });
     })();
   </script>
 </body>
