@@ -1,4 +1,4 @@
-const CACHE_NAME = "sona-quiz-hub-v36";
+const CACHE_NAME = "sona-quiz-hub-v37";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("message", (event) => {
@@ -56,7 +56,21 @@ self.addEventListener("fetch", (event) => {
   );
 });
 
-const HOME_BTN = '<a id="sqhHomeBtn" href="./index.html" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;padding:10px 16px;border-radius:999px;background:#f59e0b;color:#0f172a;font:800 15px system-ui;text-decoration:none;border:2px solid #fde047">\u{1F3E0} Home</a>';
+const HOME_BTN = `<a id="sqhHomeBtn" href="./index.html" title="Home" aria-label="Home" style="position:fixed;left:4px;top:4px;z-index:2147483647;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;box-sizing:border-box;width:32px;height:32px;border-radius:50%;background:#f59e0b;border:2px solid #fde047;font-size:16px;line-height:1;text-decoration:none">\u{1F3E0}</a><script>(function(){
+function place(){
+  var h=document.getElementById("sqhHomeBtn");
+  var plus=[].find.call(document.querySelectorAll("button,a,[role=button]"),function(e){return /^(\\+|\u2795|\u271A|\uFF0B)\uFE0F?$/.test(e.textContent.trim())&&e.offsetWidth>0});
+  if(!h||!plus)return;
+  var row=plus.parentNode,before=row.offsetHeight,size=Math.min(plus.offsetHeight,52)+"px";
+  h.style.position="static";h.style.width=h.style.height=size;h.style.fontSize="22px";h.style.marginRight="6px";
+  row.insertBefore(h,plus);
+  if(row.offsetHeight>before+4||row.scrollWidth>row.clientWidth+2){
+    h.style.width=h.style.height="34px";h.style.fontSize="17px";h.style.marginRight="0";
+    if(row.offsetHeight>before+4||row.scrollWidth>row.clientWidth+2){h.style.position="fixed";document.body.appendChild(h)}
+  }
+}
+if(document.readyState==="complete")place();else window.addEventListener("load",place);
+})();<\/script>`;
 
 async function withHomeButton(request) {
   let response;
