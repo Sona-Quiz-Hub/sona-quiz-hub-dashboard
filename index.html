@@ -1203,6 +1203,21 @@
     .balloon-stream { top: 0; bottom: 0; left: 130px; right: 130px; }
     @media (max-width: 640px) { .balloon-stream { left: 80px; right: 80px; } }
   </style>
+<script>
+(function(){
+var ev=null,btn;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
+window.addEventListener('appinstalled',function(){if(btn)btn.hidden=true});
+document.addEventListener('DOMContentLoaded',function(){
+ btn=document.getElementById('sqhInstallBtn');
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){btn.hidden=true;return}
+ btn.addEventListener('click',function(){
+  if(ev){ev.prompt();ev=null;return}
+  alert('अपने-आप इंस्टॉल अभी उपलब्ध नहीं है।\n\nAndroid Chrome: ⋮ मेन्यू → Install app / Add to Home screen\nकंप्यूटर (Chrome/Edge): address bar में इंस्टॉल आइकन, या ⋮ मेन्यू → Install\niPhone: Share → Add to Home Screen\n\nअगर ऐप पहले से इंस्टॉल है तो दोबारा विकल्प नहीं आएगा।');
+ });
+});
+})();
+</script>
 </head>
 <body class="vibe-bollywood">
   <!-- Background Stage Layer (Stars, Clouds, Dancers - Mobile & TV Friendly) -->
@@ -1249,6 +1264,7 @@
       </div>
 
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="sqhInstallBtn" class="vibe-btn" style="background:#f59e0b;color:#0f172a;border-color:#fde047;padding:8px 14px;font-weight:800">📲 Install App</button>
         <button type="button" id="masterSoundBtn" class="vibe-btn" style="background:#ef4444;color:#ffffff;border-color:#fca5a5;padding:8px 14px;" title="Turn all site sounds ON or OFF">
           🔊 Sound: ON (Click to Mute)
         </button>
