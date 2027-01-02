@@ -189,7 +189,7 @@
     /* Vivid Left & Right Character Dance Rails */
     .side-rail {
       position: fixed;
-      top: 108px;
+      top: 150px;
       bottom: 14px;
       width: 96px;
       display: flex;
@@ -314,7 +314,7 @@
 
     @media (max-width: 640px) {
       .side-rail {
-        top: 96px;
+        top: 170px;
         bottom: 10px;
         width: 56px;
         gap: 6px;
@@ -1157,6 +1157,51 @@
       100% { transform: translateY(3px) translateX(4px) rotate(8deg) scale(0.97, 1.04); }
     }
 
+
+    /* v28: Real image dancers (cut-out sprites) replace SVG stick figures */
+    .side-rail { width: 116px; }
+    .side-rail.left { left: 4px; }
+    .side-rail.right { right: 4px; }
+    .dancer-pod { width: 104px; padding: 8px 4px 6px; }
+    .dancer-sprite {
+      display: block;
+      height: 120px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      transform-origin: 50% 100%;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+      will-change: transform;
+      animation: spriteIdle 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes spriteIdle {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-3px) scale(1.02); }
+    }
+    .dancer-label { text-align: center; line-height: 1.2; }
+    @media (min-width: 820px) {
+      .topbar-inner, .container { max-width: calc(100% - 250px); }
+    }
+    @media (max-width: 640px) {
+      .side-rail { width: 58px; top: 236px; bottom: 8px; }
+      .side-rail.left { left: 2px; }
+      .side-rail.right { right: 2px; }
+      .dancer-pod { width: 54px; padding: 4px 2px; }
+      .dancer-sprite { height: 62px; }
+      .dancer-label { display: none; }
+      .container { padding-left: 66px !important; padding-right: 66px !important; }
+    }
+
+    /* v28b: articulated rig dancers (arms, legs, head move on the beat) */
+    .rig-box { position: relative; display: block; margin: 0 auto; max-width: 100%; height: var(--rig-h, 112px); width: calc(var(--rig-h, 112px) * var(--ar, 0.68)); filter: drop-shadow(0 6px 10px rgba(0,0,0,0.5)); }
+    .rig-root, .rig-wrap { position: absolute; inset: 0; }
+    .rig-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .rig-wrap, .rig-layer { transition: transform 300ms ease-in-out; }
+    @media (max-width: 640px) { .rig-box { --rig-h: 58px; } }
+
+    /* v30: balloons stay in the middle of the stage, never behind the side dancer panels */
+    .balloon-stream { top: 0; bottom: 0; left: 130px; right: 130px; }
+    @media (max-width: 640px) { .balloon-stream { left: 80px; right: 80px; } }
   </style>
 </head>
 <body class="vibe-bollywood">
@@ -1317,6 +1362,16 @@
         <button type="button" class="close-btn" id="closeDrawer">Band Karein</button>
       </div>
       <div class="topic-list" id="topicList"></div>
+    </section>
+
+    <!-- v28c: YouTube jukebox (official embed player, starts at your timestamps) -->
+    <section class="controls" id="ytJukebox" aria-label="YouTube Jukebox">
+      <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:10px;">YouTube Jukebox (Instrumental Start)</h2>
+      <div class="yt-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;">
+        <div><iframe width="100%" height="160" style="border:0;border-radius:12px;" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/J3_esXZTTVg?start=1706"></iframe><p class="note-text">Track 1 — 28:26 se</p></div>
+        <div><iframe width="100%" height="160" style="border:0;border-radius:12px;" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/boj_mDaGVRg?start=5"></iframe><p class="note-text">Track 2 — 0:05 se</p></div>
+        <div><iframe width="100%" height="160" style="border:0;border-radius:12px;" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/LcegckPt_cE"></iframe><p class="note-text">Track 3 — shuru se</p></div>
+      </div>
     </section>
 
     <section class="feedback-box" id="feedbackSection">
@@ -1753,9 +1808,10 @@
 
       function applyVibe(key) {
         var cfg = vibeConfigs[key] || vibeConfigs.bollywood;
+        if (cfg.balloons) buildBalloons(cfg.balloons);
         var beatOn = document.body.classList.contains("beat-active");
         document.body.className = cfg.cls + (beatOn ? " beat-active" : "");
-        if (cfg.left && cfg.right) {
+        if (false) {
           var lIds = ["leftPod1", "leftPod2", "leftPod3"];
           var rIds = ["rightPod1", "rightPod2", "rightPod3"];
           for (var i = 0; i < 3; i++) {
@@ -1777,6 +1833,234 @@
           buildBalloons(cfg.balloons);
         }
       }
+
+
+      // v28: image-based dancers driven by real beat events
+      var SEQ = [0, 1, 2, 3, 2, 1];
+      var POSE = [
+        "assets/lehenga_pose1.webp",
+        "assets/lehenga_pose2.webp",
+        "assets/lehenga_pose3.webp",
+        "assets/lehenga_pose4.webp"
+      ];
+      POSE.forEach(function (src) { var im = new Image(); im.src = src; });
+
+var RIG = {"western_v3":{"W":252,"H":436,"files":{"base":"western_v3_base","p0_head":"western_v3_p0_head","p0_armL":"western_v3_p0_armL","p0_foreL":"western_v3_p0_foreL","p0_legL":"western_v3_p0_legL","p0_shinL":"western_v3_p0_shinL","p0_armR":"western_v3_p0_armR","p0_foreR":"western_v3_p0_foreR","p0_legR":"western_v3_p0_legR","p0_shinR":"western_v3_p0_shinR"},"joints":{"p0":{"neck":[0.5118,0.2734],"nose":[0.4377,0.1984],"shoulderL":[0.6448,0.2764],"elbowL":[0.777,0.3644],"shoulderR":[0.3788,0.2704],"elbowR":[0.2395,0.193],"hipL":[0.5918,0.5326],"kneeL":[0.6788,0.7227],"hipR":[0.4025,0.5366],"kneeR":[0.3545,0.7387]}}},"dhol_man":{"W":196,"H":425,"files":{"base":"dhol_man_base","p0_head":"dhol_man_p0_head","p0_armL":"dhol_man_p0_armL","p0_foreL":"dhol_man_p0_foreL","p0_legL":"dhol_man_p0_legL","p0_shinL":"dhol_man_p0_shinL","p0_armR":"dhol_man_p0_armR","p0_foreR":"dhol_man_p0_foreR","p0_legR":"dhol_man_p0_legR","p0_shinR":"dhol_man_p0_shinR"},"joints":{"p0":{"neck":[0.3433,0.2704],"nose":[0.2527,0.1829],"shoulderL":[0.4986,0.2394],"elbowL":[0.7199,0.2078],"shoulderR":[0.188,0.3013],"elbowR":[0.0732,0.422],"hipL":[0.6228,0.523],"kneeL":[0.7986,0.6596],"hipR":[0.4069,0.5555],"kneeR":[0.4256,0.7289]}}},"lehenga_twist":{"W":388,"H":575,"files":{"base":"lehenga_twist_base","p0_head":"lehenga_twist_p0_head","p0_armL":"lehenga_twist_p0_armL","p0_foreL":"lehenga_twist_p0_foreL","p0_armR":"lehenga_twist_p0_armR","p0_foreR":"lehenga_twist_p0_foreR"},"joints":{"p0":{"neck":[0.4528,0.2819],"nose":[0.3899,0.2031],"shoulderL":[0.5508,0.2815],"elbowL":[0.6958,0.3716],"shoulderR":[0.3549,0.2823],"elbowR":[0.281,0.3004],"hipL":[0.527,0.4956],"kneeL":[0.5216,0.6633],"hipR":[0.3836,0.4932],"kneeR":[0.2512,0.6732]}}}};
+
+      var RIG_STYLE = {
+        western: { arm: 22, fore: 16, leg: 9, shin: 7, head: 4, bob: 6, sway: 0 },
+        lehenga: { arm: 26, fore: 20, leg: 0, shin: 0, head: 5, bob: 3, sway: 3 },
+        dhol:    { arm: 20, fore: 15, leg: 10, shin: 8, head: 3, bob: 5, sway: 0 }
+      };
+
+      var IMG_DANCERS = {
+        left: [
+          { label: "Lehenga Dance", kind: "frames", motion: "frames", flip: false },
+          { label: "Western Dance", kind: "rig", rig: "western_v3", style: "western", flip: false },
+          { label: "Dhol Beat", kind: "rig", rig: "dhol_man", style: "dhol", flip: false }
+        ],
+        right: [
+          { label: "Lehenga Twist", kind: "rig", rig: "lehenga_twist", style: "lehenga", flip: false },
+          { label: "Western Groove", kind: "rig", rig: "western_v3", style: "western", flip: true },
+          { label: "Dhol Beat", kind: "rig", rig: "dhol_man", style: "dhol", flip: true }
+        ]
+      };
+
+      var liveDancers = [];
+
+      function mkLayer(file) {
+        var im = document.createElement("img");
+        im.className = "rig-layer";
+        im.src = "assets/rig/" + file + ".webp";
+        im.alt = "";
+        im.draggable = false;
+        return im;
+      }
+      function mkWrap(origin) {
+        var w = document.createElement("div");
+        w.className = "rig-wrap";
+        w.style.transformOrigin = (origin[0] * 100) + "% " + (origin[1] * 100) + "%";
+        return w;
+      }
+
+      function buildRigBox(cfg) {
+        var r = RIG[cfg.rig];
+        var box = document.createElement("div");
+        box.className = "rig-box";
+        box.style.setProperty("--ar", (r.W / r.H).toFixed(4));
+        if (cfg.flip) box.style.transform = "scaleX(-1)";
+        var root = document.createElement("div");
+        root.className = "rig-root";
+        box.appendChild(root);
+        var nodes = [];
+        var F = r.files;
+
+        var baseWrap = mkWrap([0.5, 1]);
+        baseWrap.appendChild(mkLayer(F.base));
+        root.appendChild(baseWrap);
+        nodes.push({ el: root, role: "base" });
+
+        Object.keys(r.joints).forEach(function (pk) {
+          var J = r.joints[pk];
+          var P = function (part) { return F[pk + "_" + part]; };
+          // legs: hip wrap, shin rotates at knee
+          ["L", "R"].forEach(function (sd) {
+            if (!P("leg" + sd)) return;
+            var lw = mkWrap(J["hip" + sd]);
+            lw.appendChild(mkLayer(P("leg" + sd)));
+            nodes.push({ el: lw, role: "leg", side: sd });
+            if (P("shin" + sd)) {
+              var sh = mkLayer(P("shin" + sd));
+              sh.style.transformOrigin = (J["knee" + sd][0] * 100) + "% " + (J["knee" + sd][1] * 100) + "%";
+              lw.appendChild(sh);
+              nodes.push({ el: sh, role: "shin", side: sd });
+            }
+            root.appendChild(lw);
+          });
+          // arms: shoulder wrap, forearm rotates at elbow
+          ["L", "R"].forEach(function (sd) {
+            if (!P("arm" + sd)) return;
+            var aw = mkWrap(J["shoulder" + sd]);
+            aw.appendChild(mkLayer(P("arm" + sd)));
+            nodes.push({ el: aw, role: "arm", side: sd });
+            if (P("fore" + sd)) {
+              var fo = mkLayer(P("fore" + sd));
+              fo.style.transformOrigin = (J["elbow" + sd][0] * 100) + "% " + (J["elbow" + sd][1] * 100) + "%";
+              aw.appendChild(fo);
+              nodes.push({ el: fo, role: "fore", side: sd });
+            }
+            root.appendChild(aw);
+          });
+          // head: rotates at neck
+          if (P("head")) {
+            var hw = mkWrap(J.neck);
+            hw.appendChild(mkLayer(P("head")));
+            root.appendChild(hw);
+            nodes.push({ el: hw, role: "head", side: "" });
+          }
+        });
+        return { box: box, nodes: nodes, style: RIG_STYLE[cfg.style] || RIG_STYLE.western, n: 0 };
+      }
+
+      function rigBeat(d, periodMs) {
+        d.n += 1;
+        var S = d.style;
+        var sg = d.n % 2 === 0 ? 1 : -1;       // swing direction alternates each beat
+        var acc = d.n % 4 === 0 ? 1.25 : 1;     // accent every 4th beat
+        var dur = Math.max(120, periodMs * 0.85) + "ms";
+        d.nodes.forEach(function (nd) {
+          var tr = "";
+          var mirror = nd.side === "L" ? -1 : 1; // left and right limbs swing in opposite directions
+          switch (nd.role) {
+            case "base":
+              tr = "translateY(" + (-S.bob * (d.n % 2)) + "px) rotate(" + (S.sway * sg * 0.5) + "deg)";
+              break;
+            case "arm":
+              tr = "rotate(" + (mirror * S.arm * sg * acc) + "deg)";
+              break;
+            case "fore":
+              tr = "rotate(" + (-mirror * S.fore * sg * acc) + "deg)";
+              break;
+            case "leg":
+              tr = "rotate(" + (mirror * S.leg * sg) + "deg)";
+              break;
+            case "shin":
+              tr = "rotate(" + (-mirror * S.shin * sg) + "deg)";
+              break;
+            case "head":
+              tr = "rotate(" + (S.head * sg) + "deg)";
+              break;
+          }
+          nd.el.style.transitionDuration = dur;
+          nd.el.style.transform = tr;
+        });
+      }
+
+      function renderImageDancers() {
+        liveDancers = [];
+        var ids = { left: ["leftPod1", "leftPod2", "leftPod3"], right: ["rightPod1", "rightPod2", "rightPod3"] };
+        ["left", "right"].forEach(function (side) {
+          IMG_DANCERS[side].forEach(function (cfg, i) {
+            var pod = document.getElementById(ids[side][i]);
+            if (!pod) return;
+            pod.className = "dancer-pod pod-still";
+            pod.style.setProperty("animation", "none", "important");
+            pod.innerHTML = "";
+            var entry;
+            if (cfg.kind === "rig") {
+              var rb = buildRigBox(cfg);
+              pod.appendChild(rb.box);
+              entry = { cfg: cfg, rig: rb, pos: 0 };
+            } else {
+              var img = document.createElement("img");
+              img.className = "dancer-sprite";
+              img.alt = cfg.label;
+              img.src = POSE[0];
+              img.draggable = false;
+              pod.appendChild(img);
+              entry = { cfg: cfg, img: img, pos: 0 };
+            }
+            var lbl = document.createElement("span");
+            lbl.className = "dancer-label";
+            lbl.textContent = cfg.label;
+            pod.appendChild(lbl);
+            liveDancers.push(entry);
+          });
+        });
+      }
+
+      function danceOnce(d, periodMs) {
+        var el = d.img;
+        var s = d.cfg.flip ? -1 : 1;
+        if (d.cfg.kind === "frames") {
+          d.pos = (d.pos + 1) % SEQ.length;
+          el.src = POSE[SEQ[d.pos]];
+        }
+        var dur = Math.max(160, periodMs * 0.85);
+        var kf;
+        switch (d.cfg.motion) {
+          case "frames":
+            kf = [
+              { transform: "translateY(0px) rotate(0deg)" },
+              { transform: "translateY(-9px) rotate(" + (4 * s) + "deg)" },
+              { transform: "translateY(0px) rotate(0deg)" }
+            ];
+            break;
+          case "groove":
+            kf = [
+              { transform: "translate(" + (-7 * s) + "px, 0px) rotate(" + (-6 * s) + "deg)" },
+              { transform: "translate(" + (7 * s) + "px, -8px) rotate(" + (6 * s) + "deg)" },
+              { transform: "translate(0px, 0px) rotate(0deg)" }
+            ];
+            break;
+          case "twist":
+            kf = [
+              { transform: "scaleX(0.78) rotate(" + (-7 * s) + "deg)" },
+              { transform: "scaleX(1.05) rotate(" + (7 * s) + "deg)" },
+              { transform: "scaleX(0.9) rotate(0deg)" }
+            ];
+            break;
+          case "dhol":
+            kf = [
+              { transform: "translateY(0px) scale(1)" },
+              { transform: "translateY(-7px) scale(1.05) rotate(" + (3 * s) + "deg)" },
+              { transform: "translateY(0px) scale(0.98)" }
+            ];
+            break;
+        }
+        el.getAnimations().forEach(function (a) { a.cancel(); });
+        el.animate(kf, { duration: dur, easing: "ease-out" });
+      }
+
+      // Called by every beat source (dhol, light, YT remix, solo sound) on each beat
+      window.SQH_BEAT = function (periodMs) {
+        liveDancers.forEach(function (d) {
+          if (d.rig) rigBeat(d.rig.rig || d.rig, periodMs || 340);
+          else danceOnce(d, periodMs || 340);
+        });
+      };
+
+      renderImageDancers();
 
       var vibeBtns = document.querySelectorAll(".vibe-btn[data-vibe]");
       vibeBtns.forEach(function (btn) {
@@ -1865,6 +2149,7 @@
             if (s === 0 || s === 4) playKick(130, 0.18, 0.25);
             if (s === 2 || s === 6) playDholHit(210, 0.18);
             if (s === 3 || s === 7) playDholHit(280, 0.14);
+            if (s % 2 === 0 && window.SQH_BEAT) window.SQH_BEAT(420);
             step++;
           }, 210);
         } else {
@@ -1874,6 +2159,7 @@
             var s = step % 8;
             if (s === 0 || s === 4) playKick(105, 0.14, 0.08);
             if (s === 2 || s === 6) playDholHit(390, 0.045);
+            if (window.SQH_BEAT) window.SQH_BEAT(340);
             step++;
           }, 340);
         }
@@ -1890,12 +2176,12 @@
       var allowReload = false;
       navigator.serviceWorker.addEventListener("controllerchange", function () {
         if (!hadCtrl || !allowReload) return;
-        if (sessionStorage.getItem("sqh_sw_reloaded_v27") === "1") return;
-        sessionStorage.setItem("sqh_sw_reloaded_v27", "1");
+        if (sessionStorage.getItem("sqh_sw_reloaded_v28") === "1") return;
+        sessionStorage.setItem("sqh_sw_reloaded_v28", "1");
         window.location.reload();
       });
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=27", { updateViaCache: "none" })
+        navigator.serviceWorker.register("./sw.js?v=30", { updateViaCache: "none" })
           .then(function (reg) {
             if (!reg) return;
             if (reg.waiting) {
@@ -2170,6 +2456,7 @@
             if (!isPlaying) return;
             stepIdx = (stepIdx + 1) % t.notes.length;
             if (t.notes[stepIdx] > 0) playSoloNote(t.notes[stepIdx], t);
+            if (window.SQH_BEAT) window.SQH_BEAT(t.tempo);
           }, t.tempo);
         } else if (t.mode === "beat") {
           playSoloBeat(t.pattern, 0);
@@ -2177,6 +2464,7 @@
             if (!isPlaying) return;
             stepIdx++;
             playSoloBeat(t.pattern, stepIdx);
+            if (window.SQH_BEAT) window.SQH_BEAT(t.tempo);
           }, t.tempo);
         }
       }
@@ -2385,6 +2673,7 @@
             if (s % 4 === 0) hitTone(110, "sine", 0.16, 0.22);
             if (s % 2 === 1) hitTone(240, "triangle", 0.09, 0.11);
             hitTone(hookNotes[s], "sawtooth", 0.18, 0.07);
+            if (s % 2 === 0 && window.SQH_BEAT) window.SQH_BEAT(440);
             step++;
           }, 220);
         });
