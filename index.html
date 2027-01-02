@@ -19,7 +19,7 @@
   }
   .container {
     width: 100%;
-    max-width: 720px;
+    max-width: 900px;
     background: #ffffff;
     border-radius: 24px;
     padding: 32px;
@@ -28,7 +28,7 @@
   }
   h1 {
     margin: 0 0 8px;
-    font-size: 1.9rem;
+    font-size: 2rem;
     color: #1e3a8a;
   }
   p.sub {
@@ -38,10 +38,9 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 18px;
   }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
   .card {
     display: block;
     text-decoration: none;
@@ -56,14 +55,24 @@
     transform: translateY(-3px);
     border-color: #2563eb;
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+    background: #f0f9ff;
   }
   .icon { font-size: 2.6rem; margin-bottom: 10px; }
-  .card h2 { margin: 0 0 6px; font-size: 1.25rem; }
-  .card p { margin: 0; font-size: 0.92rem; color: #475569; }
+  .card h2 { margin: 0 0 6px; font-size: 1.2rem; color: #0f172a; }
+  .card p { margin: 0; font-size: 0.9rem; color: #475569; line-height: 1.4; }
   .note {
-    margin-top: 24px;
+    margin-top: 28px;
     font-size: 0.85rem;
     color: #64748b;
+    background: #f8fafc;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .footer-tip {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: #94a3b8;
   }
 </style>
 </head>
@@ -72,19 +81,48 @@
   <h1>किड्स क्विज़ हब</h1>
   <p class="sub">नीचे से अपनी पसंद की क्विज़ चुनें — बिना इंटरनेट और बिना किसी सेटअप के चलता है।</p>
   <div class="grid">
+    <!-- 1. Cursive Writing -->
     <a class="card" href="Second-Cursive_Writing_Quiz.html">
       <div class="icon">✍️</div>
       <h2>कर्सिव राइटिंग क्विज़</h2>
       <p>अक्षरों और शब्दों की पहचान, ऑडियो आवाज़ और कीबोर्ड कंट्रोल के साथ।</p>
     </a>
+    <!-- 2. Computer -->
     <a class="card" href="Second_Computer_Quiz.html">
       <div class="icon">💻</div>
       <h2>कंप्यूटर क्विज़</h2>
       <p>कंप्यूटर के बुनियादी भाग, शॉर्टकट और मज़ेदार सवाल।</p>
     </a>
+    <!-- 3. English Grammar -->
+    <a class="card" href="Second-English_Grammar_Quiz.html">
+      <div class="icon">🔤</div>
+      <h2>इंग्लिश ग्रामर क्विज़</h2>
+      <p>अंग्रेज़ी व्याकरण, शब्दों के रूप और वाक्य अभ्यास (ऑडियो सहित)।</p>
+    </a>
+    <!-- 4. Hindi -->
+    <a class="card" href="Second-Hindi_Quiz.html">
+      <div class="icon">📖</div>
+      <h2>हिंदी क्विज़</h2>
+      <p>हिंदी व्याकरण, मात्राएँ, पर्यायवाची और रोचक प्रश्न।</p>
+    </a>
+    <!-- 5. Environment / EVS -->
+    <a class="card" href="Second-Environment_Quiz.html">
+      <div class="icon">🌱</div>
+      <h2>पर्यावरण क्विज़</h2>
+      <p>प्रकृति, भारत, हमारे आसपास की दुनिया और पर्यावरण से जुड़े सवाल।</p>
+    </a>
+    <!-- 6. Maths / GK -->
+    <a class="card" href="Second-Maths_Quiz.html">
+      <div class="icon">🔢</div>
+      <h2>गणित / सामान्य ज्ञान क्विज़</h2>
+      <p>जोड़, घटाव, पहाड़े और मज़ेदार दिमागी कसरत के प्रश्न।</p>
+    </a>
   </div>
   <div class="note">
-    शॉर्टकट: <b>R</b> सुनें • <b>L</b> धीमी आवाज़ • <b>← / →</b> आगे-पीछे • <b>A–D / 1–4</b> चुनें • <b>Enter</b> अगला
+    शॉर्टकट: <b>R</b> सुनें • <b>L</b> धीमी आवाज़ • <b>← / →</b> आगे-पीछे • <b>A–D / 1–4</b> चुनें • <b>Enter</b> अगला / सबमिट
+  </div>
+  <div class="footer-tip">
+    सभी HTML फाइलें एक ही फोल्डर में रखें ताकि हर कार्ड सीधे खुल सके।
   </div>
 </div>
 </body>

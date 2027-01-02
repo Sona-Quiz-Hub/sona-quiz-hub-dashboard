@@ -1,397 +1,3110 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>कर्सिव राइटिंग क्विज़ (Cursive Writing Quiz)</title>
-<style>
-  :root {
-    --bg: #f4f7fb;
-    --card: #ffffff;
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --correct: #16a34a;
-    --wrong: #dc2626;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 16px;
-  }
-  .app {
-    width: 100%;
-    max-width: 760px;
-    background: var(--card);
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-    padding: 24px 28px;
-  }
-  .topbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .title { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    font-size: 0.9rem;
-  }
-  select, button {
-    font: inherit;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    padding: 7px 12px;
-    cursor: pointer;
-    background: #fff;
-    color: var(--text);
-  }
-  button.primary {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-    font-weight: 600;
-  }
-  button.primary:hover { background: var(--primary-hover); }
-  .question-box {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px;
-    margin-bottom: 18px;
-    text-align: center;
-  }
-  .question-text {
-    font-size: 1.35rem;
-    font-weight: 600;
-    line-height: 1.5;
-    margin-bottom: 10px;
-  }
-  .cursive-preview {
-    font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
-    font-size: 2.2rem;
-    color: var(--primary);
-    margin: 8px 0 4px;
-    letter-spacing: 1px;
-  }
-  .options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  @media (max-width: 560px) { .options { grid-template-columns: 1fr; } }
-  .opt-btn {
-    text-align: left;
-    padding: 14px 16px;
-    border-radius: 14px;
-    border: 2px solid var(--border);
-    background: #fff;
-    font-size: 1.05rem;
-    transition: all 0.15s ease;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .opt-btn:hover { border-color: var(--primary); background: #eff6ff; }
-  .opt-btn.selected { border-color: var(--primary); background: #dbeafe; }
-  .opt-btn.correct { border-color: var(--correct); background: #dcfce7; color: #14532d; }
-  .opt-btn.wrong { border-color: var(--wrong); background: #fee2e2; color: #7f1d1d; }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: #e2e8f0;
-    font-weight: 700;
-    font-size: 0.9rem;
-    flex-shrink: 0;
-  }
-  .feedback {
-    min-height: 44px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    font-size: 1rem;
-    margin-bottom: 16px;
-    display: none;
-  }
-  .feedback.show { display: block; }
-  .feedback.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
-  .feedback.err { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
-  .nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .hint {
-    margin-top: 14px;
-    font-size: 0.85rem;
-    color: var(--muted);
-    text-align: center;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Second-Cursive Writing Quiz — OmniQuiz (500+ अभ्यास)</title>
+  <style>
+    /* Navy-and-gold design system */
+    :root {
+      --navy-bg: #070e23;
+      --navy-card: #0b1636;
+      --navy-panel: #101c42;
+      --gold-banner: #f2e1a6;
+      --gold-border: #cfa53c;
+      --gold-btn: #e5b82c;
+      --green-correct: #b7f0c0;
+      --green-border: #28a745;
+      --red-wrong: #f8c6cc;
+      --red-border: #dc3545;
+      --text-light: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background-color: var(--navy-bg);
+      color: var(--text-light);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Inter", sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex; align-items: stretch; justify-content: center;
+      padding: clamp(6px, 1vh, 14px);
+    }
+
+    /* Ambient floating shapes background (Persistent BG / Busy mode) */
+    .ambient-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      opacity: 0.25; transition: opacity 0.25s ease; overflow: hidden;
+    }
+    .ambient-bg.hidden-layer { opacity: 0; }
+
+    .float-slow { animation: floatSlow 9s ease-in-out infinite; }
+    .float-mid { animation: floatMid 6.5s ease-in-out infinite; }
+    .twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-10px) translateX(12px); }
+    }
+    @keyframes floatMid {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(8px) translateX(-10px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Left & Right Side Activity Layer (Bollywood Dancers, Balloons, Stars, Waves) */
+    #sideActivityLayer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden;
+    }
+    .side-wing {
+      position: fixed; bottom: 18px; width: 120px; height: 220px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      pointer-events: none;
+    }
+    .side-wing.left { left: 8px; }
+    .side-wing.right { right: 8px; }
+
+    /* Bollywood dancer animation */
+    @keyframes bhangraBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      25% { transform: translateY(-14px) rotate(4deg); }
+      50% { transform: translateY(0) rotate(-3deg); }
+      75% { transform: translateY(-10px) rotate(-6deg); }
+    }
+    @keyframes armLeft {
+      0%, 100% { transform: rotate(-25deg); }
+      50% { transform: rotate(35deg); }
+    }
+    @keyframes armRight {
+      0%, 100% { transform: rotate(25deg); }
+      50% { transform: rotate(-35deg); }
+    }
+    @keyframes noteFloat {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-70px) translateX(12px) scale(1.1); opacity: 0; }
+    }
+    .dancer-svg {
+      width: 90px; height: 150px;
+      animation: bhangraBounce 1.1s ease-in-out infinite;
+      filter: drop-shadow(0 6px 14px rgba(245, 200, 56, 0.35));
+    }
+    .dancer-svg.right-dancer {
+      animation-delay: 0.3s;
+    }
+    .dancer-arm-l { transform-origin: 42px 62px; animation: armLeft 0.8s ease-in-out infinite; }
+    .dancer-arm-r { transform-origin: 58px 62px; animation: armRight 0.8s ease-in-out infinite; }
+    .dancer-leg-l { transform-origin: 40px 118px; } .dancer-leg-r { transform-origin: 60px 118px; }
+    #sideActivityLayer[data-style="bollywood"] .dancer-svg { animation: sqhBolly 1.4s ease-in-out infinite; }
+    #sideActivityLayer[data-style="bollywood"] .dancer-arm-l { animation: armLeft 1.4s ease-in-out infinite; }
+    #sideActivityLayer[data-style="bollywood"] .dancer-arm-r { animation: armRight 1.4s ease-in-out 0s infinite; }
+    #sideActivityLayer[data-style="bollywood"] .dancer-leg-l, #sideActivityLayer[data-style="bollywood"] .dancer-leg-r { animation: sqhStep 1.4s ease-in-out infinite; }
+    #sideActivityLayer[data-style="bollywood"] .dancer-leg-r { animation-delay: -0.7s; }
+    #sideActivityLayer[data-style="hollywood"] .dancer-svg { animation: sqhHolly 2s ease-in-out infinite; }
+    #sideActivityLayer[data-style="hollywood"] .dancer-arm-l { animation: armLeft 1s ease-in-out infinite; }
+    #sideActivityLayer[data-style="hollywood"] .dancer-arm-r { animation: armRight 1s ease-in-out -0.5s infinite; }
+    #sideActivityLayer[data-style="hollywood"] .dancer-leg-l, #sideActivityLayer[data-style="hollywood"] .dancer-leg-r { animation: sqhKick 1s ease-in-out infinite; }
+    #sideActivityLayer[data-style="hollywood"] .dancer-leg-r { animation-delay: -0.5s; }
+    #sideActivityLayer[data-style="desi"] .dancer-svg { animation: sqhDesi 1s ease-in-out infinite; }
+    #sideActivityLayer[data-style="desi"] .dancer-arm-l { animation: armLeft 0.6s ease-in-out infinite; }
+    #sideActivityLayer[data-style="desi"] .dancer-arm-r { animation: armLeft 0.6s ease-in-out 0s infinite; }
+    #sideActivityLayer[data-style="desi"] .dancer-leg-l, #sideActivityLayer[data-style="desi"] .dancer-leg-r { animation: sqhKick 1s ease-in-out infinite; }
+    #sideActivityLayer[data-style="desi"] .dancer-leg-r { animation-delay: -0.5s; }
+    #sideActivityLayer[data-style="kathak"] .dancer-svg { animation: sqhKathak 3.2s ease-in-out infinite; }
+    #sideActivityLayer[data-style="kathak"] .dancer-arm-l { animation: armLeft 1.6s ease-in-out infinite; }
+    #sideActivityLayer[data-style="kathak"] .dancer-arm-r { animation: armRight 1.6s ease-in-out 0s infinite; }
+    #sideActivityLayer[data-style="kathak"] .dancer-leg-l, #sideActivityLayer[data-style="kathak"] .dancer-leg-r { animation: sqhStep 0.5s ease-in-out infinite; }
+    #sideActivityLayer[data-style="kathak"] .dancer-leg-r { animation-delay: -0.25s; }
+    @keyframes sqhBolly { 0%,100% { transform: translateX(-9px) rotate(-7deg); } 50% { transform: translate(9px,-8px) rotate(7deg); } }
+    @keyframes sqhHolly { 0%,50%,100% { transform: scaleX(1); } 25% { transform: scaleX(.75) rotate(-8deg); } 75% { transform: scaleX(.75) rotate(8deg); } }
+    @keyframes sqhDesi { 0%,50%,100% { transform: translateY(0); } 25% { transform: translateY(-20px) rotate(-4deg); } 75% { transform: translateY(-20px) rotate(4deg); } }
+    @keyframes sqhKathak { 0%,100% { transform: scaleX(1); } 25%,75% { transform: scaleX(.1); } 50% { transform: scaleX(-1); } }
+    @keyframes sqhStep { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
+    @keyframes sqhKick { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(32deg); } }
+    .music-note {
+      position: absolute; font-size: 20px; color: #fde047;
+      animation: noteFloat 2.2s ease-in-out infinite;
+    }
+    .music-note.n2 { animation-delay: 1.1s; left: 20px; color: #fb7185; }
+
+    /* Rising balloon animation */
+    #balloonLayer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 45; overflow: hidden;
+    }
+    @keyframes riseBalloon {
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.88); opacity: 0; }
+      12% { opacity: 0.96; }
+      50% { transform: translateY(-48vh) translateX(var(--drift, 20px)) rotate(var(--tilt, 6deg)) scale(1); opacity: 0.95; }
+      100% { transform: translateY(-110vh) translateX(calc(var(--drift, 20px) * -0.7)) rotate(calc(var(--tilt, 6deg) * -1)) scale(1.06); opacity: 0; }
+    }
+    .floating-balloon {
+      position: fixed; bottom: -95px; pointer-events: none;
+      animation: riseBalloon var(--duration, 3.1s) cubic-bezier(0.22, 0.78, 0.36, 1) forwards;
+    }
+
+    .quiz-shell {
+      position: relative; z-index: 1; width: 100%; max-width: 100%; height: 100%;
+      display: flex; flex-direction: column; border-radius: 20px;
+      padding: clamp(10px, 1.4vh, 20px) clamp(14px, 2vw, 32px);
+      border: 2.5px solid rgba(229, 184, 44, 0.55);
+      background: linear-gradient(180deg, rgba(11, 22, 54, 0.93) 0%, rgba(7, 14, 35, 0.95) 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .header-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: clamp(6px, 1vh, 12px); flex-shrink: 0;
+    }
+    .header-left {
+      display: flex; align-items: center; gap: 8px; flex: 1 1 320px; min-width: 0;
+    }
+    .header-right {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #f5c838 0%, #d49b14 100%);
+      color: #111629; border: 1.5px solid #f7dc7c;
+      box-shadow: 0 4px 0 #8d6508, 0 8px 16px rgba(0, 0, 0, 0.35);
+      font-weight: 800; cursor: pointer; transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-gold:active { transform: translateY(2px); box-shadow: 0 2px 0 #8d6508; }
+
+    .btn-bj {
+      background: linear-gradient(180deg, #ff6b8b 0%, #e11d48 100%);
+      color: #ffffff; border: 1.5px solid #fda4af;
+      box-shadow: 0 4px 0 #881337, 0 8px 16px rgba(225, 29, 72, 0.35);
+      font-weight: 900; cursor: pointer; border-radius: 12px;
+      padding: clamp(7px, 0.9vh, 10px) clamp(10px, 1.1vw, 15px);
+      font-size: clamp(12px, 1vw, 15px);
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+    }
+    .btn-bj:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-bj:active { transform: translateY(2px); box-shadow: 0 2px 0 #881337; }
+
+    .btn-online {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #052e16; border: 1.5px solid #a7f3d0;
+      box-shadow: 0 4px 0 #064e3b, 0 8px 16px rgba(16, 185, 129, 0.25);
+      font-weight: 900; cursor: pointer; border-radius: 12px;
+      padding: clamp(7px, 0.9vh, 10px) clamp(10px, 1.1vw, 14px);
+      font-size: clamp(12px, 1vw, 14px);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-online:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-online:disabled { opacity: 0.65; cursor: wait; }
+
+    .btn-dark-ctrl {
+      background: linear-gradient(180deg, #1b2854 0%, #101938 100%);
+      color: #f3f6ff; border: 1.5px solid rgba(242, 225, 166, 0.5);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      font-weight: 700; cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-dark-ctrl:hover { background: linear-gradient(180deg, #24356e 0%, #15214a 100%); }
+
+    .reset-btn {
+      width: clamp(38px, 2.8vw, 44px); height: clamp(38px, 2.8vw, 44px);
+      border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: clamp(18px, 1.5vw, 24px); flex-shrink: 0;
+    }
+
+    .top-pill {
+      background: linear-gradient(180deg, #f6e7b2 0%, #e7cf85 100%);
+      color: #161b2e; border: 2.5px solid #c9a13a; border-radius: 14px;
+      padding: clamp(6px, 0.8vh, 10px) clamp(10px, 1.2vw, 14px);
+      display: flex; align-items: center; gap: 6px;
+      flex: 1 1 220px; max-width: 460px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .top-pill select {
+      width: 100%; background: transparent; border: none; color: #161b2e;
+      font-weight: 800; font-size: clamp(13px, 1.15vw, 16px); cursor: pointer; outline: none;
+    }
+
+    .ctrl-btn {
+      border-radius: 12px; padding: clamp(7px, 0.9vh, 10px) clamp(10px, 1.1vw, 14px);
+      font-size: clamp(12px, 1vw, 14px); display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    .status-section { margin-bottom: clamp(6px, 1vh, 12px); flex-shrink: 0; }
+    .status-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: clamp(12px, 1.05vw, 16px); font-weight: 800; margin-bottom: 5px;
+    }
+    .status-center { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #e2e8f0; }
+    .badge-unique {
+      padding: 3px 10px; border-radius: 999px; font-size: clamp(11px, 0.85vw, 13px);
+      font-weight: 800; background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.55);
+    }
+    .badge-online {
+      padding: 3px 10px; border-radius: 999px; font-size: clamp(11px, 0.85vw, 13px);
+      font-weight: 800; background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.55);
+    }
+    .progress-track {
+      width: 100%; height: clamp(9px, 1vh, 12px); border-radius: 999px;
+      background: #17234d; border: 1px solid rgba(100, 116, 139, 0.5); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #34d399); transition: width 0.25s ease;
+    }
+
+    .main-grid {
+      flex: 1; min-height: 0; display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: clamp(14px, 2.2vw, 32px); align-items: center;
+      padding: 0 clamp(0px, 2vw, 24px);
+    }
+
+    .left-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: clamp(8px, 1.3vh, 16px); padding: 4px 0; height: 100%;
+    }
+    .question-title {
+      margin: 0; font-size: clamp(22px, 2.6vw, 40px); line-height: 1.3;
+      font-weight: 800; color: #ffffff; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+    }
+    .chapter-banner {
+      width: 100%; max-width: 560px; border-radius: 18px;
+      padding: clamp(10px, 1.3vh, 16px) clamp(14px, 1.6vw, 22px);
+      background: linear-gradient(180deg, #f5e6b3 0%, #ebd38d 100%);
+      color: #161b2e; border: 2.5px solid var(--gold-border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .chapter-label {
+      font-size: clamp(11px, 0.85vw, 13px); font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #5c470b; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .chapter-dot { width: 10px; height: 10px; border-radius: 2px; background: #0ea5e9; display: inline-block; }
+    .chapter-title { font-size: clamp(17px, 1.5vw, 22px); font-weight: 800; color: #7a1622; margin-top: 3px; }
+    .chapter-topic { font-size: clamp(12px, 1.05vw, 15px); font-weight: 600; color: #1e293b; margin-top: 2px; }
+
+    .audio-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    }
+    .audio-controls select {
+      border-radius: 12px; padding: clamp(7px, 0.9vh, 10px) clamp(9px, 1vw, 12px);
+      font-size: clamp(12px, 1vw, 14px); outline: none;
+    }
+
+    .pron-box {
+      width: 100%; max-width: 560px; border-radius: 14px;
+      padding: clamp(9px, 1.1vh, 13px) clamp(12px, 1.5vw, 18px);
+      background: rgba(13, 24, 61, 0.92); border: 1.5px solid rgba(242, 225, 166, 0.4);
+      font-size: clamp(13px, 1.1vw, 16px); color: #fde68a; line-height: 1.5; font-weight: 700;
+    }
+    .status-note { font-size: clamp(12px, 0.95vw, 14px); color: var(--text-muted); min-height: 18px; }
+
+    .right-col {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: clamp(7px, 1vh, 12px); height: 100%; min-height: 0;
+    }
+    .options-heading { font-size: clamp(15px, 1.3vw, 20px); font-weight: 800; color: #fcd34d; }
+    .options-list { display: flex; flex-direction: column; gap: clamp(7px, 0.95vh, 11px); }
+    .option-card {
+      width: 100%; border-radius: 15px;
+      padding: clamp(9px, 1.2vh, 14px) clamp(13px, 1.5vw, 18px);
+      display: flex; align-items: center; gap: 13px; text-align: left;
+      background: #f3f5fa; color: #111827; border: 2.5px solid #cbd5e1;
+      font-size: clamp(14px, 1.3vw, 20px); font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .option-card:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--gold-btn); background: #ffffff; }
+    .option-card:disabled { cursor: default; }
+    .option-card.correct { background: var(--green-correct); border-color: var(--green-border); color: #0b3b18; }
+    .option-card.wrong { background: var(--red-wrong); border-color: var(--red-border); color: #5c1119; }
+
+    .option-badge {
+      width: clamp(34px, 2.5vw, 42px); height: clamp(34px, 2.5vw, 42px);
+      border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: clamp(15px, 1.35vw, 20px); font-weight: 900; flex-shrink: 0;
+      background: linear-gradient(180deg, #f5c838 0%, #d59d17 100%);
+      color: #14192b; border: 1.5px solid #8d6508;
+    }
+    .option-card.correct .option-badge { background: #1f9d44; color: #ffffff; border-color: #146c2e; }
+    .option-card.wrong .option-badge { background: #d63344; color: #ffffff; border-color: #931c28; }
+
+    .feedback-banner {
+      border-radius: 14px; padding: clamp(9px, 1.1vh, 13px) clamp(13px, 1.5vw, 17px);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      background: #c2ffd7; color: #053d1e; border: 2.5px solid var(--green-border);
+      font-size: clamp(12.5px, 1.02vw, 15px); font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); min-height: 48px;
+      max-height: 220px; overflow-y: auto;
+    }
+    .feedback-banner.wrong-mode { background: #ffd1d6; border-color: var(--red-border); color: #690b19; }
+    .feedback-banner.hidden { display: none; }
+    .feedback-left { display: flex; align-items: flex-start; gap: 9px; line-height: 1.4; }
+    .play-answer-btn { border-radius: 10px; padding: 7px 13px; font-size: clamp(12px, 1vw, 14px); white-space: nowrap; flex-shrink: 0; }
+
+    .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 2px; }
+    .nav-btn { border-radius: 12px; padding: clamp(9px, 1vh, 12px) clamp(13px, 1.4vw, 20px); font-size: clamp(13px, 1.1vw, 16px); }
+    .restart-btn {
+      border-radius: 12px; padding: clamp(9px, 1vh, 12px) clamp(13px, 1.4vw, 20px);
+      font-size: clamp(13px, 1.1vw, 16px); font-weight: 800;
+      background: #f3f5fa; color: #111827; border: 2px solid #cbd5e1; cursor: pointer;
+    }
+    .restart-btn:hover { background: #ffffff; }
+
+    .shortcut-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px;
+      padding: 7px 12px; border-radius: 12px;
+      background: rgba(13, 24, 61, 0.92); border: 1px solid rgba(242, 225, 166, 0.28);
+      font-size: clamp(11px, 0.9vw, 12.5px); color: #cbd5e1;
+    }
+    .shortcut-bar strong { color: #fcd34d; }
+    kbd {
+      padding: 2px 6px; border-radius: 5px; background: #1e293b;
+      color: #fde68a; border: 1px solid #475569; font-family: inherit; font-size: 11px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 7, 18, 0.78); z-index: 60;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal-card {
+      width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto;
+      border-radius: 16px; padding: 20px; background: #0c1738;
+      border: 2px solid var(--gold-border); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); color: #f8fafc;
+    }
+    .modal-card h2 { margin: 0 0 6px; font-size: 20px; color: #fde68a; }
+    .modal-card p { margin: 0 0 14px; font-size: 13px; color: #cbd5e1; line-height: 1.45; }
+    .modal-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 600px) { .modal-grid.two-col { grid-template-columns: 1fr 1fr; } }
+    .modal-field label { display: block; font-size: 12px; font-weight: 700; color: #fcd34d; margin-bottom: 4px; }
+    .modal-field input, .modal-field select {
+      width: 100%; border-radius: 10px; border: 1px solid #475569;
+      background: #070e24; color: #f8fafc; padding: 9px 11px; font-size: 13px; font-family: inherit;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+    .modal-msg { margin-top: 10px; font-size: 13px; font-weight: 700; color: #6ee7b7; min-height: 18px; }
+
+    @media (max-width: 960px) {
+      html, body { overflow: auto; height: auto; }
+      .quiz-shell { height: auto; min-height: 100vh; }
+      .main-grid { grid-template-columns: 1fr; padding: 0; }
+      .side-wing { display: none; }
+    }
+  
+    /* === TV Remote & Mobile Responsive Upgrade (v2) === */
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    .option-card:focus-visible {
+      outline: 4px solid #fde047 !important;
+      outline-offset: 3px !important;
+      box-shadow: 0 0 0 6px rgba(253, 224, 71, 0.35), 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+      transform: scale(1.02);
+      z-index: 5;
+    }
+
+    /* TV mode: larger fonts & relaxed spacing for 10-foot viewing */
+    @media (min-width: 1280px) and (min-height: 700px) {
+      .question-title { font-size: clamp(28px, 2.7vw, 44px); }
+      .option-card { padding: 16px 22px; font-size: clamp(18px, 1.4vw, 24px); }
+      .ctrl-btn, .nav-btn, .restart-btn { min-height: 46px; }
+    }
+
+    /* Tablet & Mobile Responsive Fix: Fits cleanly inside screen, no horizontal cut-off */
+    @media (max-width: 960px) {
+      html, body {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        height: auto !important;
+        min-height: 100%;
+      }
+      body {
+        padding: 6px !important;
+        align-items: flex-start !important;
+      }
+      .quiz-shell {
+        height: auto !important;
+        min-height: calc(100vh - 12px) !important;
+        padding: 12px 10px 24px !important;
+        border-radius: 14px !important;
+        overflow: visible !important;
+      }
+      .header-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+      }
+      .header-left, .header-right {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+      }
+      .top-pill {
+        flex: 1 1 calc(50% - 6px) !important;
+        max-width: 100% !important;
+        min-width: 135px !important;
+        padding: 7px 9px !important;
+      }
+      .top-pill select {
+        font-size: 13px !important;
+      }
+      .reset-btn {
+        width: 40px !important;
+        height: 40px !important;
+      }
+      .btn-online, .btn-bj, .ctrl-btn, .nav-btn, .restart-btn {
+        min-height: 42px !important;
+        padding: 8px 11px !important;
+        font-size: 13px !important;
+        justify-content: center !important;
+      }
+      .header-right > * {
+        flex: 1 1 calc(50% - 6px) !important;
+        text-align: center !important;
+      }
+      .main-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+        padding: 0 !important;
+      }
+      .left-col {
+        height: auto !important;
+        gap: 10px !important;
+      }
+      .question-title {
+        font-size: clamp(20px, 5.5vw, 26px) !important;
+        line-height: 1.35 !important;
+      }
+      .chapter-banner {
+        max-width: 100% !important;
+        padding: 10px 12px !important;
+      }
+      .audio-controls {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+      }
+      .audio-controls select {
+        width: 100% !important;
+        min-height: 42px !important;
+      }
+      .pron-box {
+        max-width: 100% !important;
+        font-size: 13px !important;
+        padding: 9px 11px !important;
+      }
+      .right-col {
+        height: auto !important;
+        gap: 9px !important;
+      }
+      .option-card {
+        padding: 11px 12px !important;
+        font-size: 15px !important;
+        gap: 10px !important;
+        min-height: 52px !important;
+      }
+      .option-badge {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 15px !important;
+      }
+      .feedback-banner {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        max-height: none !important;
+      }
+      .play-answer-btn {
+        width: 100% !important;
+        min-height: 42px !important;
+      }
+      .action-row {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+      }
+      .shortcut-bar {
+        display: none !important;
+      }
+      .side-wing {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .top-pill {
+        flex: 1 1 100% !important;
+      }
+      .audio-controls {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+  </style>
 </head>
 <body>
-<div class="app">
-  <div class="topbar">
-    <div class="title" id="uiTitle">कर्सिव राइटिंग क्विज़</div>
-    <div class="controls">
-      <select id="langSelect" aria-label="Language">
-        <option value="hi">हिन्दी</option>
-        <option value="en">English</option>
-      </select>
-      <label>स्पीड:
-        <input type="range" id="rateRange" min="0.5" max="1.5" step="0.1" value="0.9">
-      </label>
-      <button id="btnSpeak" type="button">🔊 सुनें (R)</button>
-      <button id="btnSlow" type="button">🐢 धीमा (L)</button>
+  <!-- Ambient Background -->
+  <div id="ambientBg" class="ambient-bg" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="float-slow" fill="#fde68a">
+        <ellipse cx="180" cy="140" rx="70" ry="26" />
+        <circle cx="155" cy="128" r="26" />
+        <circle cx="205" cy="126" r="30" />
+      </g>
+      <g class="float-mid" fill="#93c5fd">
+        <ellipse cx="1220" cy="175" rx="82" ry="28" />
+        <circle cx="1190" cy="160" r="30" />
+        <circle cx="1250" cy="162" r="32" />
+      </g>
+      <g class="twinkle" fill="#fbbf24">
+        <polygon points="120,420 132,446 160,449 139,468 145,496 120,481 95,496 101,468 80,449 108,446" />
+        <polygon points="1330,520 1340,542 1364,545 1346,561 1351,585 1330,572 1309,585 1314,561 1296,545 1320,542" />
+      </g>
+      <g class="float-slow" stroke="#6ee7b7" stroke-width="4" fill="none" stroke-linecap="round">
+        <path d="M90 760 Q130 720 170 760 T250 760" />
+        <circle cx="1290" cy="760" r="22" stroke-dasharray="8 8" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Left & Right Continuous Side Activity Layer -->
+  <div id="sideActivityLayer" aria-hidden="true"></div>
+
+  <!-- Balloon burst layer -->
+  <div id="balloonLayer" aria-hidden="true"></div>
+
+  <main id="quizApp" class="quiz-shell" tabindex="-1">
+    <header class="header-row">
+      <div class="header-left">
+        <a id="sqhHomeBtn" href="./index.html" title="Home" aria-label="Home" style="display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#f59e0b;border:2px solid #fde047;font-size:20px;text-decoration:none">🏠</a>
+        <button id="addQuestionBtn" type="button" class="btn-gold reset-btn" title="नए सीधे सवाल जोड़ें">+</button>
+        <div class="top-pill">
+          <span aria-hidden="true">📚</span>
+          <select id="setSelect" aria-label="सवालों का विषय या सेट चुनें"></select>
+        </div>
+        <div class="top-pill" style="max-width: 210px; flex: 0 1 180px;" title="देश चुनें (Country)">
+          <span aria-hidden="true">🌍</span>
+          <select id="countrySelect" aria-label="देश चुनें">
+            <option value="IN" selected>🇮🇳 भारत (India)</option>
+            <option value="US">🇺🇸 अमेरिका (USA)</option>
+            <option value="CN">🇨🇳 चीन (China)</option>
+            <option value="RU">🇷🇺 रूस (Russia)</option>
+            <option value="IL">🇮🇱 इज़राइल (Israel)</option>
+            <option value="GB">🇬🇧 यूके (UK)</option>
+            <option value="JP">🇯🇵 जापान (Japan)</option>
+            <option value="FR">🇫🇷 फ़्रांस (France)</option>
+            <option value="DE">🇩🇪 जर्मनी (Germany)</option>
+            <option value="GLOBAL">🌐 वैश्विक (Global)</option>
+          </select>
+        </div>
+        <div class="top-pill" style="max-width: 210px; flex: 0 1 175px;" title="भाषा चुनें (Language)">
+          <span aria-hidden="true">🗣️</span>
+          <select id="langSelect" aria-label="भाषा चुनें">
+            <option value="hi" selected>हिंदी (Hindi)</option>
+            <option value="en">English (अंग्रेज़ी)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="zh">中文 (Chinese)</option>
+            <option value="ru">Русский (Russian)</option>
+            <option value="he">עברית (Hebrew)</option>
+            <option value="es">Español (Spanish)</option>
+            <option value="fr">Français (French)</option>
+            <option value="de">Deutsch (German)</option>
+            <option value="ja">日本語 (Japanese)</option>
+            <option value="ar">العربية (Arabic)</option>
+          </select>
+        </div>
+        <button id="fetchOnlineBtn" type="button" class="btn-online" title="इंटरनेट से नए अनलिमिटेड सवाल लाएँ">
+          <span>🌐</span><span>नए सवाल</span>
+        </button>
+        <button id="bjBalloonBtn" type="button" class="btn-bj" title="गुब्बारे उड़ाएँ (BJ)">
+          <span>🎈</span><span>BJ</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <select id="sideActivitySelect" class="btn-dark-ctrl ctrl-btn" aria-label="साइड एक्टिविटी चुनें">
+          <option value="dancers">💃 बॉलीवुड डांसर</option>
+          <option value="balloons">🎈 उड़ते गुब्बारे</option>
+          <option value="stars">✨ तारे व चमक</option>
+          <option value="waves">🌊 बादल व लहरें</option>
+          <option value="none">🚫 शांत मोड</option>
+          <option value="dancers-bollywood">🎬 Bollywood डांस</option>
+          <option value="dancers-hollywood">🪩 Hollywood डांस</option>
+          <option value="dancers-desi">🥁 देसी भांगड़ा</option>
+          <option value="dancers-kathak">🪷 कथक</option>
+        </select>
+        <button id="clearCacheBtn" type="button" class="btn-dark-ctrl ctrl-btn" title="पुराने ऑनलाइन सवाल हटाकर ताज़ा सवाल लाएँ">
+          🧹 ताज़ा करें
+        </button>
+        <button id="bgToggleBtn" type="button" class="btn-dark-ctrl ctrl-btn" title="स्थायी BG / बिजी मोड">
+          ✨ BG/बिजी: ऑन
+        </button>
+        <button id="fullscreenBtn" type="button" class="btn-dark-ctrl ctrl-btn" title="Fullscreen (F)">
+          <span>⛶</span><span>Fullscreen</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="status-section">
+      <div class="status-row">
+        <div id="setIndicator" style="color: #fcd34d;">सामान्य ज्ञान</div>
+        <div class="status-center">
+          <span>🎈</span>
+          <span>OmniQuiz — कर्सिव राइटिंग क्विज़</span>
+          <span id="statusBadge" class="badge-unique">तैयार</span>
+          <span id="modeBadge" class="badge-online">ऑफ़लाइन + ऑनलाइन</span>
+        </div>
+        <div id="scoreCounter" style="color: #6ee7b7;">स्कोर: 0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: 5%;"></div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="left-col">
+        <h1 id="questionText" class="question-title">लोड हो रहा है...</h1>
+
+        <div class="chapter-banner">
+          <div class="chapter-label">
+            <span class="chapter-dot"></span>
+            <span>SUBJECT &amp; TOPIC</span>
+          </div>
+          <div id="chapterTitle" class="chapter-title">सामान्य ज्ञान</div>
+          <div id="topicSubtitle" class="chapter-topic">भूगोल व राजधानी</div>
+        </div>
+
+        <div class="audio-controls">
+          <button id="playClearBtn" type="button" class="btn-gold ctrl-btn">
+            <span>🔊</span><span>सवाल सुनें (R)</span>
+          </button>
+          <button id="playSlowBtn" type="button" class="btn-dark-ctrl ctrl-btn">
+            <span>🐢</span><span>धीरे सुनें (L)</span>
+          </button>
+          <select id="speedSelect" class="btn-dark-ctrl" aria-label="आवाज़ की स्पीड">
+            <option value="0.7">स्पीड: 0.70x (धीरे)</option>
+            <option value="0.9" selected>स्पीड: 0.90x (साफ़)</option>
+            <option value="1.05">स्पीड: 1.05x (सामान्य)</option>
+          </select>
+          <button id="feedbackVoiceToggleBtn" type="button" class="btn-dark-ctrl ctrl-btn" aria-pressed="true">
+            <span>💬</span><span>फ़ीडबैक आवाज़: ऑन</span>
+          </button>
+        </div>
+
+        <div id="answerHintBox" class="pron-box">विकल्प चुनें या Enter दबाकर सीधा उत्तर देखें</div>
+        <div id="secondaryHindiBox" class="pron-box" style="background:rgba(16,185,129,0.12);border-color:rgba(110,231,183,0.45);color:#d1fae5;display:none;"></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;"><div id="audioStatus" class="status-note">स्थिति: तैयार</div><button id="voiceHelpBtn" type="button" class="btn-dark-ctrl" style="display:none;padding:3px 9px;border-radius:999px;font-size:11.5px;">ℹ️ Voice Help</button></div>
+      </div>
+
+      <div class="right-col">
+        <div class="options-heading">सही उत्तर चुनें:</div>
+        <div id="optionsContainer" class="options-list"></div>
+
+        <div id="feedbackBanner" class="feedback-banner hidden" role="status">
+          <div class="feedback-left">
+            <span id="feedbackIcon">✅</span>
+            <div id="feedbackText"></div>
+          </div>
+          <button id="playAnswerBtn" type="button" class="btn-dark-ctrl play-answer-btn">🔊 उत्तर सुनें</button>
+        </div>
+
+        <div class="action-row">
+          <button id="prevQuestionBtn" type="button" class="btn-dark-ctrl nav-btn">← पिछला</button>
+          <button id="enterCheckBtn" type="button" class="btn-dark-ctrl nav-btn">उत्तर देखें (Enter)</button>
+          <button id="nextQuestionBtn" type="button" class="btn-gold nav-btn">अगला →</button>
+          <button id="restartSetBtn" type="button" class="restart-btn">नए सिरे से शुरू करें</button>
+        </div>
+
+        <div class="shortcut-bar">
+          <strong>शॉर्टकट्स:</strong>
+          <span><kbd>R</kbd> सवाल</span>
+          <span><kbd>L</kbd> धीरे</span>
+          <span><kbd>←</kbd> पिछला</span>
+          <span><kbd>→</kbd> अगला</span>
+          <span><kbd>Enter</kbd> उत्तर / अगला</span>
+          <span><kbd>1-4 / A-D</kbd> विकल्प</span>
+          <span><kbd>F</kbd> फुलस्क्रीन</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Voice Pack Help Modal -->
+  <div id="voiceHelpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="voiceHelpTitle">🗣️ Language Voice Pack Help</h2>
+      <p id="voiceHelpSummary">आपके डिवाइस में चुनी हुई भाषा का वॉइस पैक उपलब्ध नहीं है। तब तक ऐप उपलब्ध आवाज़ (हिंदी/अंग्रेज़ी/डिफ़ॉल्ट) पर बिना अटके चलता रहेगा।</p>
+      <div style="background:#070e24;border:1px solid #334155;border-radius:12px;padding:12px;font-size:13px;line-height:1.65;">
+        <div style="color:#fde68a;font-weight:700;margin-bottom:4px;">Windows PC:</div>
+        <div>Settings → Time &amp; language → Speech → Add voices में जाकर अपनी भाषा का पैक डाउनलोड करें। इसके बाद ब्राउज़र/डिवाइस रीस्टार्ट करें और फिर से प्रयास करें।</div>
+        <div style="color:#fde68a;font-weight:700;margin:10px 0 4px;">Android फ़ोन:</div>
+        <div>Settings → System → Languages &amp; input → Text-to-speech output → Speech Services by Google में जाकर आवश्यक भाषा का वॉइस डेटा डाउनलोड करें, फिर ऐप रीस्टार्ट करें।</div>
+        <div style="color:#7dd3fc;font-weight:700;margin:10px 0 4px;">अगर फिर भी काम न करे:</div>
+        <div>नीचे <strong>फ़ीडबैक कॉपी करें</strong> बटन दबाएँ और हमें बताएं कि कौन-सी भाषा नहीं चल रही है — हम उस पर आगे फिक्स करने का प्रयास करेंगे।</div>
+      </div>
+      <div id="voiceHelpFeedbackMsg" class="modal-msg"></div>
+      <div class="modal-actions">
+        <button id="copyVoiceFeedbackBtn" type="button" class="btn-dark-ctrl ctrl-btn">📋 फ़ीडबैक कॉपी करें</button>
+        <button id="closeVoiceHelpBtn" type="button" class="btn-gold ctrl-btn">ठीक है, समझ गया</button>
+      </div>
     </div>
   </div>
 
-  <div class="question-box">
-    <div class="question-text" id="qText"></div>
-    <div class="cursive-preview" id="qPreview"></div>
+  <!-- Custom Question Modal -->
+  <div id="addQuestionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>OmniQuiz — नए सवाल जोड़ें</h2>
+      <p>यहाँ सीधा सवाल, चार विकल्प और सही उत्तर जोड़ें। ये सवाल आपके कंप्यूटर/फ़ोन में सेव रहते हैं।</p>
+      <div class="modal-grid two-col">
+        <div class="modal-field">
+          <label for="customQuestion">सीधा सवाल</label>
+          <input id="customQuestion" type="text" placeholder="जैसे: भारत का राष्ट्रीय फूल कौन-सा है?" />
+        </div>
+        <div class="modal-field">
+          <label for="customCategory">विषय / अध्याय</label>
+          <select id="customCategory"></select>
+        </div>
+        <div class="modal-field"><label for="customOptA">विकल्प A</label><input id="customOptA" type="text" placeholder="गुलाब" /></div>
+        <div class="modal-field"><label for="customOptB">विकल्प B</label><input id="customOptB" type="text" placeholder="कमल" /></div>
+        <div class="modal-field"><label for="customOptC">विकल्प C</label><input id="customOptC" type="text" placeholder="सूरजमुखी" /></div>
+        <div class="modal-field"><label for="customOptD">विकल्प D</label><input id="customOptD" type="text" placeholder="गेंदा" /></div>
+      </div>
+      <div class="modal-field" style="margin-top:10px;">
+        <label for="customCorrectIdx">सही उत्तर</label>
+        <select id="customCorrectIdx">
+          <option value="0">विकल्प A</option>
+          <option value="1" selected>विकल्प B</option>
+          <option value="2">विकल्प C</option>
+          <option value="3">विकल्प D</option>
+        </select>
+      </div>
+      <div id="modalMessage" class="modal-msg"></div>
+      <div class="modal-actions">
+        <button id="closeModalBtn" type="button" class="restart-btn" style="padding:8px 16px;font-size:13px;">बंद करें</button>
+        <button id="saveCustomQuestionBtn" type="button" class="btn-gold ctrl-btn">सवाल जोड़ें</button>
+      </div>
+    </div>
   </div>
 
-  <div class="options" id="optionsWrap"></div>
-  <div class="feedback" id="feedbackBox"></div>
+  <script>
+    (function () {
+      "use strict";
 
-  <div class="nav">
-    <button id="btnPrev" type="button">← पिछला</button>
-    <div id="scoreText" style="font-weight:600;">स्कोर: 0</div>
-    <button id="btnNext" type="button" class="primary">अगला →</button>
-  </div>
+      var STORAGE_KEY = "second_cursive_quiz_om_state_v1";
+      var CUSTOM_KEY = "second_cursive_quiz_om_custom_v1";
+      var ONLINE_CACHE_KEY = "second_cursive_quiz_om_online_cache_v1";
+      var ONLINE_CACHE_META_KEY = "second_cursive_quiz_om_online_meta_v1";
+      var CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 दिन बाद ऑनलाइन कैश रीचेक
+      var AUTO_SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000; // हर 24 घंटे में ऑटो रीस्टार्ट व सिंक चेक
+      var AUTO_SYNC_KEY = "second_cursive_quiz_om_autosync_v1";
+      var SEEN_KEY = "second_cursive_quiz_om_seen_v1";
+      var CURRENT_YEAR = new Date().getFullYear();
 
-  <div class="hint" id="uiHint">
-    कीबोर्ड: <b>R</b> सुनें | <b>L</b> धीमी आवाज़ | <b>← / →</b> आगे-पीछे | <b>A–D / 1–4</b> चुनें | <b>Enter</b> आगे बढ़ें
-  </div>
-</div>
+      // Subjects with Open Trivia DB category IDs for unlimited online practice
+      var SUBJECTS = [
+        { key: "all", label: "🌟 सभी विषय (500+ कर्सिव राइटिंग अभ्यास)", catId: "" },
+        { key: "small_letters", label: "✍️ छोटे कर्सिव अक्षर (a-z)", catId: "" },
+        { key: "capital_letters", label: "🔤 बड़े कर्सिव अक्षर (A-Z)", catId: "" },
+        { key: "word_spell", label: "📝 कर्सिव शब्द व वर्तनी", catId: "" },
+        { key: "strokes", label: "➰ कर्सिव स्ट्रोक व लूप", catId: "" },
+        { key: "join_rules", label: "🔗 अक्षर जोड़ने के नियम", catId: "" }
+      ];
 
-<script>
-const QUESTIONS = [
-  {
-    preview: "a",
-    qHi: "कर्सिव में यह छोटा अक्षर कौन सा है?",
-    qEn: "Which small letter is this in cursive?",
-    opts: ["a", "e", "o", "u"],
-    ans: 0,
-    expHi: "सही जवाब 'a' है। कर्सिव में 'a' गोल बनाकर नीचे छोटी पूँछ के साथ जुड़ता है।",
-    expEn: "The correct answer is 'a'. In cursive, 'a' is formed with a round curve and a small connecting tail."
-  },
-  {
-    preview: "b",
-    qHi: "कर्सिव लिखते समय ऊपर लूप वाला यह अक्षर कौन सा है?",
-    qEn: "Which letter is this with an upper loop in cursive?",
-    opts: ["d", "b", "h", "l"],
-    ans: 1,
-    expHi: "यह 'b' है। इसमें ऊपर की ओर लूप और बीच में दाईं तरफ एक छोटा जोड़ होता है।",
-    expEn: "This is 'b'. It has a tall upper loop and a small connecting stroke on the right."
-  },
-  {
-    preview: "c",
-    qHi: "यह आधा गोल खुला हुआ कर्सिव अक्षर पहचानें:",
-    qEn: "Identify this open curved cursive letter:",
-    opts: ["e", "o", "c", "r"],
-    ans: 2,
-    expHi: "यह अक्षर 'c' है। कई अन्य अक्षर जैसे a, d, g, q की शुरुआत इसी आकार से होती है।",
-    expEn: "This letter is 'c'. Several other letters like a, d, g, and q start with this curve."
-  },
-  {
-    preview: "f",
-    qHi: "ऊपर और नीचे दोनों तरफ लूप वाला कर्सिव अक्षर कौन सा है?",
-    qEn: "Which cursive letter has loops both above and below the line?",
-    opts: ["t", "l", "j", "f"],
-    ans: 3,
-    expHi: "यह 'f' है। कर्सिव में 'f' ऊपर और नीचे दोनों तरफ लंबा लूप बनाता है।",
-    expEn: "This is 'f'. In cursive, 'f' forms loops both above and below the baseline."
-  },
-  {
-    preview: "cat",
-    qHi: "कर्सिव में लिखा यह शब्द क्या है?",
-    qEn: "What is this word written in cursive?",
-    opts: ["bat", "cat", "hat", "mat"],
-    ans: 1,
-    expHi: "यह शब्द 'cat' है, जिसका अर्थ बिल्ली होता है।",
-    expEn: "This word is 'cat'."
-  },
-  {
-    preview: "sun",
-    qHi: "कर्सिव में लिखा यह शब्द पहचानें:",
-    qEn: "Identify this word written in cursive:",
-    opts: ["run", "fun", "sun", "bun"],
-    ans: 2,
-    expHi: "यह शब्द 'sun' है, जिसका अर्थ सूरज होता है।",
-    expEn: "This word is 'sun'."
-  },
-  {
-    preview: "pen",
-    qHi: "कर्सिव में लिखा यह शब्द कौन सा है?",
-    qEn: "Which word is written in cursive here?",
-    opts: ["pen", "ten", "hen", "men"],
-    ans: 0,
-    expHi: "यह शब्द 'pen' है, जिसका इस्तेमाल लिखने के लिए होता है।",
-    expEn: "This word is 'pen'."
-  },
-  {
-    preview: "book",
-    qHi: "इस कर्सिव शब्द को पहचानें:",
-    qEn: "Recognize this cursive word:",
-    opts: ["look", "cook", "hook", "book"],
-    ans: 3,
-    expHi: "यह शब्द 'book' है, जिसका अर्थ किताब होता है।",
-    expEn: "This word is 'book'."
-  },
-  {
-    preview: "A",
-    qHi: "यह बड़ा (Capital) कर्सिव अक्षर कौन सा है?",
-    qEn: "Which capital cursive letter is this?",
-    opts: ["A", "M", "N", "H"],
-    ans: 0,
-    expHi: "यह बड़ा कर्सिव अक्षर 'A' है।",
-    expEn: "This is the capital cursive letter 'A'."
-  },
-  {
-    preview: "G",
-    qHi: "इस बड़े कर्सिव अक्षर को पहचानें:",
-    qEn: "Identify this capital cursive letter:",
-    opts: ["C", "G", "S", "O"],
-    ans: 1,
-    expHi: "यह बड़ा कर्सिव अक्षर 'G' है।",
-    expEn: "This is the capital cursive letter 'G'."
-  },
-  {
-    preview: "play",
-    qHi: "कर्सिव में लिखा यह शब्द क्या है?",
-    qEn: "What is this word written in cursive?",
-    opts: ["clay", "stay", "play", "pray"],
-    ans: 2,
-    expHi: "यह शब्द 'play' है, जिसका अर्थ खेलना होता है।",
-    expEn: "This word is 'play'."
-  },
-  {
-    preview: "star",
-    qHi: "कर्सिव में लिखा यह शब्द पहचानें:",
-    qEn: "Identify this word written in cursive:",
-    opts: ["car", "far", "jar", "star"],
-    ans: 3,
-    expHi: "यह शब्द 'star' है, जिसका अर्थ तारा होता है।",
-    expEn: "This word is 'star'."
-  }
-];
+      var CURATED_QUESTIONS = [
+        { question: "कर्सिव राइटिंग लिखते समय पेंसिल को कितनी बार उठाना चाहिए?", chapter: "कर्सिव राइटिंग", topic: "बुनियादी नियम", options: ["हर अक्षर के बाद", "पूरा शब्द खत्म होने के बाद", "दो अक्षर बाद", "कभी नहीं"], answer: 1, subject: "join_rules" },
+        { question: "कर्सिव में लिखते समय कागज़ (कॉपी) को किस तरफ़ हल्का झुकाना सही होता है?", chapter: "कर्सिव राइटिंग", topic: "लिखने की मुद्रा", options: ["बिल्कुल सीधा", "दाएँ हाथ से लिखने वाले थोड़ा बाएँ", "उल्टा", "तिरछा ऊपर"], answer: 1, subject: "strokes" },
+        { question: "कर्सिव के किस छोटे अक्षर में ऊपर और नीचे दोनों तरफ़ लूप बनता है?", chapter: "कर्सिव राइटिंग", topic: "लूप वाले अक्षर", options: ["a", "f", "m", "n"], answer: 1, subject: "strokes" },
+        { question: "कर्सिव लिखते समय सभी अक्षर किस दिशा में हल्के झुके होने चाहिए?", chapter: "कर्सिव राइटिंग", topic: "झुकाव (Slant)", options: ["बाईं ओर", "दाईं ओर", "नीचे की ओर", "बिल्कुल टेढ़े"], answer: 1, subject: "strokes" },
+        { question: "किस छोटे अक्षर पर बिंदी (dot) शब्द पूरा लिखने के बाद लगाई जाती है?", chapter: "कर्सिव राइटिंग", topic: "जोड़ने के नियम", options: ["i और j", "a और e", "o और u", "m और n"], answer: 0, subject: "join_rules" },
+        { question: "किस छोटे अक्षर पर आड़ी लकीर (crossbar) पूरा शब्द लिखने के बाद खींची जाती है?", chapter: "कर्सिव राइटिंग", topic: "जोड़ने के नियम", options: ["t", "l", "b", "h"], answer: 0, subject: "join_rules" }
+      ];
 
-let idx = 0;
-let score = 0;
-let answered = {};
-let lang = "hi";
+      function buildOfflineBank500() {
+        var list = CURATED_QUESTIONS.slice();
+        var lower = "abcdefghijklmnopqrstuvwxyz".split("");
+        var upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
-const qText = document.getElementById("qText");
-const qPreview = document.getElementById("qPreview");
-const optionsWrap = document.getElementById("optionsWrap");
-const feedbackBox = document.getElementById("feedbackBox");
-const scoreText = document.getElementById("scoreText");
-const rateRange = document.getElementById("rateRange");
-const langSelect = document.getElementById("langSelect");
+        // 1. Small letters recognition & neighbors (a-z) -> ~104 questions
+        var smallClues = {
+          a: "गोल बनाकर नीचे छोटी पूँछ वाला",
+          b: "ऊपर लंबा लूप और दाईं ओर छोटा जोड़ वाला",
+          c: "आधा गोल खुला हुआ",
+          d: "गोल बनाकर ऊपर सीधी ऊँची डंडी वाला",
+          e: "छोटे लूप वाला स्वर",
+          f: "ऊपर और नीचे दोनों ओर लूप वाला",
+          g: "गोल बनाकर नीचे लूप वाला",
+          h: "ऊपर लंबा लूप और नीचे कुर्सी जैसा मोड़ वाला",
+          i: "ऊपर बिंदी लगाने वाला छोटा",
+          j: "नीचे लूप और ऊपर बिंदी वाला",
+          k: "ऊपर लूप और बीच में छोटे फंदे वाला",
+          l: "सीधा लंबा ऊपर की ओर लूप वाला",
+          m: "तीन गोल मेहराब (humps) वाला",
+          n: "दो गोल मेहराब (humps) वाला",
+          o: "बंद गोल और ऊपर से जुड़ने वाला",
+          p: "नीचे लंबी डंडी और दाईं ओर गोल वाला",
+          q: "गोल बनाकर नीचे सीधी पूँछ वाला",
+          r: "छोटी तिरछी ऊपर उठती कंधे जैसी रेखा वाला",
+          s: "ऊपर से मुड़कर लहर जैसी पूँछ वाला",
+          t: "ऊपर डंडी और बाद में आड़ी लकीर वाला",
+          u: "दो नीचे झुकते कटोरे जैसा",
+          v: "नीचे नुकीला V आकार और ऊपर छोटा जोड़ वाला",
+          w: "दो U आकार जुड़ा हुआ",
+          x: "बाद में तिरछी रेखा से काटा जाने वाला",
+          y: "छोटा कटोरा और नीचे लूप वाला",
+          z: "लहरदार और नीचे लूप वाला"
+        };
 
-function speak(text, rateOverride) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang === "hi" ? "hi-IN" : "en-IN";
-  u.rate = rateOverride || parseFloat(rateRange.value) || 0.9;
-  window.speechSynthesis.speak(u);
-}
+        lower.forEach(function(ch, i) {
+          var next = lower[(i + 1) % 26];
+          var prev = lower[(i + 25) % 26];
+          var d1 = lower[(i + 3) % 26];
+          var d2 = lower[(i + 7) % 26];
+          var opts = [ch, d1, d2, lower[(i + 11) % 26]];
+          var corr = ch;
+          opts.sort();
+          list.push({
+            question: "कर्सिव में " + smallClues[ch] + " छोटा अक्षर कौन-सा होता है?",
+            chapter: "छोटे कर्सिव अक्षर",
+            topic: "अक्षर पहचान (a–z)",
+            options: opts,
+            answer: opts.indexOf(corr),
+            subject: "small_letters"
+          });
 
-function render() {
-  const q = QUESTIONS[idx];
-  document.getElementById("uiTitle").textContent = lang === "hi" ? "कर्सिव राइटिंग क्विज़" : "Cursive Writing Quiz";
-  qText.textContent = lang === "hi" ? q.qHi : q.qEn;
-  qPreview.textContent = q.preview;
-  scoreText.textContent = (lang === "hi" ? "स्कोर: " : "Score: ") + score;
+          var nOpts = [next, d1, d2, prev];
+          nOpts.sort();
+          list.push({
+            question: "कर्सिव वर्णमाला में छोटे अक्षर '" + ch + "' के ठीक बाद कौन-सा अक्षर जुड़ता है?",
+            chapter: "छोटे कर्सिव अक्षर",
+            topic: "क्रम (a–z)",
+            options: nOpts,
+            answer: nOpts.indexOf(next),
+            subject: "small_letters"
+          });
 
-  optionsWrap.innerHTML = "";
-  const letters = ["A", "B", "C", "D"];
-  const picked = answered[idx];
+          var pOpts = [prev, next, d1, d2];
+          pOpts.sort();
+          list.push({
+            question: "कर्सिव वर्णमाला में छोटे अक्षर '" + ch + "' से ठीक पहले कौन-सा अक्षर आता है?",
+            chapter: "छोटे कर्सिव अक्षर",
+            topic: "क्रम (a–z)",
+            options: pOpts,
+            answer: pOpts.indexOf(prev),
+            subject: "small_letters"
+          });
+        });
 
-  q.opts.forEach((opt, i) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "opt-btn";
-    if (picked !== undefined) {
-      if (i === q.ans) btn.classList.add("correct");
-      else if (i === picked) btn.classList.add("wrong");
-    }
-    btn.innerHTML = `<span class="badge">${letters[i]}</span><span>${opt}</span>`;
-    btn.onclick = () => selectOption(i);
-    optionsWrap.appendChild(btn);
-  });
+        // 2. Capital letters (A-Z) -> ~78 questions
+        upper.forEach(function(ch, i) {
+          var sm = ch.toLowerCase();
+          var d1 = lower[(i + 2) % 26];
+          var d2 = lower[(i + 5) % 26];
+          var d3 = lower[(i + 9) % 26];
+          var opts = [sm, d1, d2, d3];
+          opts.sort();
+          list.push({
+            question: "बड़े कर्सिव अक्षर '" + ch + "' का सही छोटा कर्सिव जोड़ा कौन-सा है?",
+            chapter: "बड़े कर्सिव अक्षर",
+            topic: "Capital–Small जोड़ा",
+            options: opts,
+            answer: opts.indexOf(sm),
+            subject: "capital_letters"
+          });
 
-  if (picked !== undefined) {
-    const isOk = picked === q.ans;
-    feedbackBox.className = "feedback show " + (isOk ? "ok" : "err");
-    feedbackBox.textContent = (isOk ? (lang === "hi" ? "✔ शाबाश! " : "✔ Great job! ") : (lang === "hi" ? "✘ गलत जवाब। " : "✘ Not quite. ")) + (lang === "hi" ? q.expHi : q.expEn);
-  } else {
-    feedbackBox.className = "feedback";
-    feedbackBox.textContent = "";
-  }
-}
+          var upNext = upper[(i + 1) % 26];
+          var uOpts = [upNext, upper[(i + 4) % 26], upper[(i + 8) % 26], upper[(i + 13) % 26]];
+          uOpts.sort();
+          list.push({
+            question: "बड़े कर्सिव अक्षर '" + ch + "' के बाद अगला बड़ा अक्षर कौन-सा है?",
+            chapter: "बड़े कर्सिव अक्षर",
+            topic: "बड़ा अक्षर क्रम (A–Z)",
+            options: uOpts,
+            answer: uOpts.indexOf(upNext),
+            subject: "capital_letters"
+          });
+        });
 
-function selectOption(i) {
-  if (answered[idx] !== undefined) return;
-  answered[idx] = i;
-  const q = QUESTIONS[idx];
-  const isOk = i === q.ans;
-  if (isOk) score++;
-  render();
-  const prefix = isOk ? (lang === "hi" ? "सही जवाब! " : "Correct! ") : (lang === "hi" ? "गलत जवाब। " : "Wrong answer. ");
-  speak(prefix + (lang === "hi" ? q.expHi : q.expEn));
-}
+        // 3. Cursive word spelling & recognition -> ~180 questions
+        var words = [
+          ["cat","बिल्ली"],["bat","बल्ला"],["hat","टोपी"],["mat","चटाई"],["rat","चूहा"],
+          ["sun","सूरज"],["run","दौड़ना"],["fun","मज़ा"],["bun","बन"],["cup","कप"],
+          ["pen","कलम"],["ten","दस"],["hen","मुर्गी"],["men","आदमी"],["bed","बिस्तर"],
+          ["dog","कुत्ता"],["log","लट्ठा"],["fog","कोहरा"],["box","डिब्बा"],["fox","लोमड़ी"],
+          ["ant","चींटी"],["bee","मधुमक्खी"],["car","कार"],["bus","बस"],["van","वैन"],
+          ["sky","आसमान"],["fly","उड़ना"],["cry","रोना"],["try","कोशिश"],["joy","खुशी"],
+          ["book","किताब"],["look","देखना"],["cook","पकाना"],["good","अच्छा"],["food","भोजन"],
+          ["tree","पेड़"],["free","मुफ़्त"],["seed","बीज"],["leaf","पत्ता"],["root","जड़"],
+          ["star","तारा"],["moon","चाँद"],["rain","बारिश"],["wind","हवा"],["snow","बर्फ़"],
+          ["bird","पक्षी"],["fish","मछली"],["frog","मेंढक"],["duck","बत्तख"],["lion","शेर"],
+          ["milk","दूध"],["cake","केक"],["rice","चावल"],["pear","नाशपाती"],["plum","आलूबुखारा"],
+          ["hand","हाथ"],["foot","पैर"],["nose","नाक"],["eyes","आँखें"],["ears","कान"],
+          ["home","घर"],["room","कमरा"],["door","दरवाज़ा"],["wall","दीवार"],["roof","छत"],
+          ["play","खेलना"],["read","पढ़ना"],["sing","गाना"],["jump","कूदना"],["walk","चलना"],
+          ["pink","गुलाबी"],["blue","नीला"],["gold","सुनहरा"],["gray","स्लेटी"],["lamp","दीपक"],
+          ["kite","पतंग"],["ball","गेंद"],["doll","गुड़िया"],["ring","अंगूठी"],["bell","घंटी"],
+          ["boat","नाव"],["ship","जहाज़"],["road","सड़क"],["park","बगीचा"],["farm","खेत"],
+          ["king","राजा"],["queen","रानी"],["kids","बच्चे"],["baby","शिशु"],["girl","लड़की"]
+        ];
+        words.forEach(function(pair, i) {
+          var w = pair[0];
+          var m = pair[1];
+          var first = w.charAt(0);
+          var last = w.charAt(w.length - 1);
+          var len = String(w.length);
 
-function speakCurrent(slow) {
-  const q = QUESTIONS[idx];
-  const text = (lang === "hi" ? q.qHi : q.qEn) + ". " + q.opts.map((o, i) => `${["A","B","C","D"][i]}: ${o}`).join(", ");
-  speak(text, slow ? 0.6 : undefined);
-}
+          // Q1: First letter in cursive word
+          var fOpts = [first, lower[(lower.indexOf(first) + 2) % 26], lower[(lower.indexOf(first) + 5) % 26], lower[(lower.indexOf(first) + 8) % 26]];
+          fOpts.sort();
+          list.push({
+            question: "कर्सिव शब्द '" + w + "' (" + m + ") किस अक्षर से शुरू होता है?",
+            chapter: "कर्सिव शब्द व वर्तनी",
+            topic: "शुरुआती अक्षर",
+            options: fOpts,
+            answer: fOpts.indexOf(first),
+            subject: "word_spell"
+          });
 
-document.getElementById("btnSpeak").onclick = () => speakCurrent(false);
-document.getElementById("btnSlow").onclick = () => speakCurrent(true);
-document.getElementById("btnPrev").onclick = () => { if (idx > 0) { idx--; render(); speakCurrent(false); } };
-document.getElementById("btnNext").onclick = () => { if (idx < QUESTIONS.length - 1) { idx++; render(); speakCurrent(false); } };
-langSelect.onchange = (e) => { lang = e.target.value; render(); };
+          // Q2: Last letter in cursive word
+          var lOpts = [last, lower[(lower.indexOf(last) + 3) % 26], lower[(lower.indexOf(last) + 6) % 26], lower[(lower.indexOf(last) + 10) % 26]];
+          lOpts.sort();
+          list.push({
+            question: "कर्सिव शब्द '" + w + "' (" + m + ") किस अक्षर पर समाप्त होता है?",
+            chapter: "कर्सिव शब्द व वर्तनी",
+            topic: "अंतिम अक्षर",
+            options: lOpts,
+            answer: lOpts.indexOf(last),
+            subject: "word_spell"
+          });
 
-window.addEventListener("keydown", (e) => {
-  const k = e.key.toLowerCase();
-  if (k === "r") speakCurrent(false);
-  else if (k === "l") speakCurrent(true);
-  else if (e.key === "ArrowLeft" && idx > 0) { idx--; render(); speakCurrent(false); }
-  else if ((e.key === "ArrowRight" || e.key === "Enter") && idx < QUESTIONS.length - 1) { idx++; render(); speakCurrent(false); }
-  else if (["1","a"].includes(k)) selectOption(0);
-  else if (["2","b"].includes(k)) selectOption(1);
-  else if (["3","c"].includes(k)) selectOption(2);
-  else if (["4","d"].includes(k)) selectOption(3);
-});
+          // Q3: Letter count
+          var cOpts = [String(w.length), String(w.length + 1), String(Math.max(2, w.length - 1)), String(w.length + 2)];
+          cOpts.sort(function(a,b){ return Number(a) - Number(b); });
+          list.push({
+            question: "कर्सिव में '" + w + "' (" + m + ") शब्द लिखते समय कितने अक्षरों को लगातार जोड़ते हैं?",
+            chapter: "कर्सिव शब्द व वर्तनी",
+            topic: "शब्द की लंबाई",
+            options: cOpts,
+            answer: cOpts.indexOf(len),
+            subject: "word_spell"
+          });
 
-render();
-</script>
+          // Q4: Meaning recognition
+          var wPool = words.map(function(x){ return x[0]; });
+          var mOpts = [w, wPool[(i + 5) % wPool.length], wPool[(i + 13) % wPool.length], wPool[(i + 21) % wPool.length]];
+          var uniqM = [];
+          mOpts.forEach(function(item){ if (uniqM.indexOf(item) === -1) uniqM.push(item); });
+          var extra = 1;
+          while (uniqM.length < 4) { uniqM.push(wPool[(i + extra) % wPool.length]); extra++; }
+          uniqM.sort();
+          list.push({
+            question: "'" + m + "' के लिए कर्सिव में लिखा जाने वाला सही अंग्रेज़ी शब्द कौन-सा है?",
+            chapter: "कर्सिव शब्द व वर्तनी",
+            topic: "अर्थ व शब्द पहचान",
+            options: uniqM,
+            answer: uniqM.indexOf(w),
+            subject: "word_spell"
+          });
+        });
+
+        // 4. Stroke & loop identification -> ~26 questions
+        var upperLoop = ["b","d","f","h","k","l","t"];
+        var lowerLoop = ["f","g","j","p","q","y","z"];
+        lowerLoop.forEach(function(ch, i) {
+          var opts = [ch, "a", "c", "e"];
+          if (opts.indexOf(ch) !== opts.lastIndexOf(ch)) opts = [ch, "m", "n", "r"];
+          opts.sort();
+          list.push({
+            question: "इनमें से कौन-सा छोटा कर्सिव अक्षर लाइन के नीचे जाता है (descender)?",
+            chapter: "कर्सिव स्ट्रोक व लूप",
+            topic: "नीचे जाने वाले अक्षर",
+            options: opts,
+            answer: opts.indexOf(ch),
+            subject: "strokes"
+          });
+        });
+        upperLoop.forEach(function(ch, i) {
+          var opts = [ch, "a", "o", "u"];
+          opts.sort();
+          list.push({
+            question: "इनमें से कौन-सा छोटा कर्सिव अक्षर ऊपर की रेखा तक जाता है (ascender)?",
+            chapter: "कर्सिव स्ट्रोक व लूप",
+            topic: "ऊपर जाने वाले अक्षर",
+            options: opts,
+            answer: opts.indexOf(ch),
+            subject: "strokes"
+          });
+        });
+
+        // Deduplicate by question text so NO question ever repeats
+        var seenLocal = {};
+        return list.filter(function(item) {
+          if (seenLocal[item.question]) return false;
+          seenLocal[item.question] = true;
+          return true;
+        });
+      }
+
+      var OFFLINE_BANK = buildOfflineBank500();
+
+      function readJSON(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      }
+      function writeJSON(key, val) {
+        try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      var customItems = readJSON(CUSTOM_KEY, []);
+      var onlineCache = readJSON(ONLINE_CACHE_KEY, []);
+      var cacheMeta = readJSON(ONLINE_CACHE_META_KEY, { lastChecked: 0 });
+      var isCacheExpired = (Date.now() - (cacheMeta.lastChecked || 0)) > CACHE_MAX_AGE_MS;
+      if (navigator.onLine && isCacheExpired && onlineCache.length > 0) {
+        onlineCache = [];
+        writeJSON(ONLINE_CACHE_KEY, []);
+        writeJSON(ONLINE_CACHE_META_KEY, { lastChecked: Date.now() });
+      }
+      var seenQuestions = readJSON(SEEN_KEY, {});
+      var nowMs = Date.now();
+      // Remove outdated online cached questions older than 7 days
+      onlineCache = onlineCache.filter(function(q) {
+        return !q.fetchedAt || (nowMs - q.fetchedAt) <= CACHE_MAX_AGE_MS;
+      });
+
+      // Smart Year-Aware Filter: Automatically hides any question (offline OR online)
+      // that explicitly references an expired past year (< CURRENT_YEAR) for time-sensitive stats
+      // OR has a validUntilYear < CURRENT_YEAR
+      function isQuestionOutdated(q) {
+        if (!q || !q.question) return true;
+        if (q.validUntilYear && q.validUntilYear < CURRENT_YEAR) return true;
+        // Detect patterns like "वर्तमान 2024", "2025 के अनुसार", "साल 2026 में वर्तमान" etc.
+        var text = String(q.question);
+        var yearMatch = text.match(/\b(202[0-9]|203[0-9])\b/g);
+        if (yearMatch) {
+          var isTimeSensitive = /(वर्तमान|ताज़ा|मौजूदा|अनुसार|अब तक|current|latest|currently)/i.test(text);
+          if (isTimeSensitive) {
+            for (var yi = 0; yi < yearMatch.length; yi++) {
+              if (parseInt(yearMatch[yi], 10) < CURRENT_YEAR) return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      var freshOfflineBank = OFFLINE_BANK.filter(function(q) { return !isQuestionOutdated(q); });
+      var freshOnlineCache = onlineCache.filter(function(q) { return !isQuestionOutdated(q); });
+      var allQuestions = freshOfflineBank.concat(customItems, freshOnlineCache);
+
+      // Auto-sync scheduler: every 24 hours, automatically clear stale cache & fetch fresh questions
+      function runAutoSyncIfNeeded() {
+        var syncMeta = readJSON(AUTO_SYNC_KEY, { lastSync: 0, lastYear: CURRENT_YEAR });
+        var yearChanged = syncMeta.lastYear !== CURRENT_YEAR;
+        var intervalPassed = (Date.now() - (syncMeta.lastSync || 0)) >= AUTO_SYNC_INTERVAL_MS;
+
+        if (navigator.onLine && (yearChanged || intervalPassed)) {
+          onlineCache = onlineCache.filter(function(q) {
+            return !isQuestionOutdated(q) && (!q.fetchedAt || (Date.now() - q.fetchedAt) <= CACHE_MAX_AGE_MS);
+          });
+          writeJSON(ONLINE_CACHE_KEY, onlineCache);
+          writeJSON(AUTO_SYNC_KEY, { lastSync: Date.now(), lastYear: CURRENT_YEAR });
+          allQuestions = freshOfflineBank.concat(customItems, onlineCache);
+          applySubjectFilter(currentSubject);
+          safeText(audioStatus, "🔄 ऑटो-अपडेट (" + CURRENT_YEAR + "): पुराने सवाल हटाकर नए सवाल जोड़े जा रहे हैं... (यह संदेश तब तक रहेगा जब तक आप अगला एक्शन न लें)");
+          fetchOnlineQuestions(true);
+        }
+      }
+      var filteredQuestions = [];
+
+      // DOM elements
+      var setSelect = document.getElementById("setSelect");
+      var countrySelect = document.getElementById("countrySelect");
+      var langSelect = document.getElementById("langSelect");
+      var fetchOnlineBtn = document.getElementById("fetchOnlineBtn");
+      var sideActivitySelect = document.getElementById("sideActivitySelect");
+      var sideActivityLayer = document.getElementById("sideActivityLayer");
+      var setIndicator = document.getElementById("setIndicator");
+      var statusBadge = document.getElementById("statusBadge");
+      var modeBadge = document.getElementById("modeBadge");
+      var scoreCounter = document.getElementById("scoreCounter");
+      var progressFill = document.getElementById("progressFill");
+      var questionText = document.getElementById("questionText");
+      var chapterTitle = document.getElementById("chapterTitle");
+      var topicSubtitle = document.getElementById("topicSubtitle");
+      var answerHintBox = document.getElementById("answerHintBox");
+      var audioStatus = document.getElementById("audioStatus");
+      var optionsContainer = document.getElementById("optionsContainer");
+      var feedbackBanner = document.getElementById("feedbackBanner");
+      var feedbackIcon = document.getElementById("feedbackIcon");
+      var feedbackText = document.getElementById("feedbackText");
+      var playAnswerBtn = document.getElementById("playAnswerBtn");
+      var feedbackVoiceToggleBtn = document.getElementById("feedbackVoiceToggleBtn");
+      var speedSelect = document.getElementById("speedSelect");
+      var ambientBg = document.getElementById("ambientBg");
+      var clearCacheBtn = document.getElementById("clearCacheBtn");
+      var bgToggleBtn = document.getElementById("bgToggleBtn");
+      var fullscreenBtn = document.getElementById("fullscreenBtn");
+      var bjBalloonBtn = document.getElementById("bjBalloonBtn");
+      var balloonLayer = document.getElementById("balloonLayer");
+      var quizApp = document.getElementById("quizApp");
+
+      var addQuestionBtn = document.getElementById("addQuestionBtn");
+      var addQuestionModal = document.getElementById("addQuestionModal");
+      var closeModalBtn = document.getElementById("closeModalBtn");
+      var saveCustomQuestionBtn = document.getElementById("saveCustomQuestionBtn");
+      var customQuestion = document.getElementById("customQuestion");
+      var customCategory = document.getElementById("customCategory");
+      var customOptA = document.getElementById("customOptA");
+      var customOptB = document.getElementById("customOptB");
+      var customOptC = document.getElementById("customOptC");
+      var customOptD = document.getElementById("customOptD");
+      var customCorrectIdx = document.getElementById("customCorrectIdx");
+      var modalMessage = document.getElementById("modalMessage");
+
+      var currentSubject = "all";
+      var currentCountry = "IN";
+      var currentLang = "hi";
+      var VOICE_LANG_MAP = {
+        hi: "hi-IN", en: "en-US", bn: "bn-IN", or: "or-IN", ml: "ml-IN", ta: "ta-IN",
+        te: "te-IN", mr: "mr-IN", gu: "gu-IN", pa: "pa-IN", ur: "ur-PK",
+        zh: "zh-CN", ru: "ru-RU", he: "he-IL", es: "es-ES", fr: "fr-FR",
+        de: "de-DE", ja: "ja-JP", ar: "ar-SA"
+      };
+      var COUNTRY_VOICE_MAP = {
+        "IN|hi": "hi-IN",
+        "IN|en": "en-IN",
+        "US|en": "en-US",
+        "GB|en": "en-GB",
+        "DE|de": "de-DE",
+        "FR|fr": "fr-FR",
+        "CN|zh": "zh-CN",
+        "RU|ru": "ru-RU",
+        "IL|he": "he-IL",
+        "JP|ja": "ja-JP"
+      };
+      var cachedVoices = [];
+      function refreshVoices() {
+        try {
+          if ("speechSynthesis" in window && window.speechSynthesis.getVoices) {
+            var v = window.speechSynthesis.getVoices();
+            if (v && v.length) cachedVoices = v;
+          }
+        } catch (e) {}
+      }
+      if ("speechSynthesis" in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+      var LANG_NAMES = {
+        hi: "हिंदी", en: "English", bn: "বাংলা", or: "ଓଡ଼ିଆ", ml: "മലയാളം", ta: "தமிழ்",
+        te: "తెలుగు", mr: "मराठी", gu: "ગુજરાતી", pa: "ਪੰਜਾਬੀ", ur: "اردو",
+        zh: "中文", ru: "Русский", he: "עברית", es: "Español", fr: "Français",
+        de: "Deutsch", ja: "日本語", ar: "العربية"
+      };
+      var LANG_CLEAR_LABELS = {
+        hi: "हिंदी (Hindi)",
+        en: "अंग्रेज़ी (English)",
+        bn: "बंगाली (Bengali)",
+        or: "ओड़िया (Odia)",
+        ml: "मलयालम (Malayalam)",
+        ta: "तमिल (Tamil)",
+        te: "तेलुगु (Telugu)",
+        mr: "मराठी (Marathi)",
+        gu: "गुजराती (Gujarati)",
+        pa: "पंजाबी (Punjabi)",
+        ur: "उर्दू (Urdu)",
+        zh: "चीनी (Chinese)",
+        ru: "रूसी (Russian)",
+        he: "हिब्रू (Hebrew)",
+        es: "स्पैनिश (Spanish)",
+        fr: "फ़्रेंच (French)",
+        de: "जर्मन (German)",
+        ja: "जापानी (Japanese)",
+        ar: "अरबी (Arabic)"
+      };
+      function getClearLangName(langCodeOrTag) {
+        var raw = String(langCodeOrTag || currentLang || "hi").toLowerCase();
+        var code = raw.split(/[-_]/)[0];
+        return LANG_CLEAR_LABELS[code] || (LANG_NAMES[code] ? (LANG_NAMES[code] + " (" + raw + ")") : raw);
+      }
+      var COUNTRY_NATIVE_LANG = {
+        IN: { code: "hi", label: "भारत (हिंदी)" },
+        US: { code: "en", label: "अमेरिका (English)" },
+        CN: { code: "zh", label: "चीन (中文)" },
+        RU: { code: "ru", label: "रूस (Русский)" },
+        IL: { code: "he", label: "इज़राइल (עברית)" },
+        GB: { code: "en", label: "यूके (English)" },
+        JP: { code: "ja", label: "जापान (日本語)" },
+        FR: { code: "fr", label: "फ़्रांस (Français)" },
+        DE: { code: "de", label: "जर्मनी (Deutsch)" },
+        GLOBAL: { code: "en", label: "वैश्विक (English)" }
+      };
+
+      var PHRASE_DICT = {
+        en: {
+          "कंप्यूटर व टेक्नोलॉजी": "Computer & Technology",
+          "बाइनरी सिस्टम": "Binary System",
+          "सामान्य ज्ञान": "General Knowledge",
+          "विज्ञान": "Science",
+          "अंतरिक्ष व ब्रह्मांड": "Space & Universe",
+          "समुद्र व भूगोल": "Ocean & Geography",
+          "गणित": "Mathematics",
+          "इतिहास": "History",
+          "जानवर व प्रकृति": "Animals & Nature"
+        },
+        zh: {
+          "कंप्यूटर व टेक्नोलॉजी": "计算机与技术",
+          "बाइनरी सिस्टम": "二进制系统",
+          "सामान्य ज्ञान": "常识",
+          "विज्ञान": "科学",
+          "अंतरिक्ष व ब्रह्मांड": "太空与宇宙",
+          "समुद्र व भूगोल": "海洋与地理",
+          "गणित": "数学",
+          "इतिहास": "历史",
+          "जानवर व प्रकृति": "动物与自然"
+        }
+      };
+
+      function translateQuestionLocal(text, toLang) {
+        if (!text || toLang === "hi") return null;
+        var mBin = String(text).match(/^दशमलव संख्या\s+(\d+)\s+का बाइनरी \(Binary\) रूप क्या है\?$/);
+        if (mBin) {
+          var n = mBin[1];
+          if (toLang === "en") return "What is the binary representation of decimal number " + n + "?";
+          if (toLang === "zh") return "十进制数 " + n + " 的二进制表示是什么？";
+          if (toLang === "de") return "Wie lautet die Binärdarstellung der Dezimalzahl " + n + "?";
+          if (toLang === "fr") return "Quelle est la représentation binaire du nombre décimal " + n + " ?";
+          if (toLang === "ru") return "Каково двоичное представление десятичного числа " + n + "?";
+          if (toLang === "ja") return "10進数 " + n + " の2進表現は何ですか？";
+          if (toLang === "bn") return "দশমিক সংখ্যা " + n + "-এর বাইনারি রূপ কী?";
+        }
+        return null;
+      }
+
+      async function translateBetween(text, fromLang, toLang) {
+        if (!text || fromLang === toLang) return text;
+        if (fromLang === "hi" && PHRASE_DICT[toLang] && PHRASE_DICT[toLang][text]) {
+          return PHRASE_DICT[toLang][text];
+        }
+        var localQ = (fromLang === "hi") ? translateQuestionLocal(text, toLang) : null;
+        if (localQ) return localQ;
+
+        // Provider 1: Google Translate public gtx endpoint (fast, no key, works well in Chrome)
+        try {
+          var gUrl = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + encodeURIComponent(fromLang) + "&tl=" + encodeURIComponent(toLang) + "&dt=t&q=" + encodeURIComponent(text);
+          var gRes = await fetch(gUrl);
+          if (gRes.ok) {
+            var gData = await gRes.json();
+            if (Array.isArray(gData) && Array.isArray(gData[0])) {
+              var joined = gData[0].map(function(part){ return part && part[0] ? part[0] : ""; }).join("").trim();
+              if (joined && joined.toLowerCase() !== String(text).toLowerCase()) return joined;
+            }
+          }
+        } catch (e) {}
+
+        // Provider 2: MyMemory fallback
+        try {
+          var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=" + encodeURIComponent(fromLang) + "|" + encodeURIComponent(toLang);
+          var res = await fetch(url);
+          if (res.ok) {
+            var data = await res.json();
+            var tr = data && data.responseData && data.responseData.translatedText;
+            if (tr && !/MYMEMORY WARNING/i.test(tr)) return tr;
+          }
+        } catch (e) {}
+
+        return text;
+      }
+
+      var nativeAnswerCache = {};
+
+      var translatedItemCache = {};
+      function getItemCacheKey(item, lang) {
+        return (lang || "hi") + "::" + (item ? item.question : "");
+      }
+
+      async function ensureTranslatedItem(item, targetLang) {
+        if (!item) return null;
+        if (!targetLang || targetLang === "hi") {
+          return {
+            question: item.question,
+            chapter: item.chapter,
+            topic: item.topic,
+            options: item.options.slice(),
+            explanation: getExplanationFor(item)
+          };
+        }
+        var key = getItemCacheKey(item, targetLang);
+        if (translatedItemCache[key]) return translatedItemCache[key];
+        if (!navigator.onLine) return null;
+        try {
+          var resArr = await Promise.all([
+            translateBetween(item.question, "hi", targetLang),
+            translateBetween(item.chapter, "hi", targetLang),
+            translateBetween(item.topic, "hi", targetLang),
+            translateBetween(getExplanationFor(item), "hi", targetLang)
+          ].concat(item.options.map(function(o){ return translateBetween(o, "hi", targetLang); })));
+          var entry = {
+            question: resArr[0] || item.question,
+            chapter: resArr[1] || item.chapter,
+            topic: resArr[2] || item.topic,
+            explanation: resArr[3] || getExplanationFor(item),
+            options: resArr.slice(4).length === 4 ? resArr.slice(4) : item.options.slice()
+          };
+          translatedItemCache[key] = entry;
+          return entry;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getCachedTranslatedItem(item) {
+        if (!item || currentLang === "hi") {
+          return {
+            question: item.question,
+            chapter: item.chapter,
+            topic: item.topic,
+            options: item.options.slice(),
+            explanation: getExplanationFor(item)
+          };
+        }
+        return translatedItemCache[getItemCacheKey(item, currentLang)] || null;
+      }
+
+      var currentIndex = 0;
+      var score = 0;
+      var answeredMap = {};
+      var bgEnabled = true;
+      var sideActivity = "dancers";
+      var feedbackVoiceEnabled = true;
+      var speechToken = 0;
+      var isFetchingOnline = false;
+      var wakeLockRef = null;
+      var balloonInterval = null;
+
+      function safeText(el, val) { if (el) el.textContent = val; }
+
+      // Screen Wake Lock to keep screen awake when BG/Busy mode is ON
+      async function requestWakeLock() {
+        try {
+          if (bgEnabled && "wakeLock" in navigator) {
+            wakeLockRef = await navigator.wakeLock.request("screen");
+          }
+        } catch (e) {}
+      }
+      function releaseWakeLock() {
+        try {
+          if (wakeLockRef) { wakeLockRef.release(); wakeLockRef = null; }
+        } catch (e) {}
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible" && bgEnabled) requestWakeLock();
+      });
+
+      function dancerSVG(cls, shirtColor, skirtColor) {
+        return (
+          '<svg class="dancer-svg ' + cls + '" viewBox="0 0 100 160" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="28" r="14" fill="#f5c6a5" />' +
+          '<path d="M36 24 C38 10, 62 10, 64 24 C56 18, 44 18, 36 24Z" fill="#1e293b" />' +
+          '<circle cx="45" cy="27" r="1.8" fill="#111" /><circle cx="55" cy="27" r="1.8" fill="#111" />' +
+          '<path d="M45 34 Q50 38 55 34" stroke="#991b1b" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+          '<g class="dancer-arm-l"><path d="M42 52 L16 32" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/><circle cx="14" cy="30" r="4" fill="#fde047"/></g>' +
+          '<g class="dancer-arm-r"><path d="M58 52 L84 32" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="30" r="4" fill="#fde047"/></g>' +
+          '<path d="M38 48 L62 48 L56 88 L44 88 Z" fill="' + shirtColor + '" />' +
+          '<path d="M42 84 L58 84 L74 118 L26 118 Z" fill="' + skirtColor + '" />' +
+          '<g class="dancer-leg-l"><path d="M40 118 L34 148" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/></g>' +
+          '<g class="dancer-leg-r"><path d="M60 118 L66 148" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/></g>' +
+          '<rect x="26" y="145" width="14" height="6" rx="3" fill="#fde047"/>' +
+          '<rect x="60" y="145" width="14" height="6" rx="3" fill="#fde047"/>' +
+          '</svg>'
+        );
+      }
+
+      function renderSideActivity() {
+        if (!sideActivityLayer) return;
+        sideActivityLayer.innerHTML = "";
+        if (balloonInterval) { clearInterval(balloonInterval); balloonInterval = null; }
+        if (!bgEnabled || sideActivity === "none") return;
+
+        if (sideActivity.indexOf("dancers") === 0) {
+          sideActivityLayer.innerHTML =
+            '<div class="side-wing left">' +
+              '<span class="music-note" style="top:10px;right:12px;">♪</span>' +
+              '<span class="music-note n2" style="top:40px;">♫</span>' +
+              dancerSVG("", "#f43f5e", "#fbbf24") +
+            '</div>' +
+            '<div class="side-wing right">' +
+              '<span class="music-note" style="top:14px;left:12px;">♫</span>' +
+              '<span class="music-note n2" style="top:46px;left:64px;">♪</span>' +
+              dancerSVG("right-dancer", "#0ea5e9", "#ec4899") +
+            '</div>';
+          sideActivityLayer.setAttribute("data-style", sideActivity.slice(8));
+        } else if (sideActivity === "balloons") {
+          spawnSingleSideBalloon();
+          balloonInterval = setInterval(spawnSingleSideBalloon, 1400);
+        } else if (sideActivity === "stars") {
+          sideActivityLayer.innerHTML =
+            '<div class="side-wing left" style="justify-content:center;gap:28px;">' +
+              '<span class="twinkle" style="font-size:34px;">✨</span>' +
+              '<span class="float-mid" style="font-size:28px;">⭐</span>' +
+              '<span class="twinkle" style="font-size:30px;">🌟</span>' +
+            '</div>' +
+            '<div class="side-wing right" style="justify-content:center;gap:28px;">' +
+              '<span class="float-slow" style="font-size:30px;">🌟</span>' +
+              '<span class="twinkle" style="font-size:34px;">✨</span>' +
+              '<span class="float-mid" style="font-size:28px;">⭐</span>' +
+            '</div>';
+        } else if (sideActivity === "waves") {
+          sideActivityLayer.innerHTML =
+            '<div class="side-wing left" style="justify-content:center;gap:24px;">' +
+              '<span class="float-slow" style="font-size:40px;">☁️</span>' +
+              '<span class="float-mid" style="font-size:34px;">🌊</span>' +
+            '</div>' +
+            '<div class="side-wing right" style="justify-content:center;gap:24px;">' +
+              '<span class="float-mid" style="font-size:34px;">🌊</span>' +
+              '<span class="float-slow" style="font-size:40px;">☁️</span>' +
+            '</div>';
+        }
+      }
+
+      function spawnSingleSideBalloon() {
+        if (!bgEnabled || sideActivity !== "balloons" || !sideActivityLayer) return;
+        var palette = ["#f43f5e", "#f59e0b", "#10b981", "#38bdf8", "#a855f7"];
+        [true, false].forEach(function(isLeft) {
+          var el = document.createElement("div");
+          el.className = "floating-balloon";
+          el.style.left = isLeft ? (1 + Math.random() * 6) + "%" : (90 + Math.random() * 6) + "%";
+          el.style.setProperty("--drift", Math.round(Math.random() * 30 - 15) + "px");
+          el.style.setProperty("--tilt", Math.round(Math.random() * 14 - 7) + "deg");
+          el.style.setProperty("--duration", "4.5s");
+          var color = palette[Math.floor(Math.random() * palette.length)];
+          el.innerHTML = '<svg width="38" height="52" viewBox="0 0 60 80"><ellipse cx="30" cy="30" rx="22" ry="26" fill="' + color + '"/><path d="M30 56 Q26 68 32 78" stroke="' + color + '" stroke-width="2" fill="none"/></svg>';
+          sideActivityLayer.appendChild(el);
+          setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 4700);
+        });
+      }
+
+      function rebuildDropdowns() {
+        if (setSelect) {
+          setSelect.innerHTML = "";
+          SUBJECTS.forEach(function(s) {
+            var opt = document.createElement("option");
+            opt.value = s.key;
+            opt.textContent = s.label;
+            setSelect.appendChild(opt);
+          });
+          setSelect.value = currentSubject;
+        }
+        if (customCategory) {
+          customCategory.innerHTML = "";
+          SUBJECTS.slice(1).forEach(function(s) {
+            var opt = document.createElement("option");
+            opt.value = s.key;
+            opt.textContent = s.label;
+            customCategory.appendChild(opt);
+          });
+        }
+      }
+
+      function applySubjectFilter(subjKey) {
+        currentSubject = subjKey || "all";
+        var pool = allQuestions.filter(function(q) {
+          if (currentSubject === "all") return true;
+          return q.subject === currentSubject;
+        });
+        if (pool.length === 0) pool = allQuestions.slice();
+        // Prioritize unseen questions so nothing repeats
+        var unseen = pool.filter(function(q) { return !seenQuestions[q.question]; });
+        filteredQuestions = unseen.length > 0 ? unseen : pool;
+        currentIndex = 0;
+      }
+
+      function decodeHTML(str) {
+        var txt = document.createElement("textarea");
+        txt.innerHTML = str;
+        return txt.value;
+      }
+
+      async function translateToHindi(text) {
+        if (currentLang === "en") return text;
+        try {
+          var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=en|" + encodeURIComponent(currentLang);
+          var res = await fetch(url);
+          if (!res.ok) return text;
+          var data = await res.json();
+          if (data && data.responseData && data.responseData.translatedText) {
+            return data.responseData.translatedText;
+          }
+          return text;
+        } catch (e) {
+          return text;
+        }
+      }
+
+      async function fetchOnlineQuestions(isAuto) {
+        safeText(audioStatus, '✅ 500+ ऑफ़लाइन सवाल तैयार हैं!'); return;
+        if (isFetchingOnline) return;
+        isFetchingOnline = true;
+        if (fetchOnlineBtn) { fetchOnlineBtn.disabled = true; fetchOnlineBtn.innerHTML = "<span>⏳</span><span>लोडिंग...</span>"; }
+        safeText(audioStatus, "🌐 इंटरनेट से नए अनलिमिटेड सवाल आ रहे हैं...");
+
+        try {
+          var subjObj = SUBJECTS.find(function(s){ return s.key === currentSubject; }) || SUBJECTS[0];
+          var url = "https://opentdb.com/api.php?amount=5&type=multiple" + (subjObj.catId ? "&category=" + subjObj.catId : "");
+          var res = await fetch(url);
+          var data = await res.json();
+          if (data && data.results && data.results.length > 0) {
+            var addedCount = 0;
+            for (var i = 0; i < data.results.length; i++) {
+              var item = data.results[i];
+              var qEn = decodeHTML(item.question);
+              var corrEn = decodeHTML(item.correct_answer);
+              var wrongEn = item.incorrect_answers.map(decodeHTML);
+
+              var qHi = await translateToHindi(qEn);
+              if (allQuestions.some(function(ex){ return ex.question === qHi; })) continue;
+
+              var corrHi = await translateToHindi(corrEn);
+              var optsHi = [corrHi];
+              for (var w = 0; w < wrongEn.length; w++) {
+                optsHi.push(await translateToHindi(wrongEn[w]));
+              }
+              // Shuffle options
+              for (var s = optsHi.length - 1; s > 0; s--) {
+                var j = Math.floor(Math.random() * (s + 1));
+                var tmp = optsHi[s]; optsHi[s] = optsHi[j]; optsHi[j] = tmp;
+              }
+              var newQ = {
+                question: qHi,
+                chapter: subjObj.label.replace(/^[^a-zA-Z\u0900-\u097F]+/, "").trim(),
+                topic: "ऑनलाइन अनलिमिटेड सवाल",
+                options: optsHi,
+                answer: optsHi.indexOf(corrHi),
+                subject: currentSubject === "all" ? "gk" : currentSubject,
+                fetchedAt: Date.now(),
+                validUntilYear: CURRENT_YEAR + 1
+              };
+              onlineCache.push(newQ);
+              allQuestions.push(newQ);
+              filteredQuestions.push(newQ);
+              addedCount++;
+            }
+            writeJSON(ONLINE_CACHE_KEY, onlineCache);
+            writeJSON(ONLINE_CACHE_META_KEY, { lastChecked: Date.now() });
+            safeText(audioStatus, addedCount > 0 ? "🌐 " + addedCount + " नए हिंदी सवाल जुड़ गए!" : "🌐 ऑफ़लाइन बैंक तैयार है।");
+            if (!isAuto && addedCount > 0) renderQuestion();
+          } else {
+            safeText(audioStatus, "ऑनलाइन सवाल नहीं मिले — ऑफ़लाइन बैंक चालू है।");
+          }
+        } catch (err) {
+          safeText(audioStatus, "इंटरनेट उपलब्ध नहीं — ऑफ़लाइन 500+ सवाल चालू हैं।");
+        } finally {
+          isFetchingOnline = false;
+          if (fetchOnlineBtn) { fetchOnlineBtn.disabled = false; fetchOnlineBtn.innerHTML = "<span>🌐</span><span>नए सवाल</span>"; }
+        }
+      }
+
+      function loadState() {
+        var s = readJSON(STORAGE_KEY, null);
+        if (!s) return;
+        if (typeof s.currentSubject === "string") currentSubject = s.currentSubject;
+        if (typeof s.currentCountry === "string") currentCountry = s.currentCountry;
+        if (typeof s.currentLang === "string") currentLang = s.currentLang;
+        if (typeof s.score === "number") score = s.score;
+        if (typeof s.bgEnabled === "boolean") bgEnabled = s.bgEnabled;
+        if (typeof s.sideActivity === "string") sideActivity = s.sideActivity;
+        if (typeof s.feedbackVoiceEnabled === "boolean") feedbackVoiceEnabled = s.feedbackVoiceEnabled;
+        if (s.answeredMap && typeof s.answeredMap === "object") answeredMap = s.answeredMap;
+      }
+      function saveState() {
+        writeJSON(STORAGE_KEY, {
+          currentSubject: currentSubject,
+          currentCountry: currentCountry,
+          currentLang: currentLang,
+          score: score,
+          bgEnabled: bgEnabled,
+          sideActivity: sideActivity,
+          feedbackVoiceEnabled: feedbackVoiceEnabled,
+          answeredMap: answeredMap
+        });
+      }
+
+      function cancelSpeech() {
+        speechToken++;
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      function findVoiceByTag(voices, tag) {
+        var t = String(tag || "").toLowerCase().replace("_", "-");
+        if (!t) return null;
+        var exact = voices.find(function(v){ return v.lang && v.lang.toLowerCase().replace("_", "-") === t; });
+        if (exact) return exact;
+        var prefix = t.split("-")[0];
+        return voices.find(function(v){ return v.lang && v.lang.toLowerCase().split(/[-_]/)[0] === prefix; }) || null;
+      }
+
+      function pickBestVoice(langCode, countryCode) {
+        refreshVoices();
+        var voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : []);
+        var preferredTag = COUNTRY_VOICE_MAP[(countryCode || "") + "|" + (langCode || "")] || VOICE_LANG_MAP[langCode] || "hi-IN";
+        var langLower = (langCode || "hi").toLowerCase();
+
+        // 1. Exact or prefix match for requested language
+        var v = findVoiceByTag(voices, preferredTag) || findVoiceByTag(voices, langLower);
+        if (v) return { voice: v, lang: v.lang, fallback: false, requestedTag: preferredTag };
+
+        // 2. Smart fallback chain so user can still hear available Hindi / English / related voice
+        var fallbackOrder = ["hi-IN", "en-IN", "en-US", "en-GB"];
+        if (langLower === "ur") fallbackOrder = ["ur-IN", "ar-SA", "hi-IN", "en-IN", "en-US"];
+        else if (langLower === "ar") fallbackOrder = ["ar-EG", "ur-PK", "hi-IN", "en-IN", "en-US"];
+        else if (langLower === "bn" || langLower === "or" || langLower === "as") fallbackOrder = ["hi-IN", "en-IN", "en-US"];
+        else if (langLower === "mr" || langLower === "gu" || langLower === "pa") fallbackOrder = ["hi-IN", "en-IN", "en-US"];
+        else if (langLower === "ta" || langLower === "te" || langLower === "ml" || langLower === "kn") fallbackOrder = ["en-IN", "hi-IN", "en-US"];
+
+        for (var i = 0; i < fallbackOrder.length; i++) {
+          var fbVoice = findVoiceByTag(voices, fallbackOrder[i]);
+          if (fbVoice) {
+            return { voice: fbVoice, lang: fbVoice.lang, fallback: true, requestedTag: preferredTag };
+          }
+        }
+
+        var anyVoice = voices[0] || null;
+        return {
+          voice: anyVoice,
+          lang: anyVoice ? anyVoice.lang : preferredTag,
+          fallback: true,
+          requestedTag: preferredTag
+        };
+      }
+
+      function detectScriptLang(text, fallbackLang) {
+        var s = String(text || "");
+        if (/[\u0900-\u097F]/.test(s)) return "hi";
+        if (/[\u0980-\u09FF]/.test(s)) return "bn";
+        if (/[\u0B00-\u0B7F]/.test(s)) return "or";
+        if (/[\u0B80-\u0BFF]/.test(s)) return "ta";
+        if (/[\u0C00-\u0C7F]/.test(s)) return "te";
+        if (/[\u0A80-\u0AFF]/.test(s)) return "gu";
+        if (/[\u0A00-\u0A7F]/.test(s)) return "pa";
+        if (/[\u0D00-\u0D7F]/.test(s)) return "ml";
+        if (/[\u4E00-\u9FFF]/.test(s)) return "zh";
+        if (/[\u3040-\u30FF]/.test(s)) return "ja";
+        if (/[\u0400-\u04FF]/.test(s)) return "ru";
+        if (/[\u0590-\u05FF]/.test(s)) return "he";
+        if (/[\u0600-\u06FF]/.test(s)) return "ar";
+        return fallbackLang || currentLang || "en";
+      }
+
+      // Speaks an array of {text, lang} segments sequentially, each in its OWN pure native voice
+      function cleanTextForSpeech(text, lang) {
+        var s = String(text || "");
+        if (lang === "hi") {
+          s = s.replace(/\s*\([A-Za-z0-9\s\-–—.,/%+×÷&:'"/]+\)/g, "");
+          s = s.replace(/_{2,}|—{2,}|-{3,}/g, " डैश ");
+          s = s.replace(/\.{3,}|…+/g, " खाली जगह ");
+        } else if (lang === "de") {
+          s = s.replace(/_{2,}|—{2,}|-{3,}/g, " Lücke ");
+          s = s.replace(/\.{3,}|…+/g, " Lücke ");
+        } else if (lang === "zh") {
+          s = s.replace(/_{2,}|—{2,}|-{3,}/g, " 填空 ");
+          s = s.replace(/\.{3,}|…+/g, " 填空 ");
+        } else if (lang === "ar" || lang === "ur") {
+          s = s.replace(/_{2,}|—{2,}|-{3,}/g, " فراغ ");
+          s = s.replace(/\.{3,}|…+/g, " فراغ ");
+        } else if (lang === "he") {
+          s = s.replace(/_{2,}|—{2,}|-{3,}/g, " ריק ");
+          s = s.replace(/\.{3,}|…+/g, " ריק ");
+        } else {
+          s = s.replace(/_{2,}|—{2,}|-{3,}/g, " blank ");
+          s = s.replace(/\.{3,}|…+/g, " blank ");
+        }
+        return s.replace(/\s{2,}/g, " ").trim();
+      }
+
+      function formatBlankForDisplay(text, lang) {
+        var s = String(text || "");
+        var rep = (lang === "hi") ? " [डैश / खाली जगह] " : (lang === "de" ? " [Lücke] " : (lang === "zh" ? " [填空] " : " [blank] "));
+        s = s.replace(/_{2,}|—{2,}|-{3,}/g, rep);
+        s = s.replace(/\.{3,}|…+/g, rep);
+        return s.replace(/\s{2,}/g, " ").trim();
+      }
+
+      function speakSegments(segments, rateOverride, label) {
+        var token = ++speechToken;
+        if (!("speechSynthesis" in window)) {
+          safeText(audioStatus, "इस ब्राउज़र में ऑडियो उपलब्ध नहीं है।");
+          return;
+        }
+        try {
+          refreshVoices();
+          window.speechSynthesis.cancel();
+          var cleanSegs = (segments || []).filter(function(s){ return s && s.text && String(s.text).trim().length > 0; });
+          if (!cleanSegs.length) return;
+          var sp = speedSelect ? parseFloat(speedSelect.value) : 0.9;
+          var rate = typeof rateOverride === "number" ? rateOverride : sp;
+          var idx = 0;
+
+          function nextSeg() {
+            if (token !== speechToken || idx >= cleanSegs.length) {
+              if (token === speechToken) safeText(audioStatus, getUI().statusReady);
+              return;
+            }
+            var seg = cleanSegs[idx++];
+            var segLang = seg.lang || detectScriptLang(seg.text, currentLang);
+            var picked = pickBestVoice(segLang, currentCountry);
+            var cleanedText = cleanTextForSpeech(seg.text, segLang);
+            if (!cleanedText) { nextSeg(); return; }
+            var utter = new SpeechSynthesisUtterance(cleanedText);
+            if (picked.voice) utter.voice = picked.voice;
+            utter.lang = picked.lang;
+            utter.rate = rate;
+            try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) {}
+            utter.onstart = function(){
+              if (token === speechToken) {
+                var vhBtn = document.getElementById("voiceHelpBtn");
+                if (picked.fallback) {
+                  var reqTag = picked.requestedTag || (VOICE_LANG_MAP[segLang] || segLang);
+                  var missingName = getClearLangName(segLang !== "hi" ? segLang : currentLang);
+                  var activeName = getClearLangName(picked.lang);
+                  safeText(
+                    audioStatus,
+                    "🔊 " + (label || "बोला जा रहा है") + " — " + missingName + " का वॉइस पैक उपलब्ध नहीं है (अस्थायी रूप से " + activeName + " चालू)। अपनी डिवाइस सेटिंग में जाकर " + missingName + " का लैंग्वेज/वॉइस पैक डाउनलोड करें, रीस्टार्ट करें और फिर प्रयास करें।"
+                  );
+                  if (vhBtn) {
+                    vhBtn.style.display = "inline-flex";
+                    vhBtn.textContent = "ℹ️ " + missingName + " Voice Help";
+                    vhBtn.setAttribute("data-missing-lang", reqTag);
+                    vhBtn.setAttribute("data-missing-name", missingName);
+                    vhBtn.setAttribute("data-active-voice", picked.lang);
+                    vhBtn.setAttribute("data-active-name", activeName);
+                  }
+                } else {
+                  safeText(audioStatus, "🔊 " + (label || "बोला जा रहा है") + " [" + getClearLangName(picked.lang) + "]");
+                }
+              }
+            };
+            var segDone = false;
+            var timerMs = Math.min(16000, Math.max(4500, cleanedText.length * 160));
+            var fallbackTimer = setTimeout(function(){
+              if (!segDone && token === speechToken) { segDone = true; nextSeg(); }
+            }, timerMs);
+            utter.onboundary = function(){
+              clearTimeout(fallbackTimer);
+              fallbackTimer = setTimeout(function(){
+                if (!segDone && token === speechToken) { segDone = true; nextSeg(); }
+              }, timerMs);
+            };
+            utter.onend = function(){ clearTimeout(fallbackTimer); if (!segDone) { segDone = true; nextSeg(); } };
+            utter.onerror = function(){ clearTimeout(fallbackTimer); if (!segDone) { segDone = true; nextSeg(); } };
+            window.speechSynthesis.speak(utter);
+          }
+          nextSeg();
+        } catch (e) {}
+      }
+
+      function splitIntoLangSegments(text, fallbackLang) {
+        var raw = String(text || "").trim();
+        if (!raw) return [];
+        var parts = raw.match(/[^.!?।؟\n]+[.!?।؟\n]*/g) || [raw];
+        var segs = [];
+        parts.forEach(function(part){
+          var t = part.trim();
+          if (!t) return;
+          var l = detectScriptLang(t, fallbackLang);
+          var prev = segs[segs.length - 1];
+          if (prev && prev.lang === l) prev.text += " " + t;
+          else segs.push({ text: t, lang: l });
+        });
+        return segs;
+      }
+
+      function speakHindi(text, rateOverride, label) {
+        speakSegments(splitIntoLangSegments(text, currentLang), rateOverride, label);
+      }
+
+      function getCurrentItem() {
+        if (!filteredQuestions.length) return OFFLINE_BANK[0];
+        return filteredQuestions[currentIndex] || filteredQuestions[0];
+      }
+
+      function speakCurrentQuestion(rateOverride, label) {
+        var item = getCurrentItem();
+        if (!item) return;
+        var letters = ["A","B","C","D"];
+        var cached = getCachedTranslatedItem(item);
+        var segs = [];
+
+        if (currentLang !== "hi" && !cached && navigator.onLine) {
+          safeText(audioStatus, "🌐 " + (getUI().translating || "अनुवाद हो रहा है..."));
+          ensureTranslatedItem(item, currentLang).then(function(tr){
+            if (tr && getCurrentItem() === item) {
+              translatedItemCache[getItemCacheKey(item, currentLang)] = tr;
+              speakCurrentQuestion(rateOverride, label);
+            }
+          });
+          return;
+        }
+        if (currentLang !== "hi" && cached && cached.question) {
+          // 1. Speak in selected target language (pure native tone)
+          var trOptsText = (cached.options || item.options).map(function(o, i){ return letters[i] + ": " + o; }).join(". ");
+          var localizedQPrefix = {
+            en: "Question: ",
+            bn: "প্রশ্ন: ",
+            or: "ପ୍ରଶ୍ନ: ",
+            ml: "ചോദ്യം: ",
+            ta: "கேள்வி: ",
+            te: "ప్రశ్న: ",
+            mr: "प्रश्न: ",
+            gu: "પ્રશ્ન: ",
+            pa: "ਸਵਾਲ: ",
+            ur: "سوال: ",
+            zh: "问题是：",
+            he: "השאלה: ",
+            es: "Pregunta: ",
+            de: "Frage: ",
+            ar: "السؤال: "
+          };
+          var qPrefix = localizedQPrefix[currentLang] || "";
+          var targetIntro = qPrefix + cached.question + ". " + trOptsText;
+          segs.push({ text: targetIntro, lang: currentLang });
+
+          // 2. Also speak in Hindi in PURE hi-IN tone so a Hindi learner understands & learns both
+          var hiOptsText = item.options.map(function(o, i){ return letters[i] + ": " + o; }).join("। ");
+          segs.push({ text: "हिंदी में सवाल है: " + item.question + "। विकल्प: " + hiOptsText + "।", lang: "hi" });
+        } else {
+          // Pure Hindi mode
+          var hiOpts = item.options.map(function(o, i){ return letters[i] + ": " + o; }).join("। ");
+          segs.push({ text: "सवाल है: " + item.question + "। विकल्प हैं: " + hiOpts + "। आप क्या उत्तर देना चाहेंगे?", lang: "hi" });
+        }
+        speakSegments(segs, rateOverride, label || getUI().listenQ);
+      }
+
+      function getPrimaryFactText(item, callback) {
+        var hiFact = getRichFactHi(item);
+        if (currentLang === "hi") { callback(hiFact); return; }
+        var cacheKey = item.question + "|" + item.options[item.answer] + "|" + currentLang;
+        if (nativeAnswerCache[cacheKey]) { callback(nativeAnswerCache[cacheKey]); return; }
+        var cachedAns = getCachedTranslatedItem(item);
+        if (cachedAns && cachedAns.richFact) {
+          nativeAnswerCache[cacheKey] = cachedAns.richFact;
+          callback(cachedAns.richFact);
+          return;
+        }
+        if (!navigator.onLine) { callback(hiFact); return; }
+        translateBetween(hiFact, "hi", currentLang).then(function(trFact) {
+          var finalFact = (trFact && trFact.trim()) ? trFact.trim() : hiFact;
+          nativeAnswerCache[cacheKey] = finalFact;
+          if (cachedAns) cachedAns.richFact = finalFact;
+          callback(finalFact);
+        }).catch(function() { callback(hiFact); });
+      }
+
+      function speakCurrentAnswer() {
+        var item = getCurrentItem();
+        if (!item) return;
+        var letters = ["A","B","C","D"];
+        var hiExp = getRichFactHi(item);
+
+        function buildAndSpeak(primaryFact) {
+          var segs = [];
+          if (currentLang !== "hi") {
+            var cachedAns = getCachedTranslatedItem(item);
+            var trAns = (cachedAns && cachedAns.options && cachedAns.options[item.answer]) ? cachedAns.options[item.answer] : item.options[item.answer];
+            segs.push({
+              text: getUI().revealPrefix + " " + letters[item.answer] + ": " + trAns + ". " + primaryFact,
+              lang: currentLang
+            });
+          }
+          segs.push({
+            text: (currentLang !== "hi" ? "हिंदी में सही उत्तर: विकल्प " : "सही उत्तर: विकल्प ") + letters[item.answer] + ": " + item.options[item.answer] + "। " + hiExp,
+            lang: "hi"
+          });
+          speakSegments(segs, undefined, getUI().listenAns);
+        }
+
+        if (currentLang !== "hi" && !getCachedTranslatedItem(item) && navigator.onLine) {
+          ensureTranslatedItem(item, currentLang).then(function() {
+            getPrimaryFactText(item, buildAndSpeak);
+          });
+        } else {
+          getPrimaryFactText(item, buildAndSpeak);
+        }
+      }
+
+
+      var UI_STRINGS = {
+        hi: {
+          brand: "OmniQuiz — कर्सिव राइटिंग क्विज़",
+          newQuestions: "नए सवाल",
+          refresh: "🧹 ताज़ा करें",
+          bgOn: "✨ BG/बिजी: ऑन",
+          bgOff: "✨ BG/बिजी: ऑफ़",
+          fullscreen: "Fullscreen",
+          score: "स्कोर:",
+          chooseOpt: "सही उत्तर चुनें:",
+          listenQ: "सवाल सुनें (R)",
+          listenSlow: "धीरे सुनें (L)",
+          feedbackVoiceOn: "फ़ीडबैक आवाज़: ऑन",
+          feedbackVoiceOff: "फ़ीडबैक आवाज़: ऑफ़",
+          hintDefault: "विकल्प चुनें या Enter दबाकर सीधा उत्तर देखें",
+          statusReady: "स्थिति: तैयार",
+          listenAns: "🔊 उत्तर सुनें",
+          prev: "← पिछला",
+          showAns: "उत्तर देखें (Enter)",
+          next: "अगला →",
+          restart: "नए सिरे से शुरू करें",
+          shortcuts: "शॉर्टकट्स:",
+          correctPrefix: "शानदार! सही जवाब! विकल्प",
+          wrongPrefix: "ओह! अगर आप विकल्प {chosen} पर जाते तो यह गलत हो जाता। सही उत्तर विकल्प {correct}",
+          revealPrefix: "सही उत्तर: विकल्प",
+          explainLabel: "💡 आइए इसके बारे में जानें:",
+          translating: "अनुवाद हो रहा है..."
+        },
+        en: {
+          brand: "OmniQuiz — Global Quiz",
+          newQuestions: "New Questions",
+          refresh: "🧹 Refresh",
+          bgOn: "✨ BG/Busy: ON",
+          bgOff: "✨ BG/Busy: OFF",
+          fullscreen: "Fullscreen",
+          score: "Score:",
+          chooseOpt: "Choose the correct answer:",
+          listenQ: "Listen Question (R)",
+          listenSlow: "Listen Slow (L)",
+          feedbackVoiceOn: "Feedback Voice: ON",
+          feedbackVoiceOff: "Feedback Voice: OFF",
+          hintDefault: "Select an option or press Enter to see the answer",
+          statusReady: "Status: Ready",
+          listenAns: "🔊 Listen Answer",
+          prev: "← Previous",
+          showAns: "Show Answer (Enter)",
+          next: "Next →",
+          restart: "Restart Quiz",
+          shortcuts: "Shortcuts:",
+          correctPrefix: "Brilliant! Correct Answer! Option",
+          wrongPrefix: "Oh! Choosing Option {chosen} would be wrong. The correct answer is Option {correct}",
+          revealPrefix: "Correct Answer: Option",
+          explainLabel: "💡 Let's learn about this:",
+          translating: "Translating..."
+        },
+
+        or: {
+          brand: "OmniQuiz — গ্লোবাল কুইজ (ଓଡ଼ିଆ)",
+          newQuestions: "ନୂଆ ପ୍ରଶ୍ନ",
+          refresh: "🧹 ରିଫ୍ରେସ୍",
+          bgOn: "✨ BG: ଚାଲୁ",
+          bgOff: "✨ BG: ବନ୍ଦ",
+          fullscreen: "Fullscreen",
+          score: "ସ୍କୋର:",
+          chooseOpt: "ସଠିକ୍ ଉତ୍ତର ବାଛନ୍ତୁ:",
+          listenQ: "ପ୍ରଶ୍ନ ଶୁଣନ୍ତୁ (R)",
+          listenSlow: "ଧୀରେ ଶୁଣନ୍ତୁ (L)",
+          feedbackVoiceOn: "ଫିଡବ୍ୟାକ୍ ଭଏସ୍: ଚାଲୁ",
+          feedbackVoiceOff: "ଫିଡବ୍ୟାକ୍ ଭଏସ୍: ବନ୍ଦ",
+          hintDefault: "ବିକଳ୍ପ ବାଛନ୍ତୁ କିମ୍ବା Enter ଦବାନ୍ତୁ",
+          statusReady: "ସ୍ଥିତି: ପ୍ରସ୍ତୁତ",
+          listenAns: "🔊 ଉତ୍ତର ଶୁଣନ୍ତୁ",
+          prev: "← ପୂର୍ବବର୍ତ୍ତୀ",
+          showAns: "ଉତ୍ତର ଦେଖନ୍ତୁ (Enter)",
+          next: "ପରବର୍ତ୍ତୀ →",
+          restart: "ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ",
+          shortcuts: "ଶର୍ଟକଟ୍:",
+          correctPrefix: "ଚମତ୍କାର! ସଠିକ୍ ଉତ୍ତର! ବିକଳ୍ପ",
+          wrongPrefix: "ଓଃ! ବିକଳ୍ପ {chosen} ଭୁଲ୍। ସଠିକ୍ ଉତ୍ତର ବିକଳ୍ପ {correct}",
+          revealPrefix: "ସଠିକ୍ ଉତ୍ତର: ବିକଳ୍ପ",
+          explainLabel: "💡 ଏ ବିଷୟରେ ଜାଣନ୍ତୁ:",
+          translating: "ଅନୁବାଦ ହେଉଛି..."
+        },
+        ml: {
+          brand: "OmniQuiz — ഗ്ലോബൽ ക്വിസ്",
+          newQuestions: "പുതിയ ചോദ്യങ്ങൾ",
+          refresh: "🧹 പുതുക്കുക",
+          bgOn: "✨ BG: ഓൺ",
+          bgOff: "✨ BG: ഓഫ്",
+          fullscreen: "Fullscreen",
+          score: "സ്കോർ:",
+          chooseOpt: "ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക:",
+          listenQ: "ചോദ്യം കേൾക്കുക (R)",
+          listenSlow: "പതുക്കെ കേൾക്കുക (L)",
+          feedbackVoiceOn: "ഫീഡ്‌ബാക്ക് ശബ്ദം: ഓൺ",
+          feedbackVoiceOff: "ഫീഡ്‌ബാക്ക് ശബ്ദം: ഓഫ്",
+          hintDefault: "ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ Enter അമർത്തുക",
+          statusReady: "നില: തയ്യാർ",
+          listenAns: "🔊 ഉത്തരം കേൾക്കുക",
+          prev: "← മുമ്പത്തേത്",
+          showAns: "ഉത്തരം കാണുക (Enter)",
+          next: "അടുത്തത് →",
+          restart: "വീണ്ടും തുടങ്ങുക",
+          shortcuts: "ഷോർട്ട്കട്ടുകൾ:",
+          correctPrefix: "മികച്ചത്! ശരിയായ ഉത്തരം! ഓപ്ഷൻ",
+          wrongPrefix: "അയ്യോ! ഓപ്ഷൻ {chosen} തെറ്റാണ്. ശരിയായ ഉത്തരം ഓപ്ഷൻ {correct}",
+          revealPrefix: "ശരിയായ ഉത്തരം: ഓപ്ഷൻ",
+          explainLabel: "💡 ഇതിനെക്കുറിച്ച് അറിയാം:",
+          translating: "വിവർത്തനം ചെയ്യുന്നു..."
+        },
+        bn: {
+          brand: "OmniQuiz — গ্লোবাল কুইজ",
+          newQuestions: "নতুন প্রশ্ন",
+          refresh: "🧹 রিফ্রেশ",
+          bgOn: "✨ BG/বিজি: অন",
+          bgOff: "✨ BG/বিজি: অফ",
+          fullscreen: "Fullscreen",
+          score: "স্কোর:",
+          chooseOpt: "সঠিক উত্তরটি নির্বাচন করুন:",
+          listenQ: "প্রশ্ন শুনুন (R)",
+          listenSlow: "ধীরে শুনুন (L)",
+          feedbackVoiceOn: "ফিডব্যাক ভয়েস: অন",
+          feedbackVoiceOff: "ফিডব্যাক ভয়েস: অফ",
+          hintDefault: "একটি বিকল্প বেছে নিন বা Enter চেপে উত্তর দেখুন",
+          statusReady: "অবস্থা: প্রস্তুত",
+          listenAns: "🔊 উত্তর শুনুন",
+          prev: "← পূর্ববর্তী",
+          showAns: "উত্তর দেখুন (Enter)",
+          next: "পরবর্তী →",
+          restart: "নতুন করে শুরু করুন",
+          shortcuts: "শর্টকাট:",
+          correctPrefix: "দারুণ! সঠিক উত্তর! বিকল্প",
+          wrongPrefix: "ওহ! বিকল্প {chosen} বেছে নিলে ভুল হতো। সঠিক উত্তর হলো বিকল্প {correct}",
+          revealPrefix: "সঠিক উত্তর: বিকল্প",
+          explainLabel: "💡 আসুন এই বিষয়ে জানি:",
+          translating: "অনুবাদ হচ্ছে..."
+        },
+        ta: {
+          brand: "OmniQuiz — உலகளாவிய வினாடி வினா",
+          newQuestions: "புதிய கேள்விகள்",
+          refresh: "🧹 புதுப்பி",
+          bgOn: "✨ BG: ஆன்",
+          bgOff: "✨ BG: ஆஃப்",
+          fullscreen: "முழுத்திரை",
+          score: "மதிப்பெண்:",
+          chooseOpt: "சரியான விடையைத் தேர்ந்தெடுக்கவும்:",
+          listenQ: "கேள்வியைக் கேள் (R)",
+          listenSlow: "மெதுவாகக் கேள் (L)",
+          feedbackVoiceOn: "குரல்: ஆன்",
+          feedbackVoiceOff: "குரல்: ஆஃப்",
+          hintDefault: "விருப்பத்தைத் தேர்ந்தெடுக்கவும் அல்லது Enter அழுத்தவும்",
+          statusReady: "நிலை: தயார்",
+          listenAns: "🔊 விடையைக் கேள்",
+          prev: "← முந்தையது",
+          showAns: "விடையைக் காட்டு (Enter)",
+          next: "அடுத்து →",
+          restart: "மீண்டும் தொடங்கு",
+          shortcuts: "குறுக்குவழிகள்:",
+          correctPrefix: "அருமை! சரியான விடை! விருப்பம்",
+          wrongPrefix: "ஐயோ! விருப்பம் {chosen} தவறு. சரியான விடை விருப்பம் {correct}",
+          revealPrefix: "சரியான விடை: விருப்பம்",
+          explainLabel: "💡 இதைப் பற்றி தெரிந்துகொள்வோம்:",
+          translating: "மொழிபெயர்க்கிறது..."
+        },
+        te: {
+          brand: "OmniQuiz — గ్లోబల్ క్విజ్",
+          newQuestions: "కొత్త ప్రశ్నలు",
+          refresh: "🧹 రిఫ్రెష్",
+          bgOn: "✨ BG: ఆన్",
+          bgOff: "✨ BG: ఆఫ్",
+          fullscreen: "ఫుల్‌స్క్రీన్",
+          score: "స్కోర్:",
+          chooseOpt: "సరైన సమాధానం ఎంచుకోండి:",
+          listenQ: "ప్రశ్న వినండి (R)",
+          listenSlow: "నెమ్మదిగా వినండి (L)",
+          feedbackVoiceOn: "వాయిస్: ఆన్",
+          feedbackVoiceOff: "వాయిస్: ఆఫ్",
+          hintDefault: "ఎంపికను ఎంచుకోండి లేదా Enter నొక్కండి",
+          statusReady: "స్థితి: సిద్ధం",
+          listenAns: "🔊 సమాధానం వినండి",
+          prev: "← మునుపటిది",
+          showAns: "సమాధానం చూడండి (Enter)",
+          next: "తదుపరి →",
+          restart: "మళ్ళీ ప్రారంభించండి",
+          shortcuts: "షార్ట్‌కట్స్:",
+          correctPrefix: "అద్భుతం! సరైన సమాధానం! ఎంపిక",
+          wrongPrefix: "అయ్యో! ఎంపిక {chosen} తప్పు. సరైన సమాధానం ఎంపిక {correct}",
+          revealPrefix: "సరైన సమాధానం: ఎంపిక",
+          explainLabel: "💡 దీని గురించి తెలుసుకుందాం:",
+          translating: "అనువదిస్తోంది..."
+        },
+        mr: {
+          brand: "OmniQuiz — ग्लोबल क्विझ",
+          newQuestions: "नवीन प्रश्न",
+          refresh: "🧹 रिफ्रेश",
+          bgOn: "✨ BG: सुरू",
+          bgOff: "✨ BG: बंद",
+          fullscreen: "पूर्ण स्क्रीन",
+          score: "गुण:",
+          chooseOpt: "बरोबर उत्तर निवडा:",
+          listenQ: "प्रश्न ऐका (R)",
+          listenSlow: "हळू ऐका (L)",
+          feedbackVoiceOn: "आवाज: सुरू",
+          feedbackVoiceOff: "आवाज: बंद",
+          hintDefault: "पर्याय निवडा किंवा Enter दाबा",
+          statusReady: "स्थिती: तयार",
+          listenAns: "🔊 उत्तर ऐका",
+          prev: "← मागील",
+          showAns: "उत्तर पहा (Enter)",
+          next: "पुढील →",
+          restart: "पुन्हा सुरू करा",
+          shortcuts: "शॉर्टकट्स:",
+          correctPrefix: "छान! बरोबर उत्तर! पर्याय",
+          wrongPrefix: "अरेरे! पर्याय {chosen} चुकीचा आहे. बरोबर उत्तर पर्याय {correct}",
+          revealPrefix: "बरोबर उत्तर: पर्याय",
+          explainLabel: "💡 याबद्दल जाणून घेऊया:",
+          translating: "भाषांतर होत आहे..."
+        },
+        gu: {
+          brand: "OmniQuiz — ગ્લોબલ ક્વિઝ",
+          newQuestions: "નવા પ્રશ્નો",
+          refresh: "🧹 રિફ્રેશ",
+          bgOn: "✨ BG: ચાલુ",
+          bgOff: "✨ BG: બંધ",
+          fullscreen: "ફુલસ્ક્રીન",
+          score: "સ્કોર:",
+          chooseOpt: "સાચો જવાબ પસંદ કરો:",
+          listenQ: "પ્રશ્ન સાંભળો (R)",
+          listenSlow: "ધીમે સાંભળો (L)",
+          feedbackVoiceOn: "અવાજ: ચાલુ",
+          feedbackVoiceOff: "અવાજ: બંધ",
+          hintDefault: "વિકલ્પ પસંદ કરો અથવા Enter દબાવો",
+          statusReady: "સ્થિતિ: તૈયાર",
+          listenAns: "🔊 જવાબ સાંભળો",
+          prev: "← પાછળ",
+          showAns: "જવાબ જુઓ (Enter)",
+          next: "આગળ →",
+          restart: "ફરી શરૂ કરો",
+          shortcuts: "શોર્ટકટ્સ:",
+          correctPrefix: "સરસ! સાચો જવાબ! વિકલ્પ",
+          wrongPrefix: "અરે! વિકલ્પ {chosen} ખોટો છે. સાચો જવાબ વિકલ્પ {correct}",
+          revealPrefix: "સાચો જવાબ: વિકલ્પ",
+          explainLabel: "💡 આ વિશે જાણીએ:",
+          translating: "અનુવાદ થઈ રહ્યો છે..."
+        },
+        pa: {
+          brand: "OmniQuiz — ਗਲੋਬਲ ਕਵਿਜ਼",
+          newQuestions: "ਨਵੇਂ ਸਵਾਲ",
+          refresh: "🧹 ਤਾਜ਼ਾ ਕਰੋ",
+          bgOn: "✨ BG: ਚਾਲੂ",
+          bgOff: "✨ BG: ਬੰਦ",
+          fullscreen: "ਪੂਰੀ ਸਕ੍ਰੀਨ",
+          score: "ਸਕੋਰ:",
+          chooseOpt: "ਸਹੀ ਜਵਾਬ ਚੁਣੋ:",
+          listenQ: "ਸਵਾਲ ਸੁਣੋ (R)",
+          listenSlow: "ਹੌਲੀ ਸੁਣੋ (L)",
+          feedbackVoiceOn: "ਆਵਾਜ਼: ਚਾਲੂ",
+          feedbackVoiceOff: "ਆਵਾਜ਼: ਬੰਦ",
+          hintDefault: "ਵਿਕਲਪ ਚੁਣੋ ਜਾਂ Enter ਦਬਾਓ",
+          statusReady: "ਸਥਿਤੀ: ਤਿਆਰ",
+          listenAns: "🔊 ਜਵਾਬ ਸੁਣੋ",
+          prev: "← ਪਿਛਲਾ",
+          showAns: "ਜਵਾਬ ਵੇਖੋ (Enter)",
+          next: "ਅਗਲਾ →",
+          restart: "ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ",
+          shortcuts: "ਸ਼ਾਰਟਕੱਟ:",
+          correctPrefix: "ਸ਼ਾਬਾਸ਼! ਸਹੀ ਜਵਾਬ! ਵਿਕਲਪ",
+          wrongPrefix: "ਓਹ! ਵਿਕਲਪ {chosen} ਗ਼ਲਤ ਹੈ। ਸਹੀ ਜਵਾਬ ਵਿਕਲਪ {correct}",
+          revealPrefix: "ਸਹੀ ਜਵਾਬ: ਵਿਕਲਪ",
+          explainLabel: "💡 ਇਸ ਬਾਰੇ ਜਾਣੀਏ:",
+          translating: "ਅਨੁਵਾਦ ਹੋ ਰਿਹਾ ਹੈ..."
+        },
+        ur: {
+          brand: "OmniQuiz — عالمی کوئز",
+          newQuestions: "نئے سوالات",
+          refresh: "🧹 تازہ کریں",
+          bgOn: "✨ BG: آن",
+          bgOff: "✨ BG: آف",
+          fullscreen: "فل اسکرین",
+          score: "اسکور:",
+          chooseOpt: "درست جواب منتخب کریں:",
+          listenQ: "سوال سنیں (R)",
+          listenSlow: "آہستہ سنیں (L)",
+          feedbackVoiceOn: "آواز: آن",
+          feedbackVoiceOff: "آواز: آف",
+          hintDefault: "آپشن منتخب کریں یا Enter دبائیں",
+          statusReady: "حالت: تیار",
+          listenAns: "🔊 جواب سنیں",
+          prev: "← پچھلا",
+          showAns: "جواب دیکھیں (Enter)",
+          next: "اگلا →",
+          restart: "دوبارہ شروع کریں",
+          shortcuts: "شارٹ کٹس:",
+          correctPrefix: "شاندار! درست جواب! آپشن",
+          wrongPrefix: "افسوس! آپشن {chosen} غلط ہے۔ درست جواب آپشن {correct}",
+          revealPrefix: "درست جواب: آپشن",
+          explainLabel: "💡 آئیے اس کے بارے میں جانیں:",
+          translating: "ترجمہ ہو رہا ہے..."
+        },
+        he: {
+          brand: "OmniQuiz — חידון עולמי",
+          newQuestions: "שאלות חדשות",
+          refresh: "🧹 רענן",
+          bgOn: "✨ רקע: פעיל",
+          bgOff: "✨ רקע: כבוי",
+          fullscreen: "מסך מלא",
+          score: "ניקוד:",
+          chooseOpt: "בחר את התשובה הנכונה:",
+          listenQ: "האזן לשאלה (R)",
+          listenSlow: "האזן לאט (L)",
+          feedbackVoiceOn: "קול: פעיל",
+          feedbackVoiceOff: "קול: כבוי",
+          hintDefault: "בחר אפשרות או לחץ Enter",
+          statusReady: "סטטוס: מוכן",
+          listenAns: "🔊 האזן לתשובה",
+          prev: "← הקודם",
+          showAns: "הצג תשובה (Enter)",
+          next: "הבא →",
+          restart: "התחל מחדש",
+          shortcuts: "קיצורים:",
+          correctPrefix: "מעולה! תשובה נכונה! אפשרות",
+          wrongPrefix: "אופס! אפשרות {chosen} שגויה. התשובה הנכונה היא אפשרות {correct}",
+          revealPrefix: "תשובה נכונה: אפשרות",
+          explainLabel: "💡 בואו נלמד על כך:",
+          translating: "מתרגם..."
+        },
+        es: {
+          brand: "OmniQuiz — Quiz Global",
+          newQuestions: "Nuevas preguntas",
+          refresh: "🧹 Actualizar",
+          bgOn: "✨ Fondo: ACTIVO",
+          bgOff: "✨ Fondo: INACTIVO",
+          fullscreen: "Pantalla completa",
+          score: "Puntuación:",
+          chooseOpt: "Elige la respuesta correcta:",
+          listenQ: "Escuchar (R)",
+          listenSlow: "Lento (L)",
+          feedbackVoiceOn: "Voz: ACTIVADA",
+          feedbackVoiceOff: "Voz: DESACTIVADA",
+          hintDefault: "Elige una opción o pulsa Enter",
+          statusReady: "Estado: Listo",
+          listenAns: "🔊 Escuchar respuesta",
+          prev: "← Anterior",
+          showAns: "Ver respuesta (Enter)",
+          next: "Siguiente →",
+          restart: "Reiniciar",
+          shortcuts: "Atajos:",
+          correctPrefix: "¡Excelente! ¡Respuesta correcta! Opción",
+          wrongPrefix: "¡Oh! La opción {chosen} es incorrecta. La correcta es la opción {correct}",
+          revealPrefix: "Respuesta correcta: Opción",
+          explainLabel: "💡 Sepamos más:",
+          translating: "Traduciendo..."
+        },
+        ar: {
+          brand: "OmniQuiz — اختبار عالمي",
+          newQuestions: "أسئلة جديدة",
+          refresh: "🧹 تحديث",
+          bgOn: "✨ الخلفية: تشغيل",
+          bgOff: "✨ الخلفية: إيقاف",
+          fullscreen: "ملء الشاشة",
+          score: "النتيجة:",
+          chooseOpt: "اختر الإجابة الصحيحة:",
+          listenQ: "استمع للسؤال (R)",
+          listenSlow: "استمع ببطء (L)",
+          feedbackVoiceOn: "الصوت: تشغيل",
+          feedbackVoiceOff: "الصوت: إيقاف",
+          hintDefault: "اختر خياراً أو اضغط Enter",
+          statusReady: "الحالة: جاهز",
+          listenAns: "🔊 استمع للإجابة",
+          prev: "← السابق",
+          showAns: "إظهار الإجابة (Enter)",
+          next: "التالي →",
+          restart: "إعادة البدء",
+          shortcuts: "الاختصارات:",
+          correctPrefix: "رائع! إجابة صحيحة! الخيار",
+          wrongPrefix: "عذراً! الخيار {chosen} خاطئ. الإجابة الصحيحة هي الخيار {correct}",
+          revealPrefix: "الإجابة الصحيحة: الخيار",
+          explainLabel: "💡 لنتعرف أكثر:",
+          translating: "جاري الترجمة..."
+        },
+
+        de: {
+          brand: "OmniQuiz — Globales Quiz",
+          newQuestions: "Neue Fragen",
+          refresh: "🧹 Aktualisieren",
+          bgOn: "✨ BG/Aktiv: AN",
+          bgOff: "✨ BG/Aktiv: AUS",
+          fullscreen: "Vollbild",
+          score: "Punkte:",
+          chooseOpt: "Wähle die richtige Antwort:",
+          listenQ: "Frage hören (R)",
+          listenSlow: "Langsam hören (L)",
+          feedbackVoiceOn: "Sprach-Feedback: AN",
+          feedbackVoiceOff: "Sprach-Feedback: AUS",
+          hintDefault: "Option wählen oder Enter für die Antwort drücken",
+          statusReady: "Status: Bereit",
+          listenAns: "🔊 Antwort hören",
+          prev: "← Zurück",
+          showAns: "Antwort zeigen (Enter)",
+          next: "Weiter →",
+          restart: "Neu starten",
+          shortcuts: "Tastenkürzel:",
+          correctPrefix: "Super! Richtige Antwort! Option",
+          wrongPrefix: "Oh! Option {chosen} wäre falsch. Richtig ist Option {correct}",
+          revealPrefix: "Richtige Antwort: Option",
+          explainLabel: "💡 Wissen dazu:",
+          translating: "Übersetze..."
+        },
+        fr: {
+          brand: "OmniQuiz — Quiz Mondial",
+          newQuestions: "Nouvelles questions",
+          refresh: "🧹 Actualiser",
+          bgOn: "✨ Fond: ACTIF",
+          bgOff: "✨ Fond: INACTIF",
+          fullscreen: "Plein écran",
+          score: "Score :",
+          chooseOpt: "Choisissez la bonne réponse :",
+          listenQ: "Écouter (R)",
+          listenSlow: "Lentement (L)",
+          feedbackVoiceOn: "Voix : ACTIVÉE",
+          feedbackVoiceOff: "Voix : DÉSACTIVÉE",
+          hintDefault: "Choisissez une option ou appuyez sur Entrée",
+          statusReady: "État : Prêt",
+          listenAns: "🔊 Écouter la réponse",
+          prev: "← Précédent",
+          showAns: "Voir réponse (Entrée)",
+          next: "Suivant →",
+          restart: "Recommencer",
+          shortcuts: "Raccourcis :",
+          correctPrefix: "Bravo ! Bonne réponse ! Option",
+          wrongPrefix: "Oups ! L'option {chosen} est fausse. La bonne réponse est l'option {correct}",
+          revealPrefix: "Bonne réponse : Option",
+          explainLabel: "💡 Le saviez-vous :",
+          translating: "Traduction..."
+        },
+        ru: {
+          brand: "OmniQuiz — Глобальная викторина",
+          newQuestions: "Новые вопросы",
+          refresh: "🧹 Обновить",
+          bgOn: "✨ Фон: ВКЛ",
+          bgOff: "✨ Фон: ВЫКЛ",
+          fullscreen: "Полный экран",
+          score: "Счёт:",
+          chooseOpt: "Выберите правильный ответ:",
+          listenQ: "Слушать (R)",
+          listenSlow: "Медленно (L)",
+          feedbackVoiceOn: "Озвучка: ВКЛ",
+          feedbackVoiceOff: "Озвучка: ВЫКЛ",
+          hintDefault: "Выберите вариант или нажмите Enter",
+          statusReady: "Статус: Готово",
+          listenAns: "🔊 Озвучить ответ",
+          prev: "← Назад",
+          showAns: "Показать ответ (Enter)",
+          next: "Далее →",
+          restart: "Начать заново",
+          shortcuts: "Клавиши:",
+          correctPrefix: "Отлично! Верно! Вариант",
+          wrongPrefix: "Упс! Вариант {chosen} неверный. Правильный — вариант {correct}",
+          revealPrefix: "Правильный ответ: Вариант",
+          explainLabel: "💡 Интересный факт:",
+          translating: "Перевод..."
+        },
+        ja: {
+          brand: "OmniQuiz — グローバルクイズ",
+          newQuestions: "新しい問題",
+          refresh: "🧹 更新",
+          bgOn: "✨ 背景: オン",
+          bgOff: "✨ 背景: オフ",
+          fullscreen: "全画面",
+          score: "スコア:",
+          chooseOpt: "正解を選んでください：",
+          listenQ: "問題を聞く (R)",
+          listenSlow: "ゆっくり聞く (L)",
+          feedbackVoiceOn: "音声案内: オン",
+          feedbackVoiceOff: "音声案内: オフ",
+          hintDefault: "選択肢を選ぶか Enter で答えを表示",
+          statusReady: "状態：準備完了",
+          listenAns: "🔊 答えを聞く",
+          prev: "← 前へ",
+          showAns: "答えを見る (Enter)",
+          next: "次へ →",
+          restart: "やり直す",
+          shortcuts: "ショートカット:",
+          correctPrefix: "素晴らしい！正解！選択肢",
+          wrongPrefix: "残念！選択肢 {chosen} は不正解。正解は選択肢 {correct}",
+          revealPrefix: "正解：選択肢",
+          explainLabel: "💡 豆知識：",
+          translating: "翻訳中..."
+        },
+        zh: {
+          brand: "OmniQuiz — 全球多语言问答",
+          newQuestions: "新题目",
+          refresh: "🧹 刷新",
+          bgOn: "✨ 背景模式: 开",
+          bgOff: "✨ 背景模式: 关",
+          fullscreen: "全屏",
+          score: "得分:",
+          chooseOpt: "请选择正确答案：",
+          listenQ: "收听题目 (R)",
+          listenSlow: "慢速收听 (L)",
+          feedbackVoiceOn: "语音反馈: 开",
+          feedbackVoiceOff: "语音反馈: 关",
+          hintDefault: "选择一个选项或按 Enter 查看答案",
+          statusReady: "状态：就绪",
+          listenAns: "🔊 收听答案",
+          prev: "← 上一题",
+          showAns: "查看答案 (Enter)",
+          next: "下一题 →",
+          restart: "重新开始",
+          shortcuts: "快捷键:",
+          correctPrefix: "太棒了！回答正确！选项",
+          wrongPrefix: "哎呀！选择选项 {chosen} 就错了。正确答案是选项 {correct}",
+          revealPrefix: "正确答案：选项",
+          explainLabel: "💡 知识点小课堂：",
+          translating: "正在翻译..."
+        }
+      };
+
+      function getUI() {
+        return UI_STRINGS[currentLang] || UI_STRINGS.en;
+      }
+
+      function applyUILanguage() {
+        var u = getUI();
+        var brandEl = document.querySelector(".status-center span:nth-child(2)");
+        if (brandEl) brandEl.textContent = u.brand;
+        if (fetchOnlineBtn) fetchOnlineBtn.innerHTML = "<span>🌐</span><span>" + u.newQuestions + "</span>";
+        if (clearCacheBtn) clearCacheBtn.textContent = u.refresh;
+        if (bgToggleBtn) bgToggleBtn.textContent = bgEnabled ? u.bgOn : u.bgOff;
+        var optHead = document.querySelector(".options-heading");
+        if (optHead) optHead.textContent = u.chooseOpt;
+        var playClear = document.getElementById("playClearBtn");
+        if (playClear) playClear.innerHTML = "<span>🔊</span><span>" + u.listenQ + "</span>";
+        var playSlow = document.getElementById("playSlowBtn");
+        if (playSlow) playSlow.innerHTML = "<span>🐢</span><span>" + u.listenSlow + "</span>";
+        if (feedbackVoiceToggleBtn) feedbackVoiceToggleBtn.innerHTML = feedbackVoiceEnabled ? "<span>💬</span><span>" + u.feedbackVoiceOn + "</span>" : "<span>🔇</span><span>" + u.feedbackVoiceOff + "</span>";
+        if (playAnswerBtn) playAnswerBtn.textContent = u.listenAns;
+        var prevBtn = document.getElementById("prevQuestionBtn");
+        if (prevBtn) prevBtn.textContent = u.prev;
+        var enterBtn = document.getElementById("enterCheckBtn");
+        if (enterBtn) enterBtn.textContent = u.showAns;
+        var nextBtn = document.getElementById("nextQuestionBtn");
+        if (nextBtn) nextBtn.textContent = u.next;
+        var restartBtn = document.getElementById("restartSetBtn");
+        if (restartBtn) restartBtn.textContent = u.restart;
+        var scStrong = document.querySelector(".shortcut-bar strong");
+        if (scStrong) scStrong.textContent = u.shortcuts;
+      }
+
+      var EXPLANATIONS_HI = {
+        "HTML का उपयोग किसलिए किया जाता है?": "HTML (HyperText Markup Language) हर वेबसाइट की बुनियाद है। इसे 1991 में टिम बर्नर्स-ली ने बनाया था और इसके ज़रिए ब्राउज़र को बताया जाता है कि वेब पेज पर हेडिंग, पैराग्राफ, फ़ोटो और बटन कहाँ दिखेंगे।",
+        "कंप्यूटर का मस्तिष्क किसे कहा जाता है?": "CPU (Central Processing Unit) कंप्यूटर की सारी गणनाएँ और निर्देशों को प्रोसेस करता है। जैसे इंसानी दिमाग़ शरीर को कंट्रोल करता है, वैसे ही CPU कंप्यूटर के हर हिस्से को आदेश देता है।",
+        "RAM का पूरा नाम क्या है?": "RAM (Random Access Memory) कंप्यूटर की अस्थायी (Temporary) मेमोरी है। जब आप कोई ऐप या गेम खोलते हैं तो वह RAM में लोड होता है, और कंप्यूटर बंद करते ही इसका डेटा साफ़ हो जाता है।",
+        "सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?": "बृहस्पति (Jupiter) इतना बड़ा है कि इसमें 1,300 से भी ज़्यादा पृथ्वियाँ समा सकती हैं। इसे 'गैस जायंट' भी कहा जाता है और इसके पास 90 से ज़्यादा ज्ञात चंद्रमा हैं।",
+        "लाल ग्रह के नाम से कौन-सा ग्रह जाना जाता है?": "मंगल (Mars) की सतह पर आयरन ऑक्साइड (जंग) की भारी मात्रा है, इसी वजह से यह आसमान में लाल-नारंगी रंग का दिखाई देता है।",
+        "पृथ्वी पर सबसे बड़ा और गहरा महासागर कौन-सा है?": "प्रशांत महासागर (Pacific Ocean) पृथ्वी के लगभग एक-तिहाई हिस्से को ढकता है और यहीं पर दुनिया की सबसे गहरी जगह 'मारियाना ट्रेंच' मौजूद है।",
+        "पानी का रासायनिक सूत्र क्या है?": "पानी के एक अणु (Molecule) में हाइड्रोजन के 2 परमाणु और ऑक्सीजन का 1 परमाणु होता है, इसलिए इसका रासायनिक सूत्र H₂O लिखा जाता है।",
+        "ISRO (इसरो) का मुख्यालय कहाँ स्थित है?": "ISRO (Indian Space Research Organisation) की स्थापना 1969 में हुई थी और इसका मुख्यालय बेंगलुरु में है। इसी ने चंद्रयान और मंगलयान जैसे ऐतिहासिक मिशन पूरे किए हैं।",
+        "WWW का पूरा नाम क्या है?": "WWW (World Wide Web) इंटरनेट पर मौजूद सभी वेबसाइटों और दस्तावेज़ों का विशाल जाल है। इसका आविष्कार 1989 में टिम बर्नर्स-ली ने किया था।",
+        "1 किलोबाइट (KB) में कितने बाइट होते हैं?": "कंप्यूटर बाइनरी सिस्टम (0 और 1) पर काम करता है, जहाँ संख्याएँ 2 की घात (2¹⁰ = 1024) में गिनी जाती हैं। इसलिए 1 KB में ठीक 1024 बाइट होते हैं।"
+      };
+
+
+      var RICH_FACTS_HI = {
+        "कर्सिव राइटिंग लिखते समय पेंसिल को कितनी बार उठाना चाहिए?": "कर्सिव राइटिंग का सबसे बड़ा नियम यही है कि पूरा शब्द लिखने तक पेंसिल कागज़ से नहीं उठाई जाती। इससे लिखावट तेज़, सुंदर और जुड़ी हुई बनती है।",
+        "कर्सिव में लिखते समय कागज़ (कॉपी) को किस तरफ़ हल्का झुकाना सही होता है?": "दाएँ हाथ से लिखने वाले बच्चे कॉपी को थोड़ा बाईं ओर झुकाएँ तो हाथ आसानी से आगे बढ़ता है और अक्षर सही कोण पर झुके हुए बनते हैं।",
+        "कर्सिव के किस छोटे अक्षर में ऊपर और नीचे दोनों तरफ़ लूप बनता है?": "छोटा कर्सिव 'f' अकेला ऐसा अक्षर है जो ऊपर की रेखा और नीचे की रेखा दोनों तक लूप बनाता है।",
+        "कर्सिव लिखते समय सभी अक्षर किस दिशा में हल्के झुके होने चाहिए?": "कर्सिव अक्षर एक समान हल्का दाईं ओर झुकाव (slant) रखने पर बहुत साफ़ और आकर्षक दिखाई देते हैं।",
+        "किस छोटे अक्षर पर बिंदी (dot) शब्द पूरा लिखने के बाद लगाई जाती है?": "अगर आप शब्द के बीच में 'i' या 'j' की बिंदी लगाने रुकते हैं तो कर्सिव का प्रवाह टूट जाता है, इसलिए बिंदी हमेशा पूरा शब्द खत्म करके लगाई जाती है।",
+        "किस छोटे अक्षर पर आड़ी लकीर (crossbar) पूरा शब्द लिखने के बाद खींची जाती है?": "पूरा शब्द लिखने के बाद ही 't' की आड़ी लकीर खींची जाती है ताकि सारे अक्षर बिना रुके जुड़े रहें।"
+      };
+
+      function getRichFactHi(item) {
+        if (!item) return "";
+        if (RICH_FACTS_HI[item.question]) return RICH_FACTS_HI[item.question];
+        var ans = String((item.options && item.options[item.answer]) || "");
+        if (item.subject === "small_letters") {
+          return "सही उत्तर '" + ans + "' है। कर्सिव में छोटे अक्षरों (a–z) को सुंदर बनाने के लिए सभी अक्षर दाईं ओर हल्का झुकाकर और बीच की रेखा के अंदर संतुलित आकार में लिखे जाते हैं।";
+        }
+        if (item.subject === "capital_letters") {
+          return "सही उत्तर '" + ans + "' है। बड़े कर्सिव अक्षर (A–Z) किसी वाक्य की शुरुआत या नाम लिखने में इस्तेमाल होते हैं और इनमें घुमावदार स्ट्रोक सुंदर दिखते हैं।";
+        }
+        if (item.subject === "word_spell") {
+          return "सही उत्तर '" + ans + "' है। कर्सिव में पूरा शब्द एक ही प्रवाह में बिना पेंसिल उठाए जोड़कर लिखना चाहिए, और बिंदी (i/j) व आड़ी लकीर (t) अंत में लगानी चाहिए।";
+        }
+        if (item.subject === "strokes") {
+          return "सही उत्तर '" + ans + "' है। कर्सिव में ऊपर जाने वाले अक्षर (ascenders) और नीचे जाने वाले अक्षर (descenders) सही लाइन पर बनाने से लिखावट बिल्कुल साफ़ दिखती है।";
+        }
+        return "इस प्रश्न का सही उत्तर '" + ans + "' है। रोज़ थोड़ा-थोड़ा कर्सिव अभ्यास करने से आपकी लिखावट और सुंदर बनेगी।";
+      }
+
+      function getExplanationFor(item) {
+        if (!item) return "";
+        if (EXPLANATIONS_HI[item.question]) return EXPLANATIONS_HI[item.question];
+        if (item.subject === "math") return "यह एक मानसिक गणित अभ्यास प्रश्न है। सही उत्तर '" + item.options[item.answer] + "' है — नियमित अभ्यास से आपकी गणना की गति तेज़ होती है।";
+        if (item.subject === "computer") return "कंप्यूटर व टेक्नोलॉजी से जुड़ा यह एक महत्वपूर्ण प्रश्न है। सही उत्तर '" + item.options[item.answer] + "' है।";
+        if (item.subject === "space") return "अंतरिक्ष और ब्रह्मांड से जुड़ा यह एक रोचक तथ्य है। सही उत्तर '" + item.options[item.answer] + "' है।";
+        if (item.subject === "ocean") return "भूगोल और महासागरों की समझ बढ़ाने वाला यह महत्वपूर्ण प्रश्न है। सही उत्तर '" + item.options[item.answer] + "' है।";
+        return "इस प्रश्न का सही उत्तर '" + item.options[item.answer] + "' है। ऐसे ही सवालों का अभ्यास करने से आपका सामान्य ज्ञान और तेज़ होता है।";
+      }
+
+      function showFeedbackBanner(item, chosenIdx, isCorrect, revealed) {
+        if (!feedbackBanner) return;
+        var u = getUI();
+        var letters = ["A","B","C","D"];
+        var ansText = item.options[item.answer];
+        var baseMsg = "";
+        feedbackBanner.classList.remove("hidden");
+        if (revealed) {
+          feedbackBanner.classList.remove("wrong-mode");
+          safeText(feedbackIcon, "💡");
+          baseMsg = u.revealPrefix + " " + letters[item.answer] + " — " + ansText;
+        } else if (isCorrect) {
+          feedbackBanner.classList.remove("wrong-mode");
+          safeText(feedbackIcon, "✅");
+          baseMsg = u.correctPrefix + " " + letters[item.answer] + " — " + ansText;
+        } else {
+          feedbackBanner.classList.add("wrong-mode");
+          safeText(feedbackIcon, "❌");
+          baseMsg = u.wrongPrefix.replace("{chosen}", letters[chosenIdx]).replace("{correct}", letters[item.answer]) + " — " + ansText;
+        }
+
+        var factHi = getRichFactHi(item);
+        var hiSummary = "हिंदी (सेकंडरी): सवाल — " + item.question + " | सही उत्तर — " + letters[item.answer] + ": " + ansText;
+        var cacheKey = item.question + "|" + ansText + "|" + currentLang;
+
+        function renderFbHtml(primaryFact) {
+          var htmlOut = "<div>" + baseMsg + "</div>";
+          if (currentLang !== "hi") {
+            htmlOut += "<div style='margin-top:5px;font-weight:700;font-size:0.92em;opacity:0.98;'>" + hiSummary + "</div>";
+          }
+          htmlOut += "<div style='margin-top:5px;font-weight:600;font-size:0.9em;line-height:1.45;opacity:0.95;'>" + u.explainLabel + " " + primaryFact + "</div>";
+          if (currentLang !== "hi") {
+            htmlOut += "<div style='margin-top:4px;font-weight:500;font-size:0.86em;line-height:1.4;opacity:0.9;'>🇮🇳 " + factHi + "</div>";
+          }
+          feedbackText.innerHTML = htmlOut;
+        }
+
+        if (currentLang === "hi") {
+          renderFbHtml(factHi);
+          return;
+        }
+
+        if (nativeAnswerCache[cacheKey]) {
+          renderFbHtml(nativeAnswerCache[cacheKey]);
+          return;
+        }
+
+        renderFbHtml(factHi);
+        if (navigator.onLine) {
+          translateBetween(factHi, "hi", currentLang).then(function(trFact) {
+            nativeAnswerCache[cacheKey] = trFact || factHi;
+            if (getCurrentItem() === item) renderFbHtml(nativeAnswerCache[cacheKey]);
+          });
+        }
+      }
+
+      function handleSelectOption(idx) {
+        var item = getCurrentItem();
+        if (!item || answeredMap[item.question]) return;
+        var isCorrect = idx === item.answer;
+        answeredMap[item.question] = { chosen: idx, isCorrect: isCorrect, revealed: false };
+        seenQuestions[item.question] = true;
+        writeJSON(SEEN_KEY, seenQuestions);
+        if (isCorrect) score++;
+        saveState();
+        renderQuestion();
+        if (feedbackVoiceEnabled) {
+          var letters = ["A","B","C","D"];
+          var cached = getCachedTranslatedItem(item);
+          var hiExp = getRichFactHi(item);
+          var hiChosen = item.options[idx];
+          var hiCorrect = item.options[item.answer];
+          var segs = [];
+
+          var hiChosenClean = cleanTextForSpeech(hiChosen, "hi");
+          var hiCorrectClean = cleanTextForSpeech(hiCorrect, "hi");
+          var hiExpClean = cleanTextForSpeech(hiExp, "hi");
+          var hiMsg = isCorrect
+            ? "हिंदी में: शानदार! आपने विकल्प " + letters[idx] + ", " + hiChosenClean + " चुना है, जो बिल्कुल सही है। आइए इसके बारे में जानते हैं: " + hiExpClean
+            : "हिंदी में: आपने विकल्प " + letters[idx] + ", " + hiChosenClean + " चुना है, लेकिन यह गलत है। सही उत्तर विकल्प " + letters[item.answer] + ", " + hiCorrectClean + " है। आइए इसके बारे में जानते हैं: " + hiExpClean;
+          if (currentLang === "hi") {
+            hiMsg = hiMsg.replace(/^हिंदी में:\s*/, "");
+            speakSegments([{ text: hiMsg, lang: "hi" }], 0.94, "इंटरैक्टिव फ़ीडबैक");
+            return;
+          }
+
+          function speakBothWithFact(trCachedObj, primaryFact) {
+            var trOpts = (trCachedObj && trCachedObj.options && trCachedObj.options.length === 4) ? trCachedObj.options : item.options;
+            var trChosen = trOpts[idx] || hiChosen;
+            var trCorrect = trOpts[item.answer] || hiCorrect;
+            var trMsg = "";
+            if (currentLang === "en") {
+              trMsg = isCorrect
+                ? "Great! You chose Option " + letters[idx] + ", " + trChosen + ", which is correct. Let's learn about this: " + primaryFact
+                : "You chose Option " + letters[idx] + ", " + trChosen + ", which is wrong. The correct answer is Option " + letters[item.answer] + ", " + trCorrect + ". Let's learn about this: " + primaryFact;
+            } else if (currentLang === "bn") {
+              trMsg = isCorrect
+                ? "দারুণ! আপনি বিকল্প " + letters[idx] + ", " + trChosen + " বেছেছেন, যা সঠিক। " + primaryFact
+                : "আপনি বিকল্প " + letters[idx] + ", " + trChosen + " বেছেছেন, যা ভুল। সঠিক উত্তর হলো বিকল্প " + letters[item.answer] + ", " + trCorrect + "। " + primaryFact;
+            } else if (currentLang === "zh") {
+              trMsg = isCorrect
+                ? "太棒了！你选择了选项 " + letters[idx] + "，" + trChosen + "，回答正确。" + primaryFact
+                : "你选择了选项 " + letters[idx] + "，" + trChosen + "，这是错误的。正确答案是选项 " + letters[item.answer] + "，" + trCorrect + "。" + primaryFact;
+            } else if (currentLang === "de") {
+              trMsg = isCorrect
+                ? "Super! Sie haben Option " + letters[idx] + ", " + trChosen + ", gewählt, das ist richtig. " + primaryFact
+                : "Sie haben Option " + letters[idx] + ", " + trChosen + ", gewählt, das ist falsch. Richtig ist Option " + letters[item.answer] + ", " + trCorrect + ". " + primaryFact;
+            } else {
+              trMsg = (isCorrect ? trCorrect : trCorrect) + ". " + primaryFact;
+            }
+            speakSegments([{ text: trMsg, lang: currentLang }, { text: hiMsg, lang: "hi" }], 0.94, "इंटरैक्टिव फ़ीडबैक");
+          }
+
+          var finishPrimary = function() {
+            var trCachedNow = getCachedTranslatedItem(item);
+            getPrimaryFactText(item, function(primaryFact) {
+              speakBothWithFact(trCachedNow, primaryFact);
+            });
+          };
+
+          if (!cached && navigator.onLine) {
+            ensureTranslatedItem(item, currentLang).then(finishPrimary);
+          } else {
+            finishPrimary();
+          }
+          return;
+
+          // Always follow with PURE Hindi tone (hi-IN)
+          var hiMsg = isCorrect
+            ? "हिंदी में: शानदार! आपने विकल्प " + letters[idx] + ", " + hiChosen + " चुना है, जो बिल्कुल सही है। आइए इसके बारे में जानते हैं: " + hiExp
+            : "हिंदी में: आपने विकल्प " + letters[idx] + ", " + hiChosen + " चुना है, लेकिन यह गलत है। सही उत्तर विकल्प " + letters[item.answer] + ", " + hiCorrect + " है। आइए इसके बारे में जानते हैं: " + hiExp;
+          if (currentLang === "hi") {
+            hiMsg = hiMsg.replace(/^हिंदी में:\s*/, "");
+          }
+          segs.push({ text: hiMsg, lang: "hi" });
+          speakSegments(segs, 0.94, "इंटरैक्टिव फ़ीडबैक");
+        }
+      }
+
+      function renderQuestion() {
+        applyUILanguage();
+        var item = getCurrentItem();
+        if (!item) return;
+        var letters = ["A","B","C","D"];
+        safeText(setIndicator, item.chapter);
+        safeText(statusBadge, filteredQuestions.length + " सवाल उपलब्ध (कुल " + allQuestions.length + ")");
+        safeText(modeBadge, onlineCache.length > 0 ? "ऑटो-अपडेट " + CURRENT_YEAR + " | ऑनलाइन: " + onlineCache.length : "ऑटो-अपडेट " + CURRENT_YEAR + " | ऑफ़लाइन+ऑनलाइन");
+        safeText(scoreCounter, "स्कोर: " + score);
+        if (progressFill) {
+          var pct = Math.min(100, Math.max(5, ((currentIndex + 1) / filteredQuestions.length) * 100));
+          progressFill.style.width = pct.toFixed(1) + "%";
+        }
+        var u = getUI();
+        safeText(scoreCounter, u.score + " " + score);
+        var displayQ = formatBlankForDisplay(item.question, currentLang === "hi" ? "hi" : "en");
+        safeText(questionText, displayQ);
+        safeText(chapterTitle, item.chapter);
+        safeText(topicSubtitle, item.topic);
+        if (navigator.onLine && currentLang !== "hi") {
+          if (/[\u0900-\u097F]/.test(displayQ)) {
+            translateBetween(displayQ, "hi", currentLang).then(function(trQ) {
+              if (getCurrentItem() === item && trQ) safeText(questionText, trQ);
+            });
+          }
+          translateBetween(item.chapter, "hi", currentLang).then(function(trC) {
+            if (getCurrentItem() === item && trC) safeText(chapterTitle, trC);
+          });
+          translateBetween(item.topic, "hi", currentLang).then(function(trT) {
+            if (getCurrentItem() === item && trT) safeText(topicSubtitle, trT);
+          });
+        }
+
+        var prev = answeredMap[item.question];
+        var cachedOptForHint = getCachedTranslatedItem(item);
+        var primaryAnsText = (cachedOptForHint && cachedOptForHint.options && cachedOptForHint.options[item.answer]) ? cachedOptForHint.options[item.answer] : item.options[item.answer];
+        safeText(answerHintBox, prev ? (u.revealPrefix + " " + letters[item.answer] + " — " + primaryAnsText) : u.hintDefault);
+        var secBox = document.getElementById("secondaryHindiBox");
+        if (secBox) {
+          if (currentLang !== "hi") {
+            var cachedPair = getCachedTranslatedItem(item);
+            var primaryLine = (cachedPair && cachedPair.question)
+              ? ("🌐 " + (LANG_NAMES[currentLang] || currentLang) + ": " + cachedPair.question + (prev && cachedPair.options ? "  |  " + letters[item.answer] + " — " + cachedPair.options[item.answer] : ""))
+              : ("🌐 " + (LANG_NAMES[currentLang] || currentLang) + ": अनुवाद हो रहा है...");
+            var hindiLine = "🇮🇳 हिंदी: " + item.question + (prev ? "  |  उत्तर: " + letters[item.answer] + " — " + item.options[item.answer] : "");
+            secBox.style.display = "block";
+            secBox.innerHTML = "<div>" + primaryLine + "</div><div style=\"margin-top:4px;opacity:0.95;\">" + hindiLine + "</div>";
+          } else {
+            secBox.style.display = "none";
+            secBox.innerHTML = "";
+          }
+        }
+
+        if (optionsContainer) {
+          optionsContainer.innerHTML = "";
+          var cachedOpt = getCachedTranslatedItem(item);
+          var optsToShow = (cachedOpt && cachedOpt.options && cachedOpt.options.length === 4) ? cachedOpt.options : item.options;
+          optsToShow.forEach(function(optText, oIdx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-card";
+            btn.setAttribute("data-opt-idx", String(oIdx));
+            btn.disabled = Boolean(prev);
+            if (prev) {
+              if (oIdx === item.answer) btn.className += " correct";
+              else if (oIdx === prev.chosen && !prev.isCorrect) btn.className += " wrong";
+            }
+            btn.innerHTML = '<span class="option-badge">' + letters[oIdx] + '</span><span class="opt-label">' + optText + '</span>';
+            btn.addEventListener("click", function(){ handleSelectOption(oIdx); });
+            optionsContainer.appendChild(btn);
+          });
+          if (navigator.onLine && currentLang !== "hi" && !cachedOpt) {
+            Promise.all([
+              translateBetween(item.question, "hi", currentLang),
+              translateBetween(item.chapter, "hi", currentLang),
+              translateBetween(item.topic, "hi", currentLang),
+              translateBetween(getExplanationFor(item), "hi", currentLang)
+            ].concat(item.options.map(function(o){ return translateBetween(o, "hi", currentLang); }))).then(function(resArr) {
+              var trQ = resArr[0], trC = resArr[1], trT = resArr[2], trExp = resArr[3];
+              var trOpts = resArr.slice(4);
+              translatedItemCache[getItemCacheKey(item, currentLang)] = {
+                question: trQ || item.question,
+                chapter: trC || item.chapter,
+                topic: trT || item.topic,
+                explanation: trExp || getExplanationFor(item),
+                options: trOpts.length === 4 ? trOpts : item.options.slice()
+              };
+              if (getCurrentItem() === item) {
+                safeText(questionText, trQ || item.question);
+                safeText(chapterTitle, trC || item.chapter);
+                safeText(topicSubtitle, trT || item.topic);
+                var labels = optionsContainer.querySelectorAll(".opt-label");
+                labels.forEach(function(el, idxLbl){
+                  if (trOpts[idxLbl]) el.textContent = trOpts[idxLbl];
+                });
+                var secBoxCb = document.getElementById("secondaryHindiBox");
+                if (secBoxCb && currentLang !== "hi") {
+                  var prevCb = answeredMap[item.question];
+                  var pLine = "🌐 " + (LANG_NAMES[currentLang] || currentLang) + ": " + (trQ || item.question) + (prevCb && trOpts[item.answer] ? "  |  " + letters[item.answer] + " — " + trOpts[item.answer] : "");
+                  var hLine = "🇮🇳 हिंदी: " + item.question + (prevCb ? "  |  उत्तर: " + letters[item.answer] + " — " + item.options[item.answer] : "");
+                  secBoxCb.innerHTML = "<div>" + pLine + "</div><div style=\"margin-top:4px;opacity:0.95;\">" + hLine + "</div>";
+                }
+              }
+            });
+          }
+        }
+        if (prev) showFeedbackBanner(item, prev.chosen, prev.isCorrect, prev.revealed);
+        else if (feedbackBanner) feedbackBanner.classList.add("hidden");
+
+        // Auto-fetch more online questions when nearing end of list
+        if (currentIndex >= filteredQuestions.length - 2 && !isFetchingOnline) {
+          fetchOnlineQuestions(true);
+        }
+      }
+
+      function goNext() {
+        cancelSpeech();
+        if (voiceHelpModal) voiceHelpModal.classList.add("hidden");
+        if (!filteredQuestions.length) return;
+        currentIndex = (currentIndex + 1) % filteredQuestions.length;
+        renderQuestion();
+      }
+      function goPrev() {
+        cancelSpeech();
+        if (voiceHelpModal) voiceHelpModal.classList.add("hidden");
+        if (!filteredQuestions.length) return;
+        currentIndex = (currentIndex - 1 + filteredQuestions.length) % filteredQuestions.length;
+        renderQuestion();
+      }
+      function handleEnter() {
+        var item = getCurrentItem();
+        if (!item) return;
+        if (!answeredMap[item.question]) {
+          answeredMap[item.question] = { chosen: item.answer, isCorrect: true, revealed: true };
+          seenQuestions[item.question] = true;
+          writeJSON(SEEN_KEY, seenQuestions);
+          saveState();
+          renderQuestion();
+          if (currentLang !== "hi" && !getCachedTranslatedItem(item) && navigator.onLine) {
+            ensureTranslatedItem(item, currentLang).then(function() {
+              if (getCurrentItem() === item) speakCurrentAnswer();
+            });
+          } else {
+            speakCurrentAnswer();
+          }
+        } else {
+          goNext();
+        }
+      }
+
+      function launchBalloons() {
+        if (!balloonLayer) return;
+        var palette = ["#f43f5e", "#ec4899", "#f59e0b", "#10b981", "#38bdf8", "#a855f7"];
+        for (var i = 0; i < 15; i++) {
+          var b = document.createElement("div");
+          b.className = "floating-balloon";
+          b.style.left = (4 + i * 6) + "%";
+          b.style.setProperty("--drift", Math.round(Math.random() * 60 - 30) + "px");
+          b.style.setProperty("--tilt", Math.round(Math.random() * 18 - 9) + "deg");
+          b.style.setProperty("--duration", (2.6 + Math.random() * 1.2).toFixed(2) + "s");
+          var color = palette[i % palette.length];
+          b.innerHTML = '<svg width="48" height="64" viewBox="0 0 60 80"><ellipse cx="30" cy="30" rx="22" ry="26" fill="' + color + '"/><path d="M30 56 Q26 68 32 78" stroke="' + color + '" stroke-width="2" fill="none"/></svg>';
+          balloonLayer.appendChild(b);
+          (function(el){ setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 4200); })(b);
+        }
+        safeText(audioStatus, "🎈 BJ गुब्बारे उड़े!");
+      }
+
+      function syncBgUi() {
+        if (ambientBg) ambientBg.classList.toggle("hidden-layer", !bgEnabled);
+        if (bgToggleBtn) bgToggleBtn.textContent = bgEnabled ? "✨ BG/बिजी: ऑन" : "✨ BG/बिजी: ऑफ़";
+        if (sideActivitySelect) sideActivitySelect.value = sideActivity;
+        renderSideActivity();
+        if (bgEnabled) requestWakeLock(); else releaseWakeLock();
+      }
+
+      function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+          else document.exitFullscreen();
+        } catch (e) {}
+      }
+
+      // Wire events
+      if (countrySelect) countrySelect.addEventListener("change", function() {
+        currentCountry = countrySelect.value;
+        var cInfo = COUNTRY_NATIVE_LANG[currentCountry];
+        if (cInfo && UI_STRINGS[cInfo.code]) {
+          currentLang = cInfo.code;
+          if (langSelect) langSelect.value = currentLang;
+        }
+        saveState();
+        applyUILanguage();
+        renderQuestion();
+        safeText(audioStatus, "🌍 देश: " + countrySelect.options[countrySelect.selectedIndex].text + " | भाषा: " + (LANG_NAMES[currentLang] || currentLang));
+        if (navigator.onLine) fetchOnlineQuestions(false);
+        countrySelect.blur();
+      });
+      if (langSelect) langSelect.addEventListener("change", function() {
+        cancelSpeech();
+        currentLang = langSelect.value;
+        saveState();
+        applyUILanguage();
+        safeText(audioStatus, "🗣️ प्राइमरी भाषा: " + (LANG_NAMES[currentLang] || currentLang) + " — अनुवाद तैयार हो रहा है...");
+        renderQuestion();
+        var item = getCurrentItem();
+        if (item && currentLang !== "hi" && navigator.onLine) {
+          ensureTranslatedItem(item, currentLang).then(function(tr) {
+            if (tr && getCurrentItem() === item) {
+              renderQuestion();
+              safeText(audioStatus, "✅ प्राइमरी (" + (LANG_NAMES[currentLang] || currentLang) + ") + हिंदी (सेकंडरी) तैयार! (R दबाकर सुनें)");
+            }
+          });
+        } else if (currentLang === "hi") {
+          safeText(audioStatus, "✅ हिंदी में तैयार! (R दबाकर सुनें)");
+        }
+        langSelect.blur();
+      });
+            if (setSelect) setSelect.addEventListener("change", function(){ cancelSpeech(); if (voiceHelpModal) voiceHelpModal.classList.add("hidden"); applySubjectFilter(setSelect.value); saveState(); renderQuestion(); setSelect.blur(); });
+      if (fetchOnlineBtn) fetchOnlineBtn.addEventListener("click", function(){ fetchOnlineQuestions(false); });
+      if (bjBalloonBtn) bjBalloonBtn.addEventListener("click", launchBalloons);
+      if (sideActivitySelect) sideActivitySelect.addEventListener("change", function(){ sideActivity = sideActivitySelect.value; saveState(); renderSideActivity(); sideActivitySelect.blur(); });
+      if (clearCacheBtn) clearCacheBtn.addEventListener("click", function(){
+        onlineCache = [];
+        writeJSON(ONLINE_CACHE_KEY, []);
+        writeJSON(ONLINE_CACHE_META_KEY, { lastChecked: Date.now() });
+        allQuestions = freshOfflineBank.concat(customItems);
+        applySubjectFilter(currentSubject);
+        safeText(audioStatus, "🧹 पुराने ऑनलाइन सवाल हटा दिए गए! अब नए सवाल लाए जा रहे हैं...");
+        renderQuestion();
+        if (navigator.onLine) fetchOnlineQuestions(false);
+      });
+      if (bgToggleBtn) bgToggleBtn.addEventListener("click", function(){ bgEnabled = !bgEnabled; saveState(); syncBgUi(); });
+      if (fullscreenBtn) fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+      document.getElementById("playClearBtn").addEventListener("click", function(){ speakCurrentQuestion(undefined, "सवाल बोला जा रहा है"); });
+      document.getElementById("playSlowBtn").addEventListener("click", function(){ speakCurrentQuestion(0.68, "धीरे बोला जा रहा है"); });
+      if (playAnswerBtn) playAnswerBtn.addEventListener("click", speakCurrentAnswer);
+      if (feedbackVoiceToggleBtn) feedbackVoiceToggleBtn.addEventListener("click", function(){
+        feedbackVoiceEnabled = !feedbackVoiceEnabled;
+        feedbackVoiceToggleBtn.innerHTML = feedbackVoiceEnabled ? "<span>💬</span><span>फ़ीडबैक आवाज़: ऑन</span>" : "<span>🔇</span><span>फ़ीडबैक आवाज़: ऑफ़</span>";
+        saveState();
+      });
+
+      document.getElementById("prevQuestionBtn").addEventListener("click", goPrev);
+      document.getElementById("enterCheckBtn").addEventListener("click", handleEnter);
+      document.getElementById("nextQuestionBtn").addEventListener("click", goNext);
+      document.getElementById("restartSetBtn").addEventListener("click", function(){
+        cancelSpeech();
+        if (voiceHelpModal) voiceHelpModal.classList.add("hidden");
+        answeredMap = {};
+        seenQuestions = {};
+        score = 0;
+        writeJSON(SEEN_KEY, seenQuestions);
+        applySubjectFilter(currentSubject);
+        saveState();
+        renderQuestion();
+      });
+
+      // Modal events
+      if (addQuestionBtn) addQuestionBtn.addEventListener("click", function(){ safeText(modalMessage,""); addQuestionModal.classList.remove("hidden"); });
+      if (closeModalBtn) closeModalBtn.addEventListener("click", function(){ addQuestionModal.classList.add("hidden"); });
+      if (saveCustomQuestionBtn) saveCustomQuestionBtn.addEventListener("click", function(){
+        var q = customQuestion.value.trim(), a = customOptA.value.trim(), b = customOptB.value.trim(), c = customOptC.value.trim(), d = customOptD.value.trim();
+        if (!q || !a || !b || !c || !d) { safeText(modalMessage, "कृपया सवाल और चारों विकल्प भरें।"); return; }
+        var entry = { question: q, chapter: "मेरा कस्टम सवाल", topic: "कस्टम", options: [a,b,c,d], answer: parseInt(customCorrectIdx.value, 10) || 0, subject: customCategory.value || "gk" };
+        customItems.push(entry); writeJSON(CUSTOM_KEY, customItems);
+        allQuestions.push(entry); filteredQuestions.unshift(entry); currentIndex = 0;
+        customQuestion.value = customOptA.value = customOptB.value = customOptC.value = customOptD.value = "";
+        safeText(modalMessage, "नया सवाल जुड़ गया है!");
+        renderQuestion();
+      });
+
+      document.addEventListener("keydown", function(e) {
+        if (!e || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (document.activeElement && /^(SELECT|INPUT|TEXTAREA)$/i.test(document.activeElement.tagName)) return;
+        var k = String(e.key || "").toLowerCase();
+        if (e.key === "Enter") { e.preventDefault(); handleEnter(); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); goNext(); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); goPrev(); }
+        else if (k === "r") { e.preventDefault(); speakCurrentQuestion(undefined, "सवाल बोला जा रहा है"); }
+        else if (k === "l") { e.preventDefault(); speakCurrentQuestion(0.68, "धीरे बोला जा रहा है"); }
+        else if (k === "f") { e.preventDefault(); toggleFullscreen(); }
+        else if (k === "1" || k === "a") handleSelectOption(0);
+        else if (k === "2" || k === "b") handleSelectOption(1);
+        else if (k === "3" || k === "c") handleSelectOption(2);
+        else if (k === "4" || k === "d") handleSelectOption(3);
+      }, true);
+
+      var voiceHelpBtn = document.getElementById("voiceHelpBtn");
+      var voiceHelpModal = document.getElementById("voiceHelpModal");
+      var closeVoiceHelpBtn = document.getElementById("closeVoiceHelpBtn");
+      var copyVoiceFeedbackBtn = document.getElementById("copyVoiceFeedbackBtn");
+      var voiceHelpTitle = document.getElementById("voiceHelpTitle");
+      var voiceHelpSummary = document.getElementById("voiceHelpSummary");
+      var voiceHelpFeedbackMsg = document.getElementById("voiceHelpFeedbackMsg");
+      if (voiceHelpBtn && voiceHelpModal) {
+        voiceHelpBtn.addEventListener("click", function(){
+          var missName = voiceHelpBtn.getAttribute("data-missing-name") || getClearLangName(currentLang);
+          var missTag = voiceHelpBtn.getAttribute("data-missing-lang") || (VOICE_LANG_MAP[currentLang] || currentLang);
+          var actName = voiceHelpBtn.getAttribute("data-active-name") || (voiceHelpBtn.getAttribute("data-active-voice") || "हिंदी (Hindi)");
+          safeText(voiceHelpTitle, "🗣️ " + missName + " — Voice Pack Help");
+          safeText(
+            voiceHelpSummary,
+            "आपके डिवाइस में " + missName + " (" + missTag + ") का लैंग्वेज/वॉइस पैक उपलब्ध नहीं है। कृपया अपनी डिवाइस की Settings में जाकर " + missName + " का पैक डाउनलोड करें, रीस्टार्ट करें और फिर से प्रयास करें। तब तक ऐप अस्थायी रूप से " + actName + " में चलता रहेगा।"
+          );
+          safeText(voiceHelpFeedbackMsg, "");
+          voiceHelpModal.classList.remove("hidden");
+        });
+      }
+      if (copyVoiceFeedbackBtn) {
+        copyVoiceFeedbackBtn.addEventListener("click", function(){
+          var missName = (voiceHelpBtn && voiceHelpBtn.getAttribute("data-missing-name")) || getClearLangName(currentLang);
+          var missTag = (voiceHelpBtn && voiceHelpBtn.getAttribute("data-missing-lang")) || (VOICE_LANG_MAP[currentLang] || currentLang);
+          var actName = (voiceHelpBtn && voiceHelpBtn.getAttribute("data-active-name")) || "हिंदी (Hindi)";
+          var report = "OmniQuiz Voice Feedback -> Primary Language: " + missName + " (" + missTag + "), Fallback Voice: " + actName + ", Country: " + currentCountry + ", Browser: " + navigator.userAgent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(report).then(function(){
+              safeText(voiceHelpFeedbackMsg, "✅ फ़ीडबैक कॉपी हो गया है! आप इसे यहाँ पेस्ट करके भेज सकते हैं।");
+            }).catch(function(){
+              safeText(voiceHelpFeedbackMsg, report);
+            });
+          } else {
+            safeText(voiceHelpFeedbackMsg, report);
+          }
+        });
+      }
+      function closeVoiceHelpModal() {
+        if (voiceHelpModal) voiceHelpModal.classList.add("hidden");
+      }
+      window.closeVoiceHelpModal = closeVoiceHelpModal;
+      if (voiceHelpModal) {
+        voiceHelpModal.setAttribute("data-persistent", "true");
+        voiceHelpModal.addEventListener("click", function(e){
+          if (e.target === voiceHelpModal) {
+            e.stopPropagation();
+          }
+        });
+      }
+      if (closeVoiceHelpBtn && voiceHelpModal) {
+        closeVoiceHelpBtn.addEventListener("click", closeVoiceHelpModal);
+      }
+
+      
+      // === TV Remote D-Pad & Back Key Support ===
+      function getFocusableItems() {
+        var list = [];
+        var selectors = [
+          "#optionsContainer .option-card:not(:disabled)",
+          "#playClearBtn", "#playSlowBtn", "#speedSelect", "#feedbackVoiceToggleBtn",
+          "#playAnswerBtn", "#prevQuestionBtn", "#enterCheckBtn", "#nextQuestionBtn", "#restartSetBtn",
+          "#addQuestionBtn", "#setSelect", "#countrySelect", "#langSelect",
+          "#fetchOnlineBtn", "#bjBalloonBtn", "#sideActivitySelect", "#clearCacheBtn",
+          "#bgToggleBtn", "#fullscreenBtn", "#voiceHelpBtn"
+        ];
+        selectors.forEach(function(sel) {
+          var nodes = document.querySelectorAll(sel);
+          nodes.forEach(function(n) {
+            if (n && n.offsetParent !== null && !n.disabled) list.push(n);
+          });
+        });
+        return list;
+      }
+
+      document.addEventListener("keydown", function(e) {
+        if (!e) return;
+        var k = String(e.key || "");
+        // Close open modals on TV Remote Back / Escape
+        if (k === "Escape" || k === "Backspace" || k === "GoBack" || k === "BrowserBack") {
+          var vm = document.getElementById("voiceHelpModal");
+          var am = document.getElementById("addQuestionModal");
+          if (vm && !vm.classList.contains("hidden")) {
+            e.preventDefault();
+            vm.classList.add("hidden");
+            return;
+          }
+          if (am && !am.classList.contains("hidden")) {
+            e.preventDefault();
+            am.classList.add("hidden");
+            return;
+          }
+        }
+        // D-Pad Up / Down moves smoothly between options & buttons for TV remotes
+        if (k === "ArrowDown" || k === "ArrowUp") {
+          var active = document.activeElement;
+          if (active && /^(INPUT|TEXTAREA)$/i.test(active.tagName)) return;
+          if (active && active.tagName === "SELECT") return;
+          var items = getFocusableItems();
+          if (!items.length) return;
+          e.preventDefault();
+          var curIdx = items.indexOf(active);
+          if (curIdx === -1) {
+            items[0].focus();
+          } else {
+            var nextIdx = (k === "ArrowDown") ? (curIdx + 1) % items.length : (curIdx - 1 + items.length) % items.length;
+            items[nextIdx].focus();
+          }
+        }
+      });
+
+      // Initialize
+      loadState();
+      if (countrySelect) countrySelect.value = currentCountry;
+      if (langSelect) langSelect.value = currentLang;
+      rebuildDropdowns();
+      applySubjectFilter(currentSubject);
+      syncBgUi();
+      renderQuestion();
+      if (navigator.onLine) {
+        setTimeout(runAutoSyncIfNeeded, 1200);
+      }
+      // Periodic background timer: checks every 60 minutes if 24-hour auto-restart/sync is due
+      setInterval(runAutoSyncIfNeeded, 60 * 60 * 1000);
+    })();
+  </script>
 </body>
 </html>
