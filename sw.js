@@ -1,5 +1,5 @@
-const CACHE_NAME = "sona-quiz-hub-v30";
-const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./assets/lehenga_pose1.webp", "./assets/lehenga_pose2.webp", "./assets/lehenga_pose3.webp", "./assets/lehenga_pose4.webp"];
+const CACHE_NAME = "sona-quiz-hub-v34";
+const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("message", (event) => {
   if (event && event.data && event.data.type === "SKIP_WAITING") {
