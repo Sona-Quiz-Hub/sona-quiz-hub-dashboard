@@ -772,12 +772,15 @@
           <button type="button" class="vibe-btn" data-vibe="hollywood">🪩 Hollywood</button>
           <button type="button" class="vibe-btn" data-vibe="ballet">🩰 Ballet Dream</button>
           <button type="button" class="vibe-btn" data-vibe="garba">🪔 Garba Festive</button>
+          <button type="button" class="vibe-btn" data-vibe="joker">🃏 Joker Dance</button>
           <button type="button" class="vibe-btn" data-vibe="off">Off</button>
         </div>
       </div>
       <button type="button" class="vibe-btn" id="djBeatToggle" style="background:#f59e0b;color:#0f172a;border-color:#fde047;">
         ▶ Play Dhol DJ Beat
       </button>
+        <button type="button" class="vibe-btn" id="djLightBeatToggle" style="background:#38bdf8;color:#0f172a;border-color:#bae6fd;">✨ Play Light DJ Beat</button>
+      </div>
     </section>
 
     <!-- Separate Solo Sound Studio: Pure Instruments, River Only, Guitar, Beats -->
@@ -1756,22 +1759,6 @@
 
       if (isMuted) muteAllNow();
       setBtnVisual();
-    })();
-  </script>
-  <script>
-    (function () {
-      if (!("serviceWorker" in navigator)) return;
-      var reloaded = false;
-      navigator.serviceWorker.addEventListener("controllerchange", function () {
-        if (reloaded) return;
-        reloaded = true;
-        window.location.reload();
-      });
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=17", { updateViaCache: "none" })
-          .then(function (reg) { if (reg && reg.update) reg.update(); })
-          .catch(function () {});
-      });
     })();
   </script>
 </body>

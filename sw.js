@@ -1,5 +1,11 @@
-const CACHE_NAME = "sona-quiz-hub-v17";
-const CORE_ASSETS = ["./", "./index.html?v=17", "./manifest.json?v=17", "./icon-192.png", "./icon-512.png"];
+const CACHE_NAME = "sona-quiz-hub-v18";
+const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+
+self.addEventListener("message", (event) => {
+  if (event && event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
