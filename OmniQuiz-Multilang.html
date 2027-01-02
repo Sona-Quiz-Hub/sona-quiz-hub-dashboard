@@ -529,7 +529,7 @@
 
         <div id="answerHintBox" class="pron-box">विकल्प चुनें या Enter दबाकर सीधा उत्तर देखें</div>
         <div id="secondaryHindiBox" class="pron-box" style="background:rgba(16,185,129,0.12);border-color:rgba(110,231,183,0.45);color:#d1fae5;display:none;"></div>
-        <div id="audioStatus" class="status-note">स्थिति: तैयार</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;"><div id="audioStatus" class="status-note">स्थिति: तैयार</div><button id="voiceHelpBtn" type="button" class="btn-dark-ctrl" style="display:none;padding:3px 9px;border-radius:999px;font-size:11.5px;">ℹ️ Voice Help</button></div>
       </div>
 
       <div class="right-col">
@@ -564,6 +564,27 @@
       </div>
     </section>
   </main>
+
+  <!-- Voice Pack Help Modal -->
+  <div id="voiceHelpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="voiceHelpTitle">🗣️ Language Voice Pack Help</h2>
+      <p id="voiceHelpSummary">आपके डिवाइस में चुनी हुई भाषा का वॉइस पैक उपलब्ध नहीं है। तब तक ऐप उपलब्ध आवाज़ (हिंदी/अंग्रेज़ी/डिफ़ॉल्ट) पर बिना अटके चलता रहेगा।</p>
+      <div style="background:#070e24;border:1px solid #334155;border-radius:12px;padding:12px;font-size:13px;line-height:1.65;">
+        <div style="color:#fde68a;font-weight:700;margin-bottom:4px;">Windows PC:</div>
+        <div>Settings → Time &amp; language → Speech → Add voices में जाकर अपनी भाषा का पैक डाउनलोड करें। इसके बाद ब्राउज़र/डिवाइस रीस्टार्ट करें और फिर से प्रयास करें।</div>
+        <div style="color:#fde68a;font-weight:700;margin:10px 0 4px;">Android फ़ोन:</div>
+        <div>Settings → System → Languages &amp; input → Text-to-speech output → Speech Services by Google में जाकर आवश्यक भाषा का वॉइस डेटा डाउनलोड करें, फिर ऐप रीस्टार्ट करें।</div>
+        <div style="color:#7dd3fc;font-weight:700;margin:10px 0 4px;">अगर फिर भी काम न करे:</div>
+        <div>नीचे <strong>फ़ीडबैक कॉपी करें</strong> बटन दबाएँ और हमें बताएं कि कौन-सी भाषा नहीं चल रही है — हम उस पर आगे फिक्स करने का प्रयास करेंगे।</div>
+      </div>
+      <div id="voiceHelpFeedbackMsg" class="modal-msg"></div>
+      <div class="modal-actions">
+        <button id="copyVoiceFeedbackBtn" type="button" class="btn-dark-ctrl ctrl-btn">📋 फ़ीडबैक कॉपी करें</button>
+        <button id="closeVoiceHelpBtn" type="button" class="btn-gold ctrl-btn">ठीक है, समझ गया</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Custom Question Modal -->
   <div id="addQuestionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
@@ -909,7 +930,7 @@
           writeJSON(AUTO_SYNC_KEY, { lastSync: Date.now(), lastYear: CURRENT_YEAR });
           allQuestions = freshOfflineBank.concat(customItems, onlineCache);
           applySubjectFilter(currentSubject);
-          safeText(audioStatus, "🔄 ऑटो-अपडेट (" + CURRENT_YEAR + "): पुराने सवाल हटाकर नए सवाल जोड़े जा रहे हैं...");
+          safeText(audioStatus, "🔄 ऑटो-अपडेट (" + CURRENT_YEAR + "): पुराने सवाल हटाकर नए सवाल जोड़े जा रहे हैं... (यह संदेश तब तक रहेगा जब तक आप अगला एक्शन न लें)");
           fetchOnlineQuestions(true);
         }
       }
@@ -1000,6 +1021,32 @@
         zh: "中文", ru: "Русский", he: "עברית", es: "Español", fr: "Français",
         de: "Deutsch", ja: "日本語", ar: "العربية"
       };
+      var LANG_CLEAR_LABELS = {
+        hi: "हिंदी (Hindi)",
+        en: "अंग्रेज़ी (English)",
+        bn: "बंगाली (Bengali)",
+        or: "ओड़िया (Odia)",
+        ml: "मलयालम (Malayalam)",
+        ta: "तमिल (Tamil)",
+        te: "तेलुगु (Telugu)",
+        mr: "मराठी (Marathi)",
+        gu: "गुजराती (Gujarati)",
+        pa: "पंजाबी (Punjabi)",
+        ur: "उर्दू (Urdu)",
+        zh: "चीनी (Chinese)",
+        ru: "रूसी (Russian)",
+        he: "हिब्रू (Hebrew)",
+        es: "स्पैनिश (Spanish)",
+        fr: "फ़्रेंच (French)",
+        de: "जर्मन (German)",
+        ja: "जापानी (Japanese)",
+        ar: "अरबी (Arabic)"
+      };
+      function getClearLangName(langCodeOrTag) {
+        var raw = String(langCodeOrTag || currentLang || "hi").toLowerCase();
+        var code = raw.split(/[-_]/)[0];
+        return LANG_CLEAR_LABELS[code] || (LANG_NAMES[code] ? (LANG_NAMES[code] + " (" + raw + ")") : raw);
+      }
       var COUNTRY_NATIVE_LANG = {
         IN: { code: "hi", label: "भारत (हिंदी)" },
         US: { code: "en", label: "अमेरिका (English)" },
@@ -1405,23 +1452,47 @@
         try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
       }
 
+      function findVoiceByTag(voices, tag) {
+        var t = String(tag || "").toLowerCase().replace("_", "-");
+        if (!t) return null;
+        var exact = voices.find(function(v){ return v.lang && v.lang.toLowerCase().replace("_", "-") === t; });
+        if (exact) return exact;
+        var prefix = t.split("-")[0];
+        return voices.find(function(v){ return v.lang && v.lang.toLowerCase().split(/[-_]/)[0] === prefix; }) || null;
+      }
+
       function pickBestVoice(langCode, countryCode) {
         refreshVoices();
         var voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : []);
         var preferredTag = COUNTRY_VOICE_MAP[(countryCode || "") + "|" + (langCode || "")] || VOICE_LANG_MAP[langCode] || "hi-IN";
-        var prefLower = preferredTag.toLowerCase();
         var langLower = (langCode || "hi").toLowerCase();
 
-        // 1. Exact country+language match (e.g., hi-IN, de-DE, en-GB)
-        var v = voices.find(function(voice){ return voice.lang && voice.lang.toLowerCase().replace("_","-") === prefLower; });
-        if (v) return { voice: v, lang: v.lang, fallback: false };
+        // 1. Exact or prefix match for requested language
+        var v = findVoiceByTag(voices, preferredTag) || findVoiceByTag(voices, langLower);
+        if (v) return { voice: v, lang: v.lang, fallback: false, requestedTag: preferredTag };
 
-        // 2. Same language prefix (e.g., hi-*, de-*, zh-*)
-        v = voices.find(function(voice){ return voice.lang && voice.lang.toLowerCase().split(/[-_]/)[0] === langLower; });
-        if (v) return { voice: v, lang: v.lang, fallback: false };
+        // 2. Smart fallback chain so user can still hear available Hindi / English / related voice
+        var fallbackOrder = ["hi-IN", "en-IN", "en-US", "en-GB"];
+        if (langLower === "ur") fallbackOrder = ["ur-IN", "ar-SA", "hi-IN", "en-IN", "en-US"];
+        else if (langLower === "ar") fallbackOrder = ["ar-EG", "ur-PK", "hi-IN", "en-IN", "en-US"];
+        else if (langLower === "bn" || langLower === "or" || langLower === "as") fallbackOrder = ["hi-IN", "en-IN", "en-US"];
+        else if (langLower === "mr" || langLower === "gu" || langLower === "pa") fallbackOrder = ["hi-IN", "en-IN", "en-US"];
+        else if (langLower === "ta" || langLower === "te" || langLower === "ml" || langLower === "kn") fallbackOrder = ["en-IN", "hi-IN", "en-US"];
 
-        // 3. Fallback: return null voice so browser uses lang tag properly instead of forcing a wrong voice
-        return { voice: null, lang: preferredTag, fallback: true };
+        for (var i = 0; i < fallbackOrder.length; i++) {
+          var fbVoice = findVoiceByTag(voices, fallbackOrder[i]);
+          if (fbVoice) {
+            return { voice: fbVoice, lang: fbVoice.lang, fallback: true, requestedTag: preferredTag };
+          }
+        }
+
+        var anyVoice = voices[0] || null;
+        return {
+          voice: anyVoice,
+          lang: anyVoice ? anyVoice.lang : preferredTag,
+          fallback: true,
+          requestedTag: preferredTag
+        };
       }
 
       function detectScriptLang(text, fallbackLang) {
@@ -1446,9 +1517,7 @@
       function cleanTextForSpeech(text, lang) {
         var s = String(text || "");
         if (lang === "hi") {
-          // Strip parenthetical Latin/English glosses inside Hindi sentences (e.g., "बाइनरी (Binary)" -> "बाइनरी")
           s = s.replace(/\s*\([A-Za-z0-9\s\-–—.,/%+×÷&:'"/]+\)/g, "");
-          // Replace blanks / underscores / ellipsis with natural Hindi "डैश" / "खाली जगह"
           s = s.replace(/_{2,}|—{2,}|-{3,}/g, " डैश ");
           s = s.replace(/\.{3,}|…+/g, " खाली जगह ");
         } else if (lang === "de") {
@@ -1457,6 +1526,12 @@
         } else if (lang === "zh") {
           s = s.replace(/_{2,}|—{2,}|-{3,}/g, " 填空 ");
           s = s.replace(/\.{3,}|…+/g, " 填空 ");
+        } else if (lang === "ar" || lang === "ur") {
+          s = s.replace(/_{2,}|—{2,}|-{3,}/g, " فراغ ");
+          s = s.replace(/\.{3,}|…+/g, " فراغ ");
+        } else if (lang === "he") {
+          s = s.replace(/_{2,}|—{2,}|-{3,}/g, " ריק ");
+          s = s.replace(/\.{3,}|…+/g, " ריק ");
         } else {
           s = s.replace(/_{2,}|—{2,}|-{3,}/g, " blank ");
           s = s.replace(/\.{3,}|…+/g, " blank ");
@@ -1501,14 +1576,44 @@
             if (picked.voice) utter.voice = picked.voice;
             utter.lang = picked.lang;
             utter.rate = rate;
+            try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) {}
             utter.onstart = function(){
               if (token === speechToken) {
-                var note = picked.fallback ? " (" + picked.lang + " वॉइस नहीं है)" : " [" + picked.lang + "]";
-                safeText(audioStatus, "🔊 " + (label || "बोला जा रहा है") + note);
+                var vhBtn = document.getElementById("voiceHelpBtn");
+                if (picked.fallback) {
+                  var reqTag = picked.requestedTag || (VOICE_LANG_MAP[segLang] || segLang);
+                  var missingName = getClearLangName(segLang !== "hi" ? segLang : currentLang);
+                  var activeName = getClearLangName(picked.lang);
+                  safeText(
+                    audioStatus,
+                    "🔊 " + (label || "बोला जा रहा है") + " — " + missingName + " का वॉइस पैक उपलब्ध नहीं है (अस्थायी रूप से " + activeName + " चालू)। अपनी डिवाइस सेटिंग में जाकर " + missingName + " का लैंग्वेज/वॉइस पैक डाउनलोड करें, रीस्टार्ट करें और फिर प्रयास करें।"
+                  );
+                  if (vhBtn) {
+                    vhBtn.style.display = "inline-flex";
+                    vhBtn.textContent = "ℹ️ " + missingName + " Voice Help";
+                    vhBtn.setAttribute("data-missing-lang", reqTag);
+                    vhBtn.setAttribute("data-missing-name", missingName);
+                    vhBtn.setAttribute("data-active-voice", picked.lang);
+                    vhBtn.setAttribute("data-active-name", activeName);
+                  }
+                } else {
+                  safeText(audioStatus, "🔊 " + (label || "बोला जा रहा है") + " [" + getClearLangName(picked.lang) + "]");
+                }
               }
             };
-            utter.onend = function(){ nextSeg(); };
-            utter.onerror = function(){ nextSeg(); };
+            var segDone = false;
+            var timerMs = Math.min(16000, Math.max(4500, cleanedText.length * 160));
+            var fallbackTimer = setTimeout(function(){
+              if (!segDone && token === speechToken) { segDone = true; nextSeg(); }
+            }, timerMs);
+            utter.onboundary = function(){
+              clearTimeout(fallbackTimer);
+              fallbackTimer = setTimeout(function(){
+                if (!segDone && token === speechToken) { segDone = true; nextSeg(); }
+              }, timerMs);
+            };
+            utter.onend = function(){ clearTimeout(fallbackTimer); if (!segDone) { segDone = true; nextSeg(); } };
+            utter.onerror = function(){ clearTimeout(fallbackTimer); if (!segDone) { segDone = true; nextSeg(); } };
             window.speechSynthesis.speak(utter);
           }
           nextSeg();
@@ -1560,15 +1665,25 @@
         if (currentLang !== "hi" && cached && cached.question) {
           // 1. Speak in selected target language (pure native tone)
           var trOptsText = (cached.options || item.options).map(function(o, i){ return letters[i] + ": " + o; }).join(". ");
-          var targetIntro = currentLang === "en"
-            ? "Question: " + cached.question + ". Options are: " + trOptsText + ". What answer do you choose?"
-            : (currentLang === "bn"
-              ? "প্রশ্ন: " + cached.question + "। বিকল্প: " + trOptsText + "। আপনি কোন উত্তর দেবেন?"
-              : (currentLang === "zh"
-                ? "问题是：" + cached.question + "。选项：" + trOptsText + "。你选择哪个答案？"
-                : (currentLang === "de"
-                  ? "Frage: " + cached.question + ". Optionen: " + trOptsText + ". Welche Antwort wählen Sie?"
-                  : cached.question + ". " + trOptsText)));
+          var localizedQPrefix = {
+            en: "Question: ",
+            bn: "প্রশ্ন: ",
+            or: "ପ୍ରଶ୍ନ: ",
+            ml: "ചോദ്യം: ",
+            ta: "கேள்வி: ",
+            te: "ప్రశ్న: ",
+            mr: "प्रश्न: ",
+            gu: "પ્રશ્ન: ",
+            pa: "ਸਵਾਲ: ",
+            ur: "سوال: ",
+            zh: "问题是：",
+            he: "השאלה: ",
+            es: "Pregunta: ",
+            de: "Frage: ",
+            ar: "السؤال: "
+          };
+          var qPrefix = localizedQPrefix[currentLang] || "";
+          var targetIntro = qPrefix + cached.question + ". " + trOptsText;
           segs.push({ text: targetIntro, lang: currentLang });
 
           // 2. Also speak in Hindi in PURE hi-IN tone so a Hindi learner understands & learns both
@@ -1771,6 +1886,249 @@
           revealPrefix: "সঠিক উত্তর: বিকল্প",
           explainLabel: "💡 আসুন এই বিষয়ে জানি:",
           translating: "অনুবাদ হচ্ছে..."
+        },
+        ta: {
+          brand: "OmniQuiz — உலகளாவிய வினாடி வினா",
+          newQuestions: "புதிய கேள்விகள்",
+          refresh: "🧹 புதுப்பி",
+          bgOn: "✨ BG: ஆன்",
+          bgOff: "✨ BG: ஆஃப்",
+          fullscreen: "முழுத்திரை",
+          score: "மதிப்பெண்:",
+          chooseOpt: "சரியான விடையைத் தேர்ந்தெடுக்கவும்:",
+          listenQ: "கேள்வியைக் கேள் (R)",
+          listenSlow: "மெதுவாகக் கேள் (L)",
+          feedbackVoiceOn: "குரல்: ஆன்",
+          feedbackVoiceOff: "குரல்: ஆஃப்",
+          hintDefault: "விருப்பத்தைத் தேர்ந்தெடுக்கவும் அல்லது Enter அழுத்தவும்",
+          statusReady: "நிலை: தயார்",
+          listenAns: "🔊 விடையைக் கேள்",
+          prev: "← முந்தையது",
+          showAns: "விடையைக் காட்டு (Enter)",
+          next: "அடுத்து →",
+          restart: "மீண்டும் தொடங்கு",
+          shortcuts: "குறுக்குவழிகள்:",
+          correctPrefix: "அருமை! சரியான விடை! விருப்பம்",
+          wrongPrefix: "ஐயோ! விருப்பம் {chosen} தவறு. சரியான விடை விருப்பம் {correct}",
+          revealPrefix: "சரியான விடை: விருப்பம்",
+          explainLabel: "💡 இதைப் பற்றி தெரிந்துகொள்வோம்:",
+          translating: "மொழிபெயர்க்கிறது..."
+        },
+        te: {
+          brand: "OmniQuiz — గ్లోబల్ క్విజ్",
+          newQuestions: "కొత్త ప్రశ్నలు",
+          refresh: "🧹 రిఫ్రెష్",
+          bgOn: "✨ BG: ఆన్",
+          bgOff: "✨ BG: ఆఫ్",
+          fullscreen: "ఫుల్‌స్క్రీన్",
+          score: "స్కోర్:",
+          chooseOpt: "సరైన సమాధానం ఎంచుకోండి:",
+          listenQ: "ప్రశ్న వినండి (R)",
+          listenSlow: "నెమ్మదిగా వినండి (L)",
+          feedbackVoiceOn: "వాయిస్: ఆన్",
+          feedbackVoiceOff: "వాయిస్: ఆఫ్",
+          hintDefault: "ఎంపికను ఎంచుకోండి లేదా Enter నొక్కండి",
+          statusReady: "స్థితి: సిద్ధం",
+          listenAns: "🔊 సమాధానం వినండి",
+          prev: "← మునుపటిది",
+          showAns: "సమాధానం చూడండి (Enter)",
+          next: "తదుపరి →",
+          restart: "మళ్ళీ ప్రారంభించండి",
+          shortcuts: "షార్ట్‌కట్స్:",
+          correctPrefix: "అద్భుతం! సరైన సమాధానం! ఎంపిక",
+          wrongPrefix: "అయ్యో! ఎంపిక {chosen} తప్పు. సరైన సమాధానం ఎంపిక {correct}",
+          revealPrefix: "సరైన సమాధానం: ఎంపిక",
+          explainLabel: "💡 దీని గురించి తెలుసుకుందాం:",
+          translating: "అనువదిస్తోంది..."
+        },
+        mr: {
+          brand: "OmniQuiz — ग्लोबल क्विझ",
+          newQuestions: "नवीन प्रश्न",
+          refresh: "🧹 रिफ्रेश",
+          bgOn: "✨ BG: सुरू",
+          bgOff: "✨ BG: बंद",
+          fullscreen: "पूर्ण स्क्रीन",
+          score: "गुण:",
+          chooseOpt: "बरोबर उत्तर निवडा:",
+          listenQ: "प्रश्न ऐका (R)",
+          listenSlow: "हळू ऐका (L)",
+          feedbackVoiceOn: "आवाज: सुरू",
+          feedbackVoiceOff: "आवाज: बंद",
+          hintDefault: "पर्याय निवडा किंवा Enter दाबा",
+          statusReady: "स्थिती: तयार",
+          listenAns: "🔊 उत्तर ऐका",
+          prev: "← मागील",
+          showAns: "उत्तर पहा (Enter)",
+          next: "पुढील →",
+          restart: "पुन्हा सुरू करा",
+          shortcuts: "शॉर्टकट्स:",
+          correctPrefix: "छान! बरोबर उत्तर! पर्याय",
+          wrongPrefix: "अरेरे! पर्याय {chosen} चुकीचा आहे. बरोबर उत्तर पर्याय {correct}",
+          revealPrefix: "बरोबर उत्तर: पर्याय",
+          explainLabel: "💡 याबद्दल जाणून घेऊया:",
+          translating: "भाषांतर होत आहे..."
+        },
+        gu: {
+          brand: "OmniQuiz — ગ્લોબલ ક્વિઝ",
+          newQuestions: "નવા પ્રશ્નો",
+          refresh: "🧹 રિફ્રેશ",
+          bgOn: "✨ BG: ચાલુ",
+          bgOff: "✨ BG: બંધ",
+          fullscreen: "ફુલસ્ક્રીન",
+          score: "સ્કોર:",
+          chooseOpt: "સાચો જવાબ પસંદ કરો:",
+          listenQ: "પ્રશ્ન સાંભળો (R)",
+          listenSlow: "ધીમે સાંભળો (L)",
+          feedbackVoiceOn: "અવાજ: ચાલુ",
+          feedbackVoiceOff: "અવાજ: બંધ",
+          hintDefault: "વિકલ્પ પસંદ કરો અથવા Enter દબાવો",
+          statusReady: "સ્થિતિ: તૈયાર",
+          listenAns: "🔊 જવાબ સાંભળો",
+          prev: "← પાછળ",
+          showAns: "જવાબ જુઓ (Enter)",
+          next: "આગળ →",
+          restart: "ફરી શરૂ કરો",
+          shortcuts: "શોર્ટકટ્સ:",
+          correctPrefix: "સરસ! સાચો જવાબ! વિકલ્પ",
+          wrongPrefix: "અરે! વિકલ્પ {chosen} ખોટો છે. સાચો જવાબ વિકલ્પ {correct}",
+          revealPrefix: "સાચો જવાબ: વિકલ્પ",
+          explainLabel: "💡 આ વિશે જાણીએ:",
+          translating: "અનુવાદ થઈ રહ્યો છે..."
+        },
+        pa: {
+          brand: "OmniQuiz — ਗਲੋਬਲ ਕਵਿਜ਼",
+          newQuestions: "ਨਵੇਂ ਸਵਾਲ",
+          refresh: "🧹 ਤਾਜ਼ਾ ਕਰੋ",
+          bgOn: "✨ BG: ਚਾਲੂ",
+          bgOff: "✨ BG: ਬੰਦ",
+          fullscreen: "ਪੂਰੀ ਸਕ੍ਰੀਨ",
+          score: "ਸਕੋਰ:",
+          chooseOpt: "ਸਹੀ ਜਵਾਬ ਚੁਣੋ:",
+          listenQ: "ਸਵਾਲ ਸੁਣੋ (R)",
+          listenSlow: "ਹੌਲੀ ਸੁਣੋ (L)",
+          feedbackVoiceOn: "ਆਵਾਜ਼: ਚਾਲੂ",
+          feedbackVoiceOff: "ਆਵਾਜ਼: ਬੰਦ",
+          hintDefault: "ਵਿਕਲਪ ਚੁਣੋ ਜਾਂ Enter ਦਬਾਓ",
+          statusReady: "ਸਥਿਤੀ: ਤਿਆਰ",
+          listenAns: "🔊 ਜਵਾਬ ਸੁਣੋ",
+          prev: "← ਪਿਛਲਾ",
+          showAns: "ਜਵਾਬ ਵੇਖੋ (Enter)",
+          next: "ਅਗਲਾ →",
+          restart: "ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ",
+          shortcuts: "ਸ਼ਾਰਟਕੱਟ:",
+          correctPrefix: "ਸ਼ਾਬਾਸ਼! ਸਹੀ ਜਵਾਬ! ਵਿਕਲਪ",
+          wrongPrefix: "ਓਹ! ਵਿਕਲਪ {chosen} ਗ਼ਲਤ ਹੈ। ਸਹੀ ਜਵਾਬ ਵਿਕਲਪ {correct}",
+          revealPrefix: "ਸਹੀ ਜਵਾਬ: ਵਿਕਲਪ",
+          explainLabel: "💡 ਇਸ ਬਾਰੇ ਜਾਣੀਏ:",
+          translating: "ਅਨੁਵਾਦ ਹੋ ਰਿਹਾ ਹੈ..."
+        },
+        ur: {
+          brand: "OmniQuiz — عالمی کوئز",
+          newQuestions: "نئے سوالات",
+          refresh: "🧹 تازہ کریں",
+          bgOn: "✨ BG: آن",
+          bgOff: "✨ BG: آف",
+          fullscreen: "فل اسکرین",
+          score: "اسکور:",
+          chooseOpt: "درست جواب منتخب کریں:",
+          listenQ: "سوال سنیں (R)",
+          listenSlow: "آہستہ سنیں (L)",
+          feedbackVoiceOn: "آواز: آن",
+          feedbackVoiceOff: "آواز: آف",
+          hintDefault: "آپشن منتخب کریں یا Enter دبائیں",
+          statusReady: "حالت: تیار",
+          listenAns: "🔊 جواب سنیں",
+          prev: "← پچھلا",
+          showAns: "جواب دیکھیں (Enter)",
+          next: "اگلا →",
+          restart: "دوبارہ شروع کریں",
+          shortcuts: "شارٹ کٹس:",
+          correctPrefix: "شاندار! درست جواب! آپشن",
+          wrongPrefix: "افسوس! آپشن {chosen} غلط ہے۔ درست جواب آپشن {correct}",
+          revealPrefix: "درست جواب: آپشن",
+          explainLabel: "💡 آئیے اس کے بارے میں جانیں:",
+          translating: "ترجمہ ہو رہا ہے..."
+        },
+        he: {
+          brand: "OmniQuiz — חידון עולמי",
+          newQuestions: "שאלות חדשות",
+          refresh: "🧹 רענן",
+          bgOn: "✨ רקע: פעיל",
+          bgOff: "✨ רקע: כבוי",
+          fullscreen: "מסך מלא",
+          score: "ניקוד:",
+          chooseOpt: "בחר את התשובה הנכונה:",
+          listenQ: "האזן לשאלה (R)",
+          listenSlow: "האזן לאט (L)",
+          feedbackVoiceOn: "קול: פעיל",
+          feedbackVoiceOff: "קול: כבוי",
+          hintDefault: "בחר אפשרות או לחץ Enter",
+          statusReady: "סטטוס: מוכן",
+          listenAns: "🔊 האזן לתשובה",
+          prev: "← הקודם",
+          showAns: "הצג תשובה (Enter)",
+          next: "הבא →",
+          restart: "התחל מחדש",
+          shortcuts: "קיצורים:",
+          correctPrefix: "מעולה! תשובה נכונה! אפשרות",
+          wrongPrefix: "אופס! אפשרות {chosen} שגויה. התשובה הנכונה היא אפשרות {correct}",
+          revealPrefix: "תשובה נכונה: אפשרות",
+          explainLabel: "💡 בואו נלמד על כך:",
+          translating: "מתרגם..."
+        },
+        es: {
+          brand: "OmniQuiz — Quiz Global",
+          newQuestions: "Nuevas preguntas",
+          refresh: "🧹 Actualizar",
+          bgOn: "✨ Fondo: ACTIVO",
+          bgOff: "✨ Fondo: INACTIVO",
+          fullscreen: "Pantalla completa",
+          score: "Puntuación:",
+          chooseOpt: "Elige la respuesta correcta:",
+          listenQ: "Escuchar (R)",
+          listenSlow: "Lento (L)",
+          feedbackVoiceOn: "Voz: ACTIVADA",
+          feedbackVoiceOff: "Voz: DESACTIVADA",
+          hintDefault: "Elige una opción o pulsa Enter",
+          statusReady: "Estado: Listo",
+          listenAns: "🔊 Escuchar respuesta",
+          prev: "← Anterior",
+          showAns: "Ver respuesta (Enter)",
+          next: "Siguiente →",
+          restart: "Reiniciar",
+          shortcuts: "Atajos:",
+          correctPrefix: "¡Excelente! ¡Respuesta correcta! Opción",
+          wrongPrefix: "¡Oh! La opción {chosen} es incorrecta. La correcta es la opción {correct}",
+          revealPrefix: "Respuesta correcta: Opción",
+          explainLabel: "💡 Sepamos más:",
+          translating: "Traduciendo..."
+        },
+        ar: {
+          brand: "OmniQuiz — اختبار عالمي",
+          newQuestions: "أسئلة جديدة",
+          refresh: "🧹 تحديث",
+          bgOn: "✨ الخلفية: تشغيل",
+          bgOff: "✨ الخلفية: إيقاف",
+          fullscreen: "ملء الشاشة",
+          score: "النتيجة:",
+          chooseOpt: "اختر الإجابة الصحيحة:",
+          listenQ: "استمع للسؤال (R)",
+          listenSlow: "استمع ببطء (L)",
+          feedbackVoiceOn: "الصوت: تشغيل",
+          feedbackVoiceOff: "الصوت: إيقاف",
+          hintDefault: "اختر خياراً أو اضغط Enter",
+          statusReady: "الحالة: جاهز",
+          listenAns: "🔊 استمع للإجابة",
+          prev: "← السابق",
+          showAns: "إظهار الإجابة (Enter)",
+          next: "التالي →",
+          restart: "إعادة البدء",
+          shortcuts: "الاختصارات:",
+          correctPrefix: "رائع! إجابة صحيحة! الخيار",
+          wrongPrefix: "عذراً! الخيار {chosen} خاطئ. الإجابة الصحيحة هي الخيار {correct}",
+          revealPrefix: "الإجابة الصحيحة: الخيار",
+          explainLabel: "💡 لنتعرف أكثر:",
+          translating: "جاري الترجمة..."
         },
 
         de: {
@@ -2264,12 +2622,14 @@
 
       function goNext() {
         cancelSpeech();
+        if (voiceHelpModal) voiceHelpModal.classList.add("hidden");
         if (!filteredQuestions.length) return;
         currentIndex = (currentIndex + 1) % filteredQuestions.length;
         renderQuestion();
       }
       function goPrev() {
         cancelSpeech();
+        if (voiceHelpModal) voiceHelpModal.classList.add("hidden");
         if (!filteredQuestions.length) return;
         currentIndex = (currentIndex - 1 + filteredQuestions.length) % filteredQuestions.length;
         renderQuestion();
@@ -2363,7 +2723,7 @@
         }
         langSelect.blur();
       });
-            if (setSelect) setSelect.addEventListener("change", function(){ cancelSpeech(); applySubjectFilter(setSelect.value); saveState(); renderQuestion(); setSelect.blur(); });
+            if (setSelect) setSelect.addEventListener("change", function(){ cancelSpeech(); if (voiceHelpModal) voiceHelpModal.classList.add("hidden"); applySubjectFilter(setSelect.value); saveState(); renderQuestion(); setSelect.blur(); });
       if (fetchOnlineBtn) fetchOnlineBtn.addEventListener("click", function(){ fetchOnlineQuestions(false); });
       if (bjBalloonBtn) bjBalloonBtn.addEventListener("click", launchBalloons);
       if (sideActivitySelect) sideActivitySelect.addEventListener("change", function(){ sideActivity = sideActivitySelect.value; saveState(); renderSideActivity(); sideActivitySelect.blur(); });
@@ -2394,6 +2754,7 @@
       document.getElementById("nextQuestionBtn").addEventListener("click", goNext);
       document.getElementById("restartSetBtn").addEventListener("click", function(){
         cancelSpeech();
+        if (voiceHelpModal) voiceHelpModal.classList.add("hidden");
         answeredMap = {};
         seenQuestions = {};
         score = 0;
@@ -2432,6 +2793,60 @@
         else if (k === "3" || k === "c") handleSelectOption(2);
         else if (k === "4" || k === "d") handleSelectOption(3);
       }, true);
+
+      var voiceHelpBtn = document.getElementById("voiceHelpBtn");
+      var voiceHelpModal = document.getElementById("voiceHelpModal");
+      var closeVoiceHelpBtn = document.getElementById("closeVoiceHelpBtn");
+      var copyVoiceFeedbackBtn = document.getElementById("copyVoiceFeedbackBtn");
+      var voiceHelpTitle = document.getElementById("voiceHelpTitle");
+      var voiceHelpSummary = document.getElementById("voiceHelpSummary");
+      var voiceHelpFeedbackMsg = document.getElementById("voiceHelpFeedbackMsg");
+      if (voiceHelpBtn && voiceHelpModal) {
+        voiceHelpBtn.addEventListener("click", function(){
+          var missName = voiceHelpBtn.getAttribute("data-missing-name") || getClearLangName(currentLang);
+          var missTag = voiceHelpBtn.getAttribute("data-missing-lang") || (VOICE_LANG_MAP[currentLang] || currentLang);
+          var actName = voiceHelpBtn.getAttribute("data-active-name") || (voiceHelpBtn.getAttribute("data-active-voice") || "हिंदी (Hindi)");
+          safeText(voiceHelpTitle, "🗣️ " + missName + " — Voice Pack Help");
+          safeText(
+            voiceHelpSummary,
+            "आपके डिवाइस में " + missName + " (" + missTag + ") का लैंग्वेज/वॉइस पैक उपलब्ध नहीं है। कृपया अपनी डिवाइस की Settings में जाकर " + missName + " का पैक डाउनलोड करें, रीस्टार्ट करें और फिर से प्रयास करें। तब तक ऐप अस्थायी रूप से " + actName + " में चलता रहेगा।"
+          );
+          safeText(voiceHelpFeedbackMsg, "");
+          voiceHelpModal.classList.remove("hidden");
+        });
+      }
+      if (copyVoiceFeedbackBtn) {
+        copyVoiceFeedbackBtn.addEventListener("click", function(){
+          var missName = (voiceHelpBtn && voiceHelpBtn.getAttribute("data-missing-name")) || getClearLangName(currentLang);
+          var missTag = (voiceHelpBtn && voiceHelpBtn.getAttribute("data-missing-lang")) || (VOICE_LANG_MAP[currentLang] || currentLang);
+          var actName = (voiceHelpBtn && voiceHelpBtn.getAttribute("data-active-name")) || "हिंदी (Hindi)";
+          var report = "OmniQuiz Voice Feedback -> Primary Language: " + missName + " (" + missTag + "), Fallback Voice: " + actName + ", Country: " + currentCountry + ", Browser: " + navigator.userAgent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(report).then(function(){
+              safeText(voiceHelpFeedbackMsg, "✅ फ़ीडबैक कॉपी हो गया है! आप इसे यहाँ पेस्ट करके भेज सकते हैं।");
+            }).catch(function(){
+              safeText(voiceHelpFeedbackMsg, report);
+            });
+          } else {
+            safeText(voiceHelpFeedbackMsg, report);
+          }
+        });
+      }
+      function closeVoiceHelpModal() {
+        if (voiceHelpModal) voiceHelpModal.classList.add("hidden");
+      }
+      window.closeVoiceHelpModal = closeVoiceHelpModal;
+      if (voiceHelpModal) {
+        voiceHelpModal.setAttribute("data-persistent", "true");
+        voiceHelpModal.addEventListener("click", function(e){
+          if (e.target === voiceHelpModal) {
+            e.stopPropagation();
+          }
+        });
+      }
+      if (closeVoiceHelpBtn && voiceHelpModal) {
+        closeVoiceHelpBtn.addEventListener("click", closeVoiceHelpModal);
+      }
 
       // Initialize
       loadState();
