@@ -1718,12 +1718,12 @@
       var allowReload = false;
       navigator.serviceWorker.addEventListener("controllerchange", function () {
         if (!hadCtrl || !allowReload) return;
-        if (sessionStorage.getItem("sqh_sw_reloaded_v21") === "1") return;
-        sessionStorage.setItem("sqh_sw_reloaded_v21", "1");
+        if (sessionStorage.getItem("sqh_sw_reloaded_v24") === "1") return;
+        sessionStorage.setItem("sqh_sw_reloaded_v24", "1");
         window.location.reload();
       });
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=21", { updateViaCache: "none" })
+        navigator.serviceWorker.register("./sw.js?v=24", { updateViaCache: "none" })
           .then(function (reg) {
             if (!reg) return;
             if (reg.waiting) {
@@ -1750,23 +1750,23 @@
     (function () {
       // Strictly SEPARATE solo tracks — no river mixed into instruments, no drone mixed into beats
       var soloTracks = [
-        // Golden Era & 90s Bollywood Hook-Inspired Instrumentals (Original Synth, No River Mix)
-        { id: "kishore_era_hook", group: "instrument", title: "Kishore Kumar Era — Evergreen Hook (Instrumental)", mode: "melody", wave: "triangle", pluck: false, vibrato: 5.0, detune: 3, tempo: 310,
-          notes: [329.63, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00, 0] },
-        { id: "rafi_era_hook", group: "instrument", title: "Mohd. Rafi Era — Classic Mehfil Hook (Instrumental)", mode: "melody", wave: "sine", pluck: false, vibrato: 5.6, detune: 2, tempo: 335,
-          notes: [293.66, 369.99, 440.00, 587.33, 523.25, 440.00, 392.00, 369.99, 440.00, 493.88, 587.33, 523.25, 440.00, 369.99, 293.66, 0] },
-        { id: "sanu_era_hook", group: "instrument", title: "Kumar Sanu Era — 90s Melody Hook (Instrumental)", mode: "melody", wave: "triangle", pluck: true, vibrato: 4.2, detune: 4, tempo: 300,
-          notes: [392.00, 493.88, 587.33, 659.25, 587.33, 523.25, 493.88, 440.00, 493.88, 587.33, 659.25, 783.99, 659.25, 587.33, 493.88, 0] },
-        { id: "udit_era_hook", group: "instrument", title: "Udit Narayan Era — Festive Hook (Instrumental)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 4.5, detune: 5, tempo: 275,
-          notes: [329.63, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 0] },
-        { id: "bw_illegal_hook", group: "instrument", title: "Bollywood Hook — Urban Street Riff (Ref #1)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 4.5, detune: 6, tempo: 265,
+        // Bollywood Dance Hook-Inspired Instrumentals (Original Synth, No River Mix)
+        { id: "bw_bhangra_dhun", group: "instrument", title: "Bollywood Dance — Bhangra Dhol Hook (Instrumental)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 4.8, detune: 6, tempo: 235,
+          notes: [392.00, 392.00, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00, 0] },
+        { id: "bw_garba_groove", group: "instrument", title: "Bollywood Dance — Garba Raas Groove (Instrumental)", mode: "melody", wave: "triangle", pluck: true, vibrato: 4.2, detune: 5, tempo: 255,
+          notes: [329.63, 392.00, 440.00, 493.88, 523.25, 493.88, 440.00, 392.00, 440.00, 523.25, 587.33, 523.25, 493.88, 440.00, 392.00, 0] },
+        { id: "bw_item_club", group: "instrument", title: "Bollywood Dance — Club Party Riff (Instrumental)", mode: "melody", wave: "sawtooth", pluck: false, vibrato: 5.2, detune: 7, tempo: 225,
+          notes: [440.00, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 0] },
+        { id: "bw_sangeet_brass", group: "instrument", title: "Bollywood Dance — Shaadi Brass Hook (Instrumental)", mode: "melody", wave: "triangle", pluck: false, vibrato: 4.0, detune: 4, tempo: 245,
+          notes: [293.66, 369.99, 440.00, 587.33, 523.25, 440.00, 369.99, 293.66, 392.00, 440.00, 523.25, 587.33, 659.25, 587.33, 440.00, 0] },
+        { id: "bw_retro_disco", group: "instrument", title: "Bollywood Dance — Retro Disco Hook (Instrumental)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 4.6, detune: 5, tempo: 230,
+          notes: [329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 392.00, 329.63, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 0] },
+        { id: "bw_illegal_hook", group: "instrument", title: "Bollywood Dance — Urban Street Riff (Instrumental)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 4.5, detune: 6, tempo: 250,
           notes: [329.63, 392.00, 440.00, 493.88, 440.00, 392.00, 329.63, 293.66, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63, 0] },
-        { id: "hw_billboard_pop", group: "instrument", title: "Hollywood Pop — Billboard Synth Hook (Ref #3)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 3.2, detune: 5, tempo: 255,
-          notes: [440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00, 0] },
-        { id: "bw_bansuri_ref", group: "instrument", title: "Bansuri — Bollywood Romantic Hook", mode: "melody", wave: "sine", pluck: false, vibrato: 5.2, detune: 2, tempo: 350,
-          notes: [392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 392.00, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00, 0] },
-        { id: "hw_violin_ref", group: "instrument", title: "Violin — Hollywood Cinema Theme", mode: "melody", wave: "sawtooth", pluck: false, vibrato: 6.0, detune: 5, tempo: 350,
-          notes: [329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 440.00, 392.00, 440.00, 493.88, 392.00, 329.63, 293.66, 329.63, 392.00, 0] },
+        { id: "kishore_era_hook", group: "instrument", title: "Bollywood Classic — Evergreen Hook (Instrumental)", mode: "melody", wave: "triangle", pluck: false, vibrato: 5.0, detune: 3, tempo: 295,
+          notes: [329.63, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00, 0] },
+        { id: "udit_era_hook", group: "instrument", title: "Bollywood Festive — Upbeat Hook (Instrumental)", mode: "melody", wave: "sawtooth", pluck: true, vibrato: 4.5, detune: 5, tempo: 265,
+          notes: [329.63, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 0] },
 
         // Pure River Only (Separate Filter)
         { id: "river_calm", group: "river", title: "River Flow (Calm Stream)", mode: "river", centerFreq: 520, q: 0.65, lfoRate: 0.10, gain: 0.55 },
@@ -1774,9 +1774,9 @@
         { id: "river_deep", group: "river", title: "Deep River (Wide Current)", mode: "river", centerFreq: 340, q: 0.5, lfoRate: 0.07, gain: 0.62 },
 
         // Pure Beats Only (Separate Filter)
-        { id: "dhol_solo", group: "beat", title: "Dhol Beat (Solo Punjabi)", mode: "beat", pattern: "dhol", tempo: 240 },
-        { id: "tabla_solo", group: "beat", title: "Tabla Taal (Solo Teentaal)", mode: "beat", pattern: "tabla", tempo: 260 },
-        { id: "dj_kick", group: "beat", title: "DJ Bass Beat (Solo Club)", mode: "beat", pattern: "dj", tempo: 220 }
+        { id: "dhol_solo", group: "beat", title: "Dhol Beat (Solo Punjabi)", mode: "beat", pattern: "dhol", tempo: 230 },
+        { id: "tabla_solo", group: "beat", title: "Tabla Taal (Solo Teentaal)", mode: "beat", pattern: "tabla", tempo: 250 },
+        { id: "dj_kick", group: "beat", title: "DJ Bass Beat (Solo Club)", mode: "beat", pattern: "dj", tempo: 215 }
       ];
 
       var activeGroup = "all";
