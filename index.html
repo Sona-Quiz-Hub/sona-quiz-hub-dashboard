@@ -1264,6 +1264,7 @@ document.addEventListener('DOMContentLoaded',function(){
       </div>
 
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="sqhCleanBtn" class="vibe-btn" style="padding:8px 14px;font-weight:800">🙈 Music/Vibe छिपाएँ</button>
         <button type="button" id="sqhInstallBtn" class="vibe-btn" style="background:#f59e0b;color:#0f172a;border-color:#fde047;padding:8px 14px;font-weight:800">📲 Install App</button>
         <button type="button" id="masterSoundBtn" class="vibe-btn" style="background:#ef4444;color:#ffffff;border-color:#fca5a5;padding:8px 14px;" title="Turn all site sounds ON or OFF">
           🔊 Sound: ON (Click to Mute)
@@ -2838,6 +2839,16 @@ function set(v){cur=v;clearInterval(timer);document.documentElement.setAttribute
 try{s.value=localStorage.getItem('sqh_dance')||''}catch(e){}
 set(s.value);
 s.addEventListener('change',function(){set(s.value);try{localStorage.setItem('sqh_dance',s.value)}catch(e){}});
+})();
+</script>
+<style>html.sqh-clean .vibe-bar{display:none!important}</style>
+<script>
+(function(){
+var b=document.getElementById('sqhCleanBtn'),d=document.documentElement;
+function set(on){d.classList.toggle('sqh-clean',on);b.textContent=on?'👁 Music/Vibe दिखाएँ':'🙈 Music/Vibe छिपाएँ';b.setAttribute('aria-pressed',on)}
+var on=false;try{on=localStorage.getItem('sqh_clean')==='1'}catch(e){}
+set(on);
+b.addEventListener('click',function(){var v=!d.classList.contains('sqh-clean');set(v);try{localStorage.setItem('sqh_clean',v?'1':'0')}catch(e){}});
 })();
 </script>
 </body>

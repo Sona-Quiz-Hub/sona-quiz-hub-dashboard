@@ -1,4 +1,4 @@
-const CACHE_NAME = "sona-quiz-hub-v41";
+const CACHE_NAME = "sona-quiz-hub-v42";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("message", (event) => {
