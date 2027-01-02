@@ -985,6 +985,152 @@
       100% { transform: rotate(42deg); }
     }
 
+  
+    /* v25 Real Multi-Joint Desktop Dancer Choreography (Head, Arms, Torso, Legs, Outfit Swirl) */
+    .dancer-pod svg { overflow: visible; }
+    .dancer-pod .char-head-group {
+      transform-box: fill-box;
+      transform-origin: 50% 85%;
+    }
+    .dancer-pod .char-arm-l {
+      transform-box: fill-box;
+      transform-origin: 85% 15%;
+    }
+    .dancer-pod .char-arm-r {
+      transform-box: fill-box;
+      transform-origin: 15% 15%;
+    }
+    .dancer-pod .char-leg-l,
+    .dancer-pod .char-leg-r {
+      transform-box: fill-box;
+      transform-origin: 50% 10%;
+    }
+    .dancer-pod .char-body-bounce {
+      transform-box: fill-box;
+      transform-origin: 50% 85%;
+    }
+
+    /* Always-alive subtle dance idle so pods never look frozen like a dead PNG */
+    .dancer-pod.is-dancer .char-head-group {
+      animation: v25HeadGroove 1.4s ease-in-out infinite alternate;
+    }
+    .dancer-pod.is-dancer .char-arm-l {
+      animation: v25ArmLIdle 1.2s ease-in-out infinite alternate;
+    }
+    .dancer-pod.is-dancer .char-arm-r {
+      animation: v25ArmRIdle 1.2s ease-in-out infinite alternate;
+    }
+    .dancer-pod.is-dancer .char-leg-l {
+      animation: v25LegLIdle 1.2s ease-in-out infinite alternate;
+    }
+    .dancer-pod.is-dancer .char-leg-r {
+      animation: v25LegRIdle 1.2s ease-in-out infinite alternate;
+    }
+
+    /* Active music / beat / YT remix choreography (overrides idle with full desktop-dancer moves) */
+    body.sound-playing .dancer-pod.is-dancer .char-head-group,
+    body.beat-active .dancer-pod.is-dancer .char-head-group,
+    body.yt-dance-active .dancer-pod.is-dancer .char-head-group {
+      animation: v25HeadDance 0.48s ease-in-out infinite alternate !important;
+    }
+    body.sound-playing .dancer-pod.is-dancer .char-arm-l,
+    body.beat-active .dancer-pod.is-dancer .char-arm-l,
+    body.yt-dance-active .dancer-pod.is-dancer .char-arm-l {
+      animation: v25ArmLDance 0.42s ease-in-out infinite alternate !important;
+    }
+    body.sound-playing .dancer-pod.is-dancer .char-arm-r,
+    body.beat-active .dancer-pod.is-dancer .char-arm-r,
+    body.yt-dance-active .dancer-pod.is-dancer .char-arm-r {
+      animation: v25ArmRDance 0.42s ease-in-out infinite alternate !important;
+    }
+    body.sound-playing .dancer-pod.is-dancer .char-leg-l,
+    body.beat-active .dancer-pod.is-dancer .char-leg-l,
+    body.yt-dance-active .dancer-pod.is-dancer .char-leg-l {
+      animation: v25LegLDance 0.42s ease-in-out infinite alternate !important;
+    }
+    body.sound-playing .dancer-pod.is-dancer .char-leg-r,
+    body.beat-active .dancer-pod.is-dancer .char-leg-r,
+    body.yt-dance-active .dancer-pod.is-dancer .char-leg-r {
+      animation: v25LegRDance 0.42s ease-in-out infinite alternate !important;
+    }
+    body.sound-playing .dancer-pod.is-dancer .char-body-bounce,
+    body.beat-active .dancer-pod.is-dancer .char-body-bounce,
+    body.yt-dance-active .dancer-pod.is-dancer .char-body-bounce {
+      animation: v25TorsoDance 0.42s ease-in-out infinite alternate !important;
+    }
+
+    /* Indian Lehenga & Western Outfit extra flair */
+    .dancer-pod.outfit-indian .char-dress-indian {
+      transform-box: fill-box;
+      transform-origin: 50% 10%;
+      animation: v25LehengaSwirl 0.84s ease-in-out infinite alternate;
+    }
+    .dancer-pod.outfit-western .char-dress-western {
+      transform-box: fill-box;
+      transform-origin: 50% 10%;
+      animation: v25WesternHip 0.42s ease-in-out infinite alternate;
+    }
+
+    @keyframes v25HeadGroove {
+      0% { transform: rotate(-7deg) translateY(0px); }
+      100% { transform: rotate(8deg) translateY(-2px); }
+    }
+    @keyframes v25ArmLIdle {
+      0% { transform: rotate(12deg); }
+      100% { transform: rotate(-38deg); }
+    }
+    @keyframes v25ArmRIdle {
+      0% { transform: rotate(-12deg); }
+      100% { transform: rotate(38deg); }
+    }
+    @keyframes v25LegLIdle {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(10deg); }
+    }
+    @keyframes v25LegRIdle {
+      0% { transform: rotate(6deg); }
+      100% { transform: rotate(-10deg); }
+    }
+
+    @keyframes v25HeadDance {
+      0% { transform: rotate(-18deg) translate(-2px, 2px); }
+      50% { transform: rotate(0deg) translate(0px, -4px); }
+      100% { transform: rotate(19deg) translate(2px, 2px); }
+    }
+    @keyframes v25ArmLDance {
+      0% { transform: rotate(32deg) translateY(2px); }
+      50% { transform: rotate(-62deg) translateY(-4px); }
+      100% { transform: rotate(-122deg) translateY(-6px); }
+    }
+    @keyframes v25ArmRDance {
+      0% { transform: rotate(-118deg) translateY(-6px); }
+      50% { transform: rotate(-35deg) translateY(-2px); }
+      100% { transform: rotate(46deg) translateY(3px); }
+    }
+    @keyframes v25LegLDance {
+      0% { transform: rotate(-36deg) translate(-3px, -3px); }
+      50% { transform: rotate(12deg) translate(0px, 0px); }
+      100% { transform: rotate(42deg) translate(4px, -2px); }
+    }
+    @keyframes v25LegRDance {
+      0% { transform: rotate(38deg) translate(4px, -2px); }
+      50% { transform: rotate(-10deg) translate(0px, 0px); }
+      100% { transform: rotate(-40deg) translate(-4px, -3px); }
+    }
+    @keyframes v25TorsoDance {
+      0% { transform: translate(-6px, 4px) rotate(-8deg) scaleX(0.95); }
+      50% { transform: translate(0px, -10px) rotate(0deg) scaleX(1.06); }
+      100% { transform: translate(6px, 4px) rotate(8deg) scaleX(0.95); }
+    }
+    @keyframes v25LehengaSwirl {
+      0% { transform: scaleX(0.88) rotate(-6deg); }
+      100% { transform: scaleX(1.24) rotate(6deg); }
+    }
+    @keyframes v25WesternHip {
+      0% { transform: translateX(-5px) rotate(-5deg); }
+      100% { transform: translateX(5px) rotate(5deg); }
+    }
+
   </style>
 </head>
 <body class="vibe-bollywood">
@@ -1718,12 +1864,12 @@
       var allowReload = false;
       navigator.serviceWorker.addEventListener("controllerchange", function () {
         if (!hadCtrl || !allowReload) return;
-        if (sessionStorage.getItem("sqh_sw_reloaded_v24") === "1") return;
-        sessionStorage.setItem("sqh_sw_reloaded_v24", "1");
+        if (sessionStorage.getItem("sqh_sw_reloaded_v25") === "1") return;
+        sessionStorage.setItem("sqh_sw_reloaded_v25", "1");
         window.location.reload();
       });
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=24", { updateViaCache: "none" })
+        navigator.serviceWorker.register("./sw.js?v=25", { updateViaCache: "none" })
           .then(function (reg) {
             if (!reg) return;
             if (reg.waiting) {
@@ -2223,6 +2369,27 @@
           if (e.target.closest("#masterSoundBtn")) stopRemix();
         }
       });
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      function staggerDancers() {
+        var pods = document.querySelectorAll(".dancer-pod");
+        pods.forEach(function (pod, idx) {
+          var delay = "-" + ((idx * 0.17) % 1.2).toFixed(2) + "s";
+          pod.querySelectorAll(".char-head-group, .char-body-bounce, .char-arm-l, .char-arm-r, .char-leg-l, .char-leg-r, .char-dress-indian, .char-dress-western").forEach(function (el) {
+            el.style.animationDelay = delay;
+          });
+        });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", staggerDancers);
+      } else {
+        staggerDancers();
+      }
+      setTimeout(staggerDancers, 400);
     })();
   </script>
 
